@@ -340,6 +340,7 @@ const groupsOf = id => DATA.courses.filter(c => c.src === id);
 const forCourse = (id, c) => id === c.id || (c.src && id === c.src);
 const mix = (a, b, w) => { const h = x => [1,3,5].map(i => parseInt(x.slice(i,i+2),16)); const A = h(a), B = h(b);
   return '#' + A.map((v,i) => Math.round(v*(1-w) + B[i]*w).toString(16).padStart(2,'0')).join(''); };
+const GENERAL = { hex: '#D7DADD' };
 const tintVars = c => { if (c.hex) return `--tint:${mix(c.hex,'#ffffff',0.45)};--tint-soft:${mix(c.hex,'#ffffff',0.72)};--tint-ink:${mix(c.hex,'#1e2a2a',0.72)};--tint-dot:${c.hex};--tint-deep:${mix(c.hex,'#1e2a2a',0.66)}`;
   const t = TINTS[c.tint] || TINTS.sky; return `--tint:${t.bg};--tint-ink:${t.ink};--tint-dot:${t.dot}`; };
 const DAYS = ['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
@@ -359,7 +360,8 @@ const isMine = id => { const g = groupsOf(id); return g.length ? g.some(x => myI
 const shown = id => { const g = groupsOf(id); if (!g.length) return byId(id); return g.find(x => myIds().includes(x.id)) || byId(id); };
 // an item of a course that's split into groups (English) is shown once per group
 const expand = list => list.flatMap(x => { const g = x.c ? groupsOf(x.c) : []; return g.length ? g.map(gc => Object.assign({}, x, { c: gc.id })) : [x]; });
-const examsSorted = () => expand((LIVE.exams && LIVE.exams.length ? LIVE.exams : DATA.exams).filter(e => byId(e.c))).sort((a,b) => (a.date+a.time).localeCompare(b.date+b.time) || (byId(a.c).name).localeCompare(byId(b.c).name));
+const isPrivate = id => { const c = byId(id); return !!(c && c.hidden && !groupsOf(id).length); };
+const examsSorted = () => expand((LIVE.exams && LIVE.exams.length ? LIVE.exams : DATA.exams).filter(e => byId(e.c) && !isPrivate(e.c))).sort((a,b) => (a.date+a.time).localeCompare(b.date+b.time) || (byId(a.c).name).localeCompare(byId(b.c).name));
 const kindLabel = e => e.kind && e.kind !== 'מסכם' ? 'מבחן ' + e.kind : 'מבחן';
 const examTag = k => `<span class="xtag">${esc(k.kindL || (/^מבחן/.test(k.title || '') ? k.title : 'מבחן'))}${k.moed ? ' · מועד ' + k.moed + "'" : ''}</span>`;
 const examTitle = e => { const c = byId(e.c); return c.short; };
@@ -480,11 +482,12 @@ async function loadLive(){
     const t = ok(rt, 'קורס', 'כותרת'), s = ok(rs, 'יום', 'התחלה');
     if (t)     LIVE.tasks = sheetRows(t).map((r, i) => {
       const c = courseFrom(r['קורס']); const type = (r['סוג'] || 'שיעורי בית').trim();
-      return { id: 'r' + i + ':' + (r['כותרת']||'') + (r['תאריך']||''), c: c ? c.id : null, type, k: TYPES[type] || 'hw',
+      return { old: (r['כותרת']||'') + (r['תאריך']||''), c: c ? c.id : null, type, k: TYPES[type] || 'hw',
         submit: (v => /לא|ביצוע|לבצע/.test(v) ? false : /כן|הגש/.test(v) ? true : (TYPES[type] || 'hw') === 'work')((r['הגשה'] || '').trim()),
         title: r['כותרת'] || (r['סוג'] ? type : ''), date: fixSwap(normDate(r['תאריך'])), time: normTime(r['שעה']),
         det: r['פרטים'] || '', link: /^https?:\/\//.test(r['קישור']||'') ? r['קישור'] : '' };
     }).filter(x => x.title);
+    if (t) stableTaskIds(LIVE.tasks);
     if (s) LIVE.schedule = sheetRows(s).map(r => {
       const c = courseFrom(r['קורס']); const d = String(r['יום']||'').replace(/^יום\s*/,'').replace(/['׳]/g,'').trim();
       return { c: c ? c.id : null, day: DAYIDX[d], start: normTime(r['התחלה']), end: normTime(r['סיום']),
@@ -544,7 +547,7 @@ const lenH = k => { if (!k.end || !k.start) return 0; const m = t => { const [h,
 // a class-feed entry of the same course, on the exam day, at the exam's start time, is the exam itself
 // (the college lists e.g. the chemistry midterm 3.12 09:00–11:30 in the timetable, and 09:00–14:00 in the exam table)
 const isExamLesson = k => /מבחן|בחינה/.test(k.title || '') || examsSorted().some(e => e.c === k.c && e.date === k.date && e.time === k.start);
-const allLessons = () => expand(LIVE.classes.filter(k => !k.special)).map(k => Object.assign(k, { exam: k.c && k.start ? isExamLesson(k) : false }));
+const allLessons = () => expand(LIVE.classes.filter(k => !k.special && !isPrivate(k.c))).map(k => Object.assign(k, { exam: k.c && k.start ? isExamLesson(k) : false }));
 const lessons = () => allLessons().filter(k => k.c && k.start && !k.exam);
 const linkFor = cid => (LIVE.schedule.find(s => (s.c === cid || (byId(s.c) || {}).src === cid) && s.link) || {}).link || '';
 function lessonTimes(k){ const s = toDate(k.date, k.start); const e = k.end ? toDate(k.date, k.end) : new Date(s.getTime() + 90*6e4); return { s, e }; }
@@ -610,7 +613,7 @@ function weekView(){
     const ws = weekStart(); const blocks = dayBlocks(ws, 6).filter(b => b.ls.length || b.sp.length);
     if (!blocks.length) return '';
     const td = iso(today0());
-    return `<h2>${ws > today0() ? 'השבוע הבא' : 'מערכת השבוע'} <a href="#schedule">כל המערכת</a></h2><div class="card week">${blocks.map(b => `<div class="d${b.ds === td ? ' today' : ''}"><b>${DAYS[b.d.getDay()]}<small style="display:block;font-weight:600;font-size:12px;color:var(--faint)">${b.d.getDate()}.${b.d.getMonth()+1}</small></b><div>${b.sp.map(k => `<span class="slot" style="background:#fbeceb;color:#8a4a45">${esc(k.title)}</span>`).join('')}${b.ls.map(k => { const c = byId(k.c) || {}; return `<a class="slot${k.exam ? ' xslot' : ''}" href="#c-${c.id || ''}" style="${c.id ? tintVars(c) : ''}">${k.exam ? '<b class="xw">מבחן</b> ' : ''}${k.start} ${esc(c.name || k.title)}</a>`; }).join('')}</div></div>`).join('')}</div>`;
+    return `<h2>${ws > today0() ? 'השבוע הבא' : 'מערכת השבוע'} <a href="#schedule">כל המערכת</a></h2><div class="card week">${blocks.map(b => `<div class="d${b.ds === td ? ' today' : ''}"><b>${DAYS[b.d.getDay()]}<small style="display:block;font-weight:600;font-size:12px;color:var(--faint)">${b.d.getDate()}.${b.d.getMonth()+1}</small></b><div>${b.sp.map(k => `<span class="slot" style="background:#fbeceb;color:#8a4a45">${esc(k.title)}</span>`).join('')}${b.ls.map(k => { const c = byId(k.c) || {}; return `<a class="slot${k.exam ? ' xslot' : ''}" href="#c-${c.id || ''}" style="${tintVars(c.id ? c : GENERAL)}">${k.exam ? '<b class="xw">מבחן</b> ' : ''}${k.start} ${esc(c.name || k.title)}</a>`; }).join('')}</div></div>`).join('')}</div>`;
   }
   const mine = LIVE.schedule.filter(sl => isMine(sl.c)); if (!mine.length) return '';
   const td = new Date().getDay();
@@ -620,6 +623,16 @@ function weekView(){
 
 /* ---------- tasks ---------- */
 const doneTasks = () => new Set(store.get('doneTasks', []));
+// A task is identified by its course, title and date – not by its row in the sheet – so adding or deleting
+// rows never clears what was ticked. Ticks saved under the old row-based ids are carried over once.
+function stableTaskIds(list){
+  const n = {};
+  list.forEach(t => { const base = 't:' + (t.c || '') + '|' + t.title + '|' + (t.date || ''); n[base] = (n[base] || 0) + 1; t.id = n[base] > 1 ? base + '#' + n[base] : base; });
+  const done = store.get('doneTasks', []); let changed = false;
+  const out = done.map(id => { const m = String(id).match(/^r\d+:([\s\S]*)$/); if (!m) return id;
+    const t = list.find(x => x.old === m[1]); changed = true; return t ? t.id : null; }).filter(Boolean);
+  if (changed) store.set('doneTasks', [...new Set(out)]);
+}
 const dueTasks = () => LIVE.tasks.filter(t => t.k !== 'msg');
 const msgs = () => LIVE.tasks.filter(t => t.k === 'msg');
 function taskCal(t){
@@ -683,7 +696,7 @@ function scheduleView(){
         ${d.sp.length ? `<div class="gsp">${d.sp.map(k => esc(k.title)).join(' · ')}</div>` : '<div class="gsp empty"></div>'}
         <div class="gbody" style="height:${H}px">${hours.slice(0,-1).map((t,i) => `<i class="gl" style="top:${i*PH}px"></i>`).join('')}
           ${ls.map(k => { const c = shown(k.c) || {}; const top = (k._s - lo)/60*PH, h = Math.max(26, (k._e - k._s)/60*PH - 3);
-            return `<a class="gev${k.exam ? ' exam' : ''}" href="#c-${c.id || ''}" title="${esc(k.title)}" style="top:${top}px;height:${h}px;right:calc(${k._lane*100/k._L}% + 2px);width:calc(${100/k._L}% - 4px);${c.id ? tintVars(c) : ''}">${k.exam ? examTag(k) : ''}<b>${esc(c.name || k.title)}</b><span dir="ltr">${k.start}${k.end ? '–' + k.end : ''}</span>${k.place && h > 60 ? `<span>${esc(k.place)}</span>` : ''}</a>`; }).join('')}
+            return `<a class="gev${k.exam ? ' exam' : ''}" href="#c-${c.id || ''}" title="${esc(k.title)}" style="top:${top}px;height:${h}px;right:calc(${k._lane*100/k._L}% + 2px);width:calc(${100/k._L}% - 4px);${tintVars(c.id ? c : GENERAL)}">${k.exam ? examTag(k) : ''}<b>${esc(c.name || k.title)}</b><span dir="ltr">${k.start}${k.end ? '–' + k.end : ''}</span>${k.place && h > 60 ? `<span>${esc(k.place)}</span>` : ''}</a>`; }).join('')}
         </div></div>`;
     };
     const lbl = weekOff === 0 ? (ws > today0() ? 'השבוע הבא' : 'השבוע') : weekOff === 1 ? 'שבוע הבא' : weekOff === -1 ? 'שבוע שעבר' : '';
@@ -714,7 +727,7 @@ function scheduleView(){
 function lessonRow(k, opts = {}){
   const c = byId(k.c) || { name: k.title }; const { s, e } = lessonTimes(k); const now = new Date();
   const live = now >= s && now < e;
-  return `<div class="exam${k.exam ? ' isexam' : ''}" style="${c.id ? tintVars(c) : ''}">
+  return `<div class="exam${k.exam ? ' isexam' : ''}" style="${tintVars(c.id ? c : GENERAL)}">
     <div class="date" style="width:64px"><b style="font-size:16px">${k.start}</b><span>${k.end ? 'עד ' + k.end : ''}</span></div>
     <div class="body">${opts.date ? `<div class="sub">יום ${DAYS[s.getDay()]} ${s.getDate()}.${s.getMonth()+1}</div>` : ''}
       ${k.exam ? examTag(k) : ''}
