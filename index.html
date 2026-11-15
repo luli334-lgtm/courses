@@ -506,8 +506,9 @@ async function loadLive(){
     if (ok(rd, 'מזהה', 'כותרת', 'פרטים')){
       const auto = sheetRows(rd.value).map(r => { const c = byId(r['מזהה']) || courseFrom(r['קורס']);
         return { id: 'auto:' + (r['כותרת'] || '') + r['תאריך'], c: c ? c.id : null, type: 'עבודה', k: 'work', submit: true, auto: true,
-          title: r['כותרת'] || 'עבודה', date: normDate(r['תאריך']), time: '', det: r['פרטים'] || '', link: '' }; })
-        .filter(t => t.date && !LIVE.tasks.some(m => !m.auto && m.date === t.date && (m.c === t.c || (byId(m.c) || {}).src === t.c)));
+          title: (r['כותרת'] || 'עבודה').split(/[.{\[<]/)[0].trim() || 'עבודה', date: normDate(r['תאריך']), time: '', det: r['פרטים'] || '', link: '' }; })
+        // deadlines taken from the college are shown only until their day; after that they simply drop off
+        .filter(t => t.date && daysTo(t.date) >= 0 && !LIVE.tasks.some(m => !m.auto && m.date === t.date && (m.c === t.c || (byId(m.c) || {}).src === t.c)));
       LIVE.tasks = LIVE.tasks.filter(t => !t.auto).concat(auto);
     }
     if (ok(rx, 'מזהה', 'מועד')){ const ex = sheetRows(rx.value).map(r => {
