@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#eaf4f1">
+<meta name="theme-color" content="#4E5F55">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ספורטתרפיה מחזור ט׳">
 <title>ספורטתרפיה מחזור ט׳ · שנה א' סמסטר א'</title>
@@ -289,9 +289,254 @@ main > .feature{margin-top:16px}
 .week .d div{display:flex;flex-wrap:wrap;gap:6px}
 .week .slot{font-size:13.5px;font-weight:600;padding:2px 9px;border-radius:8px;background:var(--tint);color:var(--tint-ink);text-decoration:none}
 @media (min-width:760px){ h1{font-size:30px} .hero{grid-template-columns:1fr auto;align-items:center} }
+
+/* ================= THEME: dusk valley · glass ================= */
+:root{
+  --moss:#4E5F55; --moss-deep:#36443C; --sage:#9DAE9F; --sand:#E8DCCB; --apricot:#EFC49B; --rosewood:#A8604A; --ink:#28302B;
+  --muted:#5E6B63; --faint:#8A948D; --line:rgba(255,255,255,.55); --line2:rgba(78,95,85,.12);
+  --accent:#4E5F55; --accent-ink:#36443C; --accent-soft:rgba(157,174,159,.28);
+  --glass:rgba(251,247,241,.62); --glass-strong:rgba(251,247,241,.78);
+  --r:22px; --r-sm:14px;
+  --shadow:0 1px 0 rgba(255,255,255,.7) inset,0 18px 40px -22px rgba(40,48,43,.45),0 4px 10px -6px rgba(40,48,43,.18);
+  /* sky by time of day (set on <html> by script) */
+  --sky1:#F4D3B0; --sky2:#F1E2CF; --sky3:#E9DDCD; --sun:#FBE7C6; --ray:#fff; --bird:#7B6A5E;
+  --h1:#F0DECB; --h2:#E6CAB2; --h3:#D6B3A2; --h4:#BBC8BD; --h5:#A3B4A7; --h6:#8EA193;
+}
+html.t-morning{--sky1:#F6D9BC;--sky2:#F4E6D3;--sky3:#EADFCF;--sun:#FDECCD}
+html.t-day{--sky1:#E9DCC9;--sky2:#F2E9DC;--sky3:#ECE3D6;--sun:#FFF2D8;--h1:#E6D6C2;--h2:#D9BFA6}
+html.t-dusk{--sky1:#E9A889;--sky2:#F0C9A5;--sky3:#EAD6C1;--sun:#FAD7A8;--h1:#EACBB2;--h2:#DDB49C;--h3:#C9A094}
+html.t-night{--sky1:#4D5D5B;--sky2:#71807A;--sky3:#9DA89E;--sun:#E9E4D6;--ray:#E9E4D6;--bird:#E9E4D6;
+  --h1:#8E9A90;--h2:#7D897F;--h3:#6E7A71;--h4:#606C64;--h5:#535E57;--h6:#47524B}
+body{background:var(--sky3);color:var(--ink)}
+.scene{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.scene svg{width:100%;height:100%;display:block}
+.scene .rays{transform-origin:720px 360px;animation:turn 120s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.scene .rays{animation:none}}
+
+/* glass surfaces */
+.card,.feature,.quick a,.stat,.ring-card,.top,.tabs,.drawer,.seg button,.wnav button,.iconbtn,.btn,.search{
+  -webkit-backdrop-filter:blur(18px) saturate(1.25);backdrop-filter:blur(18px) saturate(1.25)}
+.card{background:var(--glass);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:var(--r)}
+.list > *{border-bottom:1px solid var(--line2)}
+.top{background:rgba(244,236,226,.55);border-bottom:1px solid rgba(255,255,255,.5)}
+.brand b{font-family:"Assistant",sans-serif;font-weight:800;font-size:21px;color:var(--moss-deep)}
+.logo{background:linear-gradient(145deg,#6B7D71,#3E4D44);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 14px -6px rgba(40,48,43,.6)}
+.logo svg{stroke:#F4E6D3}
+.iconbtn{background:rgba(255,255,255,.55);border-color:rgba(255,255,255,.7)}
+
+/* type */
+h1{font-family:"Assistant",sans-serif;font-weight:800;letter-spacing:-.01em;color:var(--moss-deep)}
+h2{color:var(--moss-deep);font-family:"Assistant",sans-serif;font-weight:700;font-size:19px}
+h2::before{background:linear-gradient(var(--apricot),var(--rosewood));width:5px;height:18px}
+h2 a{font-family:"Assistant",sans-serif;color:var(--moss)}
+.lead{color:var(--muted)}
+
+/* home hero */
+.hello{display:grid;gap:4px;margin:26px 0 6px}
+.hello h1{margin:0;font-size:clamp(34px,7vw,54px);line-height:1.05}
+.hello p{margin:0;color:var(--muted);font-size:16px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}
+@media (min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{position:relative;overflow:hidden;padding:14px 16px 34px;border-radius:20px;background:var(--glass-strong);border:1px solid var(--line);box-shadow:var(--shadow);text-decoration:none;color:inherit;display:grid;gap:2px}
+.stat .si{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:rgba(78,95,85,.1);color:var(--moss)}
+.stat .si svg{width:19px;height:19px}
+.stat .sl{font-size:13.5px;color:var(--muted);font-weight:600;margin-top:6px}
+.stat .sv{font-family:"Assistant",sans-serif;font-weight:800;font-size:34px;line-height:1;color:var(--ink)}
+.stat .sv small{font-family:"Assistant",sans-serif;font-size:14px;font-weight:700;color:var(--muted);margin-inline-start:4px}
+.stat svg.hill{position:absolute;inset-inline:0;bottom:0;width:100%;height:34px}
+.ring-card{display:flex;gap:18px;align-items:center;padding:18px;border-radius:var(--r);background:var(--glass);border:1px solid var(--line);box-shadow:var(--shadow);margin-top:12px}
+.ring{position:relative;width:118px;height:118px;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .rv{position:absolute;inset:0;display:grid;place-items:center;text-align:center;line-height:1.1}
+.ring .rv b{font-family:"Assistant",sans-serif;font-weight:800;font-size:28px;color:var(--moss-deep)}
+.ring .rv span{display:block;font-size:11.5px;color:var(--muted);font-weight:600}
+.legend2{display:grid;gap:10px;flex:1;min-width:0}
+.legend2 .lt{font-family:"Assistant",sans-serif;font-weight:700;font-size:18px;color:var(--moss-deep)}
+.legend2 div{display:flex;align-items:center;gap:8px;font-size:14.5px;color:var(--ink)}
+.legend2 i{width:10px;height:10px;border-radius:50%;flex:none}
+.legend2 b{margin-inline-start:auto;font-variant-numeric:tabular-nums}
+.legend2 .mini{height:6px;border-radius:9px;background:rgba(78,95,85,.12);overflow:hidden;margin-top:-4px}
+.legend2 .mini i{display:block;height:100%;border-radius:9px;width:auto}
+
+/* the two "next" cards – 3D glass */
+.feature{border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -12px 24px -18px rgba(40,48,43,.25),0 24px 44px -24px rgba(40,48,43,.55),0 6px 12px -8px rgba(40,48,43,.25);border-radius:26px;transform:translateZ(0)}
+.feature::after{opacity:.5;filter:blur(2px)}
+.feature.f-class{--tint:rgba(219,231,222,.72);--tint-dot:#9DAE9F;--tint-ink:#45554B;--tint-deep:#36443C;
+  background:linear-gradient(140deg,rgba(236,243,237,.82),rgba(190,208,196,.6))}
+.feature.f-exam{--tint:rgba(245,224,212,.72);--tint-dot:#D9A48C;--tint-ink:#7A4A3B;--tint-deep:#8E4634;
+  background:linear-gradient(140deg,rgba(250,236,226,.84),rgba(226,180,158,.58))}
+.feature .ficon{background:linear-gradient(150deg,rgba(255,255,255,.75),rgba(255,255,255,.25));color:var(--tint-deep);
+  box-shadow:inset 0 1px 0 #fff,0 10px 18px -10px rgba(40,48,43,.5);border:1px solid rgba(255,255,255,.7)}
+.feature .flabel{background:var(--tint-deep);box-shadow:0 6px 12px -8px var(--tint-deep)}
+.feature .ftitle{font-family:"Assistant",sans-serif;font-weight:800;font-size:24px}
+.feature .count div{background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.8);box-shadow:0 8px 14px -10px rgba(40,48,43,.45);border-radius:14px}
+.feature .count b{font-family:"Assistant",sans-serif;font-weight:800}
+
+/* quick links → glass tiles with a colored base */
+.quick a{background:var(--glass);border:1px solid var(--line);box-shadow:var(--shadow);color:var(--moss-deep);border-radius:18px;position:relative;overflow:hidden}
+.quick a::after{content:"";position:absolute;inset-inline:0;bottom:0;height:5px;background:var(--q)}
+.quick a svg{color:var(--moss)}
+
+/* course cards */
+.course{background:linear-gradient(150deg,rgba(255,255,255,.72),var(--tint-soft,rgba(255,255,255,.5)))!important}
+.course .n{font-family:"Assistant",sans-serif;font-weight:700;font-size:18px}
+.course::before{width:6px;box-shadow:0 0 18px var(--tint-dot)}
+.bar{background:rgba(78,95,85,.12)}
+
+/* buttons, pills, tabs */
+.btn{background:rgba(255,255,255,.6);border-color:rgba(255,255,255,.75)}
+.btn.primary{background:linear-gradient(150deg,#617468,#3E4D44);border-color:transparent;color:#F7EFE4;box-shadow:0 10px 18px -10px rgba(40,48,43,.7)}
+.btn.soft{background:rgba(255,255,255,.65)}
+.seg button{background:rgba(255,255,255,.5);border-color:rgba(255,255,255,.7)}
+.seg button[aria-pressed="true"]{background:var(--moss);color:#F4ECE0;border-color:transparent}
+.days{background:rgba(157,174,159,.3);color:var(--moss-deep)}
+.days.near{background:rgba(217,164,140,.35);color:#8E4634}
+.tabs{background:rgba(244,236,226,.62);border-top:1px solid rgba(255,255,255,.6)}
+.tabs a{color:var(--faint)}
+.tabs a.on{color:var(--moss-deep)}
+.tabs a.on .pill{background:rgba(78,95,85,.16)}
+.drawer{background:rgba(246,239,230,.86)}
+.overlay{background:rgba(40,48,43,.3)}
+.week .slot,.gev{box-shadow:0 6px 12px -10px rgba(40,48,43,.5)}
+.gwrap{background:var(--glass)}
+.gcol.today .ghead b{background:var(--moss)}
+.gcol.today .gbody{background:rgba(157,174,159,.16)}
+.foot{color:var(--muted)}
+.foot a{color:var(--moss)}
+mark{background:rgba(239,196,155,.55)}
+/* exams keep their warning red, tuned to the palette */
+.xtag{background:#B4533F}
+.gev.exam{border-color:#B4533F;background:rgba(252,236,230,.92)}
+.exam.isexam .name,.gev.exam b{color:#8E3A2A}
+
+/* desktop: the bottom bar becomes a dark glass rail */
+@media (min-width:1024px){
+  body{padding-bottom:30px;padding-right:262px}
+  .top{margin-right:-262px;padding-right:262px}
+  .top .brand{visibility:hidden}
+  .tabs{position:fixed;top:16px;bottom:16px;right:16px;left:auto;width:230px;border-radius:26px;border:1px solid rgba(255,255,255,.18);
+    background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 30%),linear-gradient(170deg,rgba(122,140,128,.72),rgba(92,110,99,.78));box-shadow:inset 0 1px 1px rgba(255,255,255,.5),0 30px 60px -30px rgba(20,26,22,.55)}
+  .tabs .wrap{display:flex;flex-direction:column;height:100%;padding:26px 14px;gap:4px}
+  .tabs .wrap::before{content:"ספורטתרפיה\Aמחזור ט׳";white-space:pre;font-family:"Assistant",sans-serif;font-weight:800;font-size:26px;line-height:1.1;color:#F4E6D3;padding:0 10px 22px;margin-bottom:10px;border-bottom:1px solid rgba(244,230,211,.2)}
+  .tabs .wrap::after{content:"לומדים. מתרגלים.\Aמצליחים.";white-space:pre;margin-top:auto;font-family:"Assistant",sans-serif;font-size:19px;line-height:1.35;color:rgba(244,230,211,.85);text-align:center;padding:18px 10px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(244,230,211,.15)}
+  .tabs a{flex-direction:row;justify-content:flex-start;gap:12px;padding:12px 12px;border-radius:14px;font-size:16px;color:rgba(244,230,211,.75)}
+  .tabs a.on{background:rgba(244,230,211,.16);color:#FFF7EC}
+  .tabs a.on .pill{background:none}
+  .tabs .pill{padding:0!important}
+}
+
+/* night: text that sits straight on the scene turns light */
+html.t-night .hello h1,html.t-night .hello p,html.t-night main > h1,html.t-night main > .lead,html.t-night main > h2,html.t-night .sync,html.t-night .foot,html.t-night .wnav div,html.t-night .wnav b{color:#F4ECE0}
+html.t-night main > h2 a,html.t-night .foot a{color:#E7D3B8}
+html.t-night .hello .dtile{background:rgba(251,247,241,.82)}
+/* the greeting with a date tile (from the study-planner reference) */
+.hello{grid-template-columns:auto 1fr;align-items:center;gap:6px 16px}
+.hello .dtile{grid-row:span 2;width:74px;border-radius:18px;overflow:hidden;text-align:center;background:var(--glass-strong);border:1px solid var(--line);box-shadow:var(--shadow)}
+.hello .dtile span{display:block;background:var(--rosewood);color:#FBEFE3;font-size:12.5px;font-weight:700;padding:3px 0}
+.hello .dtile b{display:block;font-family:"Assistant",sans-serif;font-weight:800;font-size:34px;line-height:1.25;color:var(--moss-deep)}
+/* week dots inside the semester card */
+.wdots{display:flex;gap:10px;margin-top:2px}
+.wdots span{display:grid;justify-items:center;gap:4px;font-size:11.5px;color:var(--muted);font-weight:700}
+.wdots i{width:22px;height:22px;border-radius:50%;border:2px solid rgba(78,95,85,.35);display:grid;place-items:center;background:rgba(255,255,255,.5)}
+.wdots i.done{background:var(--moss);border-color:var(--moss)}
+.wdots i.done::after{content:"";width:8px;height:4px;border:2px solid #F4ECE0;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.wdots i.today{border-color:var(--rosewood);box-shadow:0 0 0 3px rgba(168,96,74,.18)}
+.wdots i.free{opacity:.35}
+/* 3D clay icon tiles in the stats */
+.stat .si{background:radial-gradient(circle at 30% 25%,#fff,rgba(239,230,218,.9) 60%,rgba(201,187,168,.9));box-shadow:inset 0 -3px 6px rgba(78,95,85,.15),0 8px 14px -8px rgba(40,48,43,.45)}
+@media (min-width:1024px){ .top{background:transparent;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none} }
+
+/* tasks: which course it belongs to, at a glance */
+.task.hasc{position:relative;padding-inline-start:22px;background:linear-gradient(to left,color-mix(in srgb,var(--tint) 45%,transparent),transparent 70%)}
+.task.hasc::before{content:"";position:absolute;inset-inline-start:8px;top:12px;bottom:12px;width:5px;border-radius:5px;background:color-mix(in srgb,var(--tint-dot) 85%,#36443C)}
+.task .tcourse{display:inline-flex;align-items:center;gap:7px;justify-self:start;max-width:100%;font-size:14px;font-weight:800;color:var(--tint-deep);text-decoration:none;line-height:1.2;
+  padding:5px 12px 5px 14px;border-radius:16px;margin-bottom:3px;
+  background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,0) 55%),color-mix(in srgb,var(--tint-dot) 55%,#fff);
+  border:1px solid color-mix(in srgb,var(--tint-dot) 70%,#fff);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.9),inset 0 -3px 6px color-mix(in srgb,var(--tint-dot) 45%,transparent),0 6px 14px -8px color-mix(in srgb,var(--tint-dot) 90%,#000)}
+.task .tcourse::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:color-mix(in srgb,var(--tint-dot) 70%,#36443C);box-shadow:0 0 0 2px rgba(255,255,255,.7)}
+.task.done.hasc{background:none}
+.task.done.hasc::before{opacity:.35}
+.task.done .tcourse{opacity:.55;filter:saturate(.6)}
+
+/* liquid glass details: glossy pills and bubbles */
+.seg button,.btn,.days,.type,.iconbtn,.wnav button{
+  background-image:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,.05) 60%) !important;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.95),inset 0 -2px 5px rgba(255,255,255,.35),0 6px 14px -9px rgba(40,48,43,.45)}
+.seg button[aria-pressed="true"],.btn.primary{
+  background-image:linear-gradient(180deg,rgba(255,255,255,.32),rgba(255,255,255,0) 55%) !important;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.55),inset 0 -3px 7px rgba(0,0,0,.18),0 8px 16px -8px rgba(40,48,43,.6)}
+.type.hw{background-color:#DCE9F5;border:1px solid #C8DCEF}
+.type.work{background-color:#ECE3F6;border:1px solid #DDCFEF}
+.type.quiz{background-color:#F8E3D6;border:1px solid #F0D0BC}
+.days{border:1px solid rgba(255,255,255,.7)}
+.tick{width:30px;height:30px;border-radius:50%;
+  background:radial-gradient(circle at 35% 28%,#fff 0 22%,rgba(255,255,255,.55) 45%,rgba(255,255,255,.2) 70%),color-mix(in srgb,var(--tint-dot,#9DAE9F) 35%,#fff);
+  border:1.5px solid color-mix(in srgb,var(--tint-dot,#9DAE9F) 75%,#fff) !important;
+  box-shadow:inset 0 -3px 6px color-mix(in srgb,var(--tint-dot,#9DAE9F) 45%,transparent),0 5px 10px -6px rgba(40,48,43,.5)}
+.tick[aria-pressed="true"]{background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.6) 0 18%,transparent 50%),color-mix(in srgb,var(--tint-dot,#9DAE9F) 80%,#36443C)}
+.tick[aria-pressed="true"] svg{opacity:1;color:#fff}
+.tabs a.on .pill{background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,.1) 60%),rgba(157,174,159,.4);box-shadow:inset 0 1px 1px #fff,inset 0 -2px 5px rgba(78,95,85,.18),0 6px 12px -8px rgba(40,48,43,.5)}
+.card,.stat,.feature,.ring-card{box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 0 0 1px rgba(255,255,255,.35),0 18px 40px -22px rgba(40,48,43,.4),0 4px 10px -6px rgba(40,48,43,.15)}
+html.t-night main > h1,html.t-night main > h2,html.t-night .hello h1,html.t-night .lead{text-shadow:0 1px 2px rgba(20,28,24,.7),0 0 18px rgba(20,28,24,.55)}
 </style>
 </head>
 <body>
+<div class="scene" aria-hidden="true">
+<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" style="stop-color:var(--sky1)"/><stop offset=".55" style="stop-color:var(--sky2)"/><stop offset="1" style="stop-color:var(--sky3)"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" style="stop-color:var(--sun);stop-opacity:.85"/><stop offset=".45" style="stop-color:var(--sun);stop-opacity:.28"/><stop offset="1" style="stop-color:var(--sun);stop-opacity:0"/>
+    </radialGradient>
+    <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".22"/></linearGradient>
+  </defs>
+  <rect width="1440" height="900" fill="url(#sky)"/>
+  <g class="sun">
+    <circle cx="720" cy="360" r="330" fill="url(#glow)"/>
+    <g class="rays" stroke="var(--ray)" stroke-width="2" stroke-linecap="round" opacity=".55">
+      <line x1="570" y1="360" x2="515" y2="360"/><line x1="573" y1="331" x2="485" y2="313"/><line x1="581" y1="303" x2="531" y2="282"/><line x1="595" y1="277" x2="520" y2="227"/><line x1="614" y1="254" x2="575" y2="215"/><line x1="637" y1="235" x2="587" y2="160"/><line x1="663" y1="221" x2="642" y2="171"/><line x1="691" y1="213" x2="673" y2="125"/><line x1="720" y1="210" x2="720" y2="155"/><line x1="749" y1="213" x2="767" y2="125"/><line x1="777" y1="221" x2="798" y2="171"/><line x1="803" y1="235" x2="853" y2="160"/><line x1="826" y1="254" x2="865" y2="215"/><line x1="845" y1="277" x2="920" y2="227"/><line x1="859" y1="303" x2="909" y2="282"/><line x1="867" y1="331" x2="955" y2="313"/><line x1="870" y1="360" x2="925" y2="360"/>
+    </g>
+    <circle cx="720" cy="360" r="104" style="fill:var(--sun)"/>
+    <circle cx="720" cy="360" r="104" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3"/>
+  </g>
+  <g class="birds" fill="none" stroke="var(--bird)" stroke-width="2.4" stroke-linecap="round">
+    <path d="M930 210q12-10 24 0q12-10 24 0"/><path d="M1000 250q9-8 18 0q9-8 18 0"/><path d="M880 270q7-6 14 0q7-6 14 0"/>
+  </g>
+  <g class="hills">
+    <path fill="var(--h1)" d="M0 468C180 420 320 446 480 414C640 382 760 432 920 402C1080 372 1260 424 1440 392V900H0Z"/>
+    <path fill="var(--h2)" d="M0 548C200 486 360 566 560 516C760 466 900 548 1100 506C1260 472 1360 504 1440 486V900H0Z"/>
+    <path fill="var(--h3)" d="M0 628C160 586 300 646 500 606C700 566 820 656 1040 616C1220 584 1340 626 1440 606V900H0Z"/>
+    <path fill="var(--h4)" d="M0 704C220 646 380 726 620 686C860 646 980 726 1200 696C1320 678 1400 696 1440 686V900H0Z"/>
+    <path fill="var(--h5)" d="M0 774C240 724 420 806 680 766C920 730 1080 806 1300 776C1380 766 1420 776 1440 772V900H0Z"/>
+    <path fill="var(--h6)" d="M0 846C260 806 480 876 760 842C1020 812 1220 878 1440 846V900H0Z"/>
+  </g>
+  <g class="edges" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2">
+    <path d="M0 468C180 420 320 446 480 414C640 382 760 432 920 402C1080 372 1260 424 1440 392"/>
+    <path d="M0 548C200 486 360 566 560 516C760 466 900 548 1100 506C1260 472 1360 504 1440 486"/>
+    <path d="M0 628C160 586 300 646 500 606C700 566 820 656 1040 616C1220 584 1340 626 1440 606"/>
+    <path d="M0 704C220 646 380 726 620 686C860 646 980 726 1200 696C1320 678 1400 696 1440 686"/>
+    <path d="M0 774C240 724 420 806 680 766C920 730 1080 806 1300 776C1380 766 1420 776 1440 772"/>
+  </g>
+  <rect y="560" width="1440" height="340" fill="url(#mist)"/>
+  <defs>
+    <radialGradient id="b1" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#FFF6EC"/><stop offset=".55" stop-color="#F2C6A6"/><stop offset="1" stop-color="#C98F74"/></radialGradient>
+    <radialGradient id="b2" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#F7FBFF"/><stop offset=".55" stop-color="#B9CFE0"/><stop offset="1" stop-color="#7F9BB3"/></radialGradient>
+    <radialGradient id="b3" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#EFE6DA"/><stop offset="1" stop-color="#C9BBA8"/></radialGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#4E5F55" flood-opacity=".28"/></filter>
+  </defs>
+  <g class="balls" filter="url(#soft)">
+    <circle cx="1210" cy="600" r="46" fill="url(#b1)"/>
+    <circle cx="1290" cy="640" r="22" fill="url(#b2)"/>
+    <circle cx="190" cy="690" r="34" fill="url(#b2)"/>
+    <circle cx="250" cy="720" r="16" fill="url(#b3)"/>
+    <circle cx="560" cy="250" r="12" fill="url(#b3)"/>
+  </g>
+</svg>
+</div>
 <header class="top"><div class="wrap">
   <a class="brand" href="#home">
     <span class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2f6a61" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8l10-5 10 5-10 5z"/><path d="M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5"/></svg></span>
@@ -407,7 +652,8 @@ function examRow(e, opts={}){
 
 /* ---------- live data from the Google Sheet ---------- */
 const SHEET_ID = "1arc7EL5LwQw5zR0ZDuo5CroiIvkoVIrkPhJCWj2A6KQ";
-const LIVE = Object.assign({ tasks: [], schedule: [], classes: [], exams: [], summaries: [], at: 0, state: 'idle' }, store.get('live', {}));
+const DEMO = window.__DEMO__ || null;
+const LIVE = Object.assign({ tasks: [], schedule: [], classes: [], exams: [], summaries: [], at: 0, state: 'idle' }, DEMO || store.get('live', {}));
 LIVE.state = 'idle';
 const sheetReady = () => SHEET_ID && !SHEET_ID.startsWith('__');
 
@@ -473,7 +719,7 @@ const TYPES = { 'שיעורי בית':'hw', 'עבודה':'work', 'בוחן':'qui
 const DAYIDX = { 'ראשון':0, 'שני':1, 'שלישי':2, 'רביעי':3, 'חמישי':4, 'שישי':5, 'שבת':6, 'א':0, 'ב':1, 'ג':2, 'ד':3, 'ה':4, 'ו':5 };
 
 async function loadLive(){
-  if (!sheetReady()) return;
+  if (!sheetReady() || DEMO) return;
   LIVE.state = 'loading'; paintSync();
   try{
     const [rt, rs, rk, rx, rm, rd] = await Promise.allSettled([gviz('משימות'), gviz('מערכת שעות'), gviz('מערכת מהמכללה'), gviz('מבחנים מהמכללה'), gviz('סיכומים'), gviz('הגשות מהמכללה')]);
@@ -523,6 +769,7 @@ async function loadLive(){
   if (r !== 'search' && r !== 'pick'){ const y = scrollY; render(); scrollTo(0, y); } else paintSync();
 }
 function syncLine(){
+  if (DEMO) return '<div class="sync" id="sync"><span>תצוגה מקדימה עם נתונים לדוגמה</span></div>';
   if (!sheetReady()) return '';
   const ago = LIVE.at ? Math.round((Date.now() - LIVE.at)/6e4) : null;
   const txt = LIVE.state === 'loading' ? 'מתעדכן…' : LIVE.state === 'error' ? 'לא הצלחתי להתעדכן עכשיו' + (LIVE.at ? ', מוצג המידע האחרון' : '')
@@ -569,7 +816,7 @@ function nextClass(onlyMine = true, cid = null){
 function classBanner(cid){
   const n = nextClass(!cid, cid);
   if (!n){
-    if (cid || !sheetReady()) return '';
+    if (cid || (!sheetReady() && !DEMO)) return '';
     return `<section class="feature" style="--tint:#e4eef6;--tint-dot:#A6CEF0;--tint-ink:#3b6584;--tint-deep:#2e5574">
       <div class="ficon">${ICON.clock}</div><div class="fbody"><div class="flabel">השיעור הבא</div>
       <div class="fmeta">${LIVE.state === 'loading' ? 'טוען את המערכת…' : 'המערכת מהמכללה עוד לא נטענה. היא תופיע כאן אחרי הריצה הבאה של הסקריפט.'}</div></div></section>`;
@@ -646,10 +893,11 @@ function taskRow(t, opts = {}){
   const c = t.c ? shown(t.c) : null; const d = doneTasks().has(t.id); const n = t.date ? daysTo(t.date) : null;
   const pre = t.k === 'msg' ? '' : t.k === 'quiz' ? 'ב' : t.submit ? 'להגשה עד ' : 'לבצע עד ';
   const due = t.date ? `${pre}יום ${DAYS[toDate(t.date).getDay()]} ${shortDate(t.date)}${t.time ? ' · ' + t.time : ''}` : '';
-  return `<div class="task${d ? ' done' : ''}" style="${c ? tintVars(c) : ''}">
+  return `<div class="task${c ? ' hasc' : ''}${d ? ' done' : ''}" style="${c ? tintVars(c) : ''}">
     ${t.k !== 'msg' ? `<button class="tick" type="button" data-t="${esc(t.id)}" aria-pressed="${d}" aria-label="סימון: סיימתי">${ICON.check}</button>` : ''}
     <div class="body">
-      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><span class="type ${t.k}">${esc(t.type)}</span>${c && !opts.noCourse ? `<a class="tag" href="#c-${c.id}" style="text-decoration:none"><i class="dot"></i>${esc(c.name)}</a>` : ''}</div>
+      ${c && !opts.noCourse ? `<a class="tcourse" href="#c-${c.id}">${esc(c.name)}</a>` : ''}
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><span class="type ${t.k}">${esc(t.type)}</span></div>
       <div class="ttl">${esc(t.title)}</div>
       ${due ? `<div class="sub">${due}</div>` : ''}
       ${t.det ? `<div class="det">${esc(t.det)}</div>` : ''}
@@ -739,7 +987,7 @@ function lessonRow(k, opts = {}){
 }
 
 function tasksView(){
-  if (!sheetReady()) return `<main class="wrap"><h1>משימות</h1><div class="card empty">עוד לא חיברנו את טבלת העדכונים.</div></main>`;
+  if (!sheetReady() && !DEMO) return `<main class="wrap"><h1>משימות</h1><div class="card empty">עוד לא חיברנו את טבלת העדכונים.</div></main>`;
   const f = store.get('taskFilter', 'all'); const hide = store.get('hideDone', false); const dn = doneTasks();
   let l = dueTasks().filter(t => !t.c || isMine(t.c)).filter(t => f === 'all' || t.k === f);
   if (hide) l = l.filter(t => !dn.has(t.id));
@@ -763,6 +1011,49 @@ function tasksView(){
 }
 
 /* ---------- views ---------- */
+const SEM = { start: '2026-11-01', end: '2027-01-29' };
+function greeting(){ const h = new Date().getHours(); return (h < 5 ? 'לילה טוב' : h < 12 ? 'בוקר טוב' : h < 17 ? 'צהריים טובים' : h < 21 ? 'ערב טוב' : 'לילה טוב') + ', מחזור ט׳'; }
+function todayLine(){ const t = new Date(); const sem = Math.min(100, Math.max(0, Math.round((today0() - toDate(SEM.start)) / (toDate(SEM.end) - toDate(SEM.start)) * 100)));
+  const wk = Math.max(1, Math.floor((today0() - toDate(SEM.start)) / (7*864e5)) + 1);
+  return 'יום ' + DAYS[t.getDay()] + ', ' + t.getDate() + ' ב' + MONTHS[t.getMonth()] + (sem < 100 ? ' · שבוע ' + wk + ' בסמסטר' : ''); }
+const HILL = c => `<svg class="hill" viewBox="0 0 200 34" preserveAspectRatio="none"><path d="M0 22C30 8 60 24 95 14C130 4 160 20 200 10V34H0Z" fill="${c}" opacity=".55"/><path d="M0 28C40 18 80 32 120 22C150 15 180 26 200 22V34H0Z" fill="${c}"/></svg>`;
+function statsRow(up){
+  const dn = doneTasks();
+  const open = dueTasks().filter(t => (!t.c || isMine(t.c)) && !dn.has(t.id) && (!t.date || daysTo(t.date) >= 0)).length;
+  const ws = weekStart(); const weekLessons = dayBlocks(ws, 6).reduce((n, d) => n + d.ls.filter(k => !k.exam && k.c).length, 0);
+  const nx = up[0]; const dx = nx ? daysTo(nx.date) : null;
+  const all = myCourses().map(progress).reduce((a, p) => ({ n: a.n + p.n, k: a.k + p.k }), { n: 0, k: 0 });
+  const pct = all.n ? Math.round(all.k * 100 / all.n) : 0;
+  const tile = (href, icon, label, val, unit, color) => `<a class="stat" href="${href}"><span class="si">${icon}</span><span class="sl">${label}</span><span class="sv">${val}${unit ? `<small>${unit}</small>` : ''}</span>${HILL(color)}</a>`;
+  return `<div class="stats">
+    ${tile('#exams', ICON.exam, 'עד המבחן הבא', dx == null ? '–' : dx, dx == null ? '' : dx === 1 ? 'יום' : 'ימים', '#D9A48C')}
+    ${tile('#tasks', ICON.list, 'משימות פתוחות', open, '', '#EFC49B')}
+    ${tile('#schedule', ICON.grid, 'שיעורים השבוע', weekLessons, '', '#9DAE9F')}
+    ${tile('#plan', ICON.check, 'עברתי על סיכומים', pct, '%', '#BE9584')}
+  </div>`;
+}
+function ringCard(){
+  const total = toDate(SEM.end) - toDate(SEM.start); const sem = Math.min(100, Math.max(0, Math.round((today0() - toDate(SEM.start)) / total * 100)));
+  const left = Math.max(0, Math.round((toDate(SEM.end) - today0()) / 864e5));
+  const dn = doneTasks(); const tasks = dueTasks().filter(t => !t.c || isMine(t.c));
+  const tp = tasks.length ? Math.round(tasks.filter(t => dn.has(t.id)).length * 100 / tasks.length) : 0;
+  const exAll = examsSorted().filter(e => isMine(e.c) && e.moed === 'א'); const exDone = exAll.filter(e => daysTo(e.date) < 0).length;
+  const C = 2 * Math.PI * 52;
+  const row = (color, label, val, pct) => `<div><i style="background:${color}"></i>${label}<b>${val}</b></div><div class="mini"><i style="width:${pct}%;background:${color}"></i></div>`;
+  return `<section class="ring-card">
+    <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(78,95,85,.13)" stroke-width="12"/>
+      <circle cx="60" cy="60" r="52" fill="none" stroke="url(#rg)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C * sem / 100} ${C}"/>
+      <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9DAE9F"/><stop offset="1" stop-color="#4E5F55"/></linearGradient></defs></svg>
+      <div class="rv"><div><b>${sem}%</b><span>מהסמסטר</span></div></div></div>
+    <div class="legend2"><div class="lt">הסמסטר שלי</div>
+      ${row('#4E5F55', 'ימים עד סוף הסמסטר', left, sem)}
+      ${row('#EFC49B', 'משימות שבוצעו', tp + '%', tp)}
+      ${row('#D9A48C', "מבחני מועד א' מאחוריי", exDone + '/' + exAll.length, exAll.length ? exDone * 100 / exAll.length : 0)}
+      <div class="wdots" aria-label="השבוע">${dayBlocks(weekStart(), 6).map(d => { const n = daysTo(d.ds); const has = d.ls.some(k => k.c && !k.exam);
+        return `<span><i class="${n < 0 ? 'done' : n === 0 ? 'today' : ''}${has ? '' : ' free'}"></i>${'אבגדהו'[d.d.getDay()]}׳</span>`; }).join('')}</div>
+    </div>
+  </section>`;
+}
 function homeView(){
   const mine = myCourses();
   const up = examsSorted().filter(e => isMine(e.c) && daysTo(e.date) >= 0);
@@ -790,14 +1081,15 @@ function homeView(){
       ${pr.n ? `<div><div class="bar"><i style="width:${pr.p}%"></i></div><div class="f" style="margin-top:4px"><span>עברת על ${pr.k} מתוך ${pr.n}</span><span>${pr.p}%</span></div></div>` : ''}
     </a>`; }).join('');
   return `<main class="wrap">
-    <h1>היי 👋</h1>
-    <p class="lead">${esc(DATA.semester)} · הכל במקום אחד: שיעורים, משימות, מבחנים וסיכומים.</p>
+    <section class="hello"><div class="dtile"><span>${MONTHS[new Date().getMonth()]}</span><b>${new Date().getDate()}</b></div><h1>${greeting()}</h1><p>${todayLine()}</p></section>
     <div class="features">${classBanner()}${hero}</div>
+    ${statsRow(up)}
+    ${ringCard()}
     <nav class="quick">
-      <a href="#schedule" style="--q:#A6CEF0">${ICON.grid}<span>מערכת שעות</span></a>
-      <a href="#exams" style="--q:#F3B4D2">${ICON.exam}<span>לוח מבחנים</span></a>
-      <a href="#tasks" style="--q:#A9DDB6">${ICON.list}<span>משימות</span></a>
-      <a href="#plan" style="--q:#F2E29B">${ICON.check}<span>תכנון חזרה</span></a>
+      <a href="#schedule" style="--q:#9DAE9F">${ICON.grid}<span>מערכת שעות</span></a>
+      <a href="#exams" style="--q:#D9A48C">${ICON.exam}<span>לוח מבחנים</span></a>
+      <a href="#tasks" style="--q:#EFC49B">${ICON.list}<span>משימות</span></a>
+      <a href="#plan" style="--q:#BE9584">${ICON.check}<span>תכנון חזרה</span></a>
     </nav>
     ${homeTasks()}
     ${up.length > 1 ? `<h2>המבחנים הבאים <a href="#exams">לוח מבחנים</a></h2><div class="card list">${up.slice(1,5).map(e => examRow(e)).join('')}</div>` : ''}
@@ -1001,7 +1293,9 @@ function tick(){
 }
 
 /* ---------- router ---------- */
+function skyClass(){ const h = new Date().getHours(); document.documentElement.className = h < 5 || h >= 20 ? 't-night' : h < 11 ? 't-morning' : h < 16 ? 't-day' : 't-dusk'; }
 function render(){
+  skyClass();
   const route = (location.hash || '#home').slice(1) || 'home';
   let html;
   if (route.startsWith('c-') && byId(route.slice(2))) html = courseView(byId(route.slice(2)));
