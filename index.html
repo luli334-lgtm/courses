@@ -480,6 +480,107 @@ html.t-night .hello .dtile{background:rgba(251,247,241,.82)}
 .tabs a.on .pill{background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,.1) 60%),rgba(157,174,159,.4);box-shadow:inset 0 1px 1px #fff,inset 0 -2px 5px rgba(78,95,85,.18),0 6px 12px -8px rgba(40,48,43,.5)}
 .card,.stat,.feature,.ring-card{box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 0 0 1px rgba(255,255,255,.35),0 18px 40px -22px rgba(40,48,43,.4),0 4px 10px -6px rgba(40,48,43,.15)}
 html.t-night main > h1,html.t-night main > h2,html.t-night .hello h1,html.t-night .lead{text-shadow:0 1px 2px rgba(20,28,24,.7),0 0 18px rgba(20,28,24,.55)}
+.stale{display:flex;gap:12px;align-items:flex-start;margin:4px 0 16px;padding:14px 16px;border-radius:18px;
+  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.1) 60%),#F6DCCF;border:1px solid #EDBFA9;color:#7A3826;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.9),0 12px 26px -16px rgba(122,56,38,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.stale .si{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;
+  background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.55),transparent 55%),#B8583F;box-shadow:0 4px 8px -4px rgba(122,56,38,.7)}
+.stale b{display:block;font-size:15px;line-height:1.35}
+.stale span:not(.si){display:block;font-size:13.5px;line-height:1.45;color:#8A4A37;margin-top:2px}
+
+/* ===== refine: quieter colour, Apple-style surfaces ===== */
+:root{--ink:#1d1d1f;--muted:#6e6e73;--faint:#8e8e93;--line:rgba(255,255,255,.7);--line2:rgba(0,0,0,.06);
+  --glass:rgba(255,255,255,.62);--glass-strong:rgba(255,255,255,.78);--accent:#1d1d1f;--accent-ink:#1d1d1f;--accent-soft:rgba(118,118,128,.12);
+  --shadow:0 0 0 .5px rgba(0,0,0,.05),0 1px 2px rgba(0,0,0,.04),0 10px 30px -14px rgba(0,0,0,.16)}
+body,button,input,select{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Assistant",system-ui,sans-serif}
+h1,h2,.brand b,.hello .dtile b,.feature .count b,.stat b{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Assistant",system-ui,sans-serif!important}
+h1{color:var(--ink);font-weight:700;letter-spacing:-.022em}
+h2{color:var(--ink);font-weight:650;letter-spacing:-.01em}
+h2::before{display:none}
+h2 a,.lead{color:var(--muted)}
+/* the landscape stays, but as a soft, almost monochrome backdrop */
+.scene svg{filter:saturate(.38) brightness(1.07) contrast(.92)}
+.scene::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(248,248,246,.55),rgba(248,248,246,.25) 60%,rgba(248,248,246,.4))}
+html.t-night .scene svg{filter:saturate(.3) brightness(.95)}
+html.t-night .scene::after{background:rgba(28,30,29,.18)}
+.scene .birds,.scene .balls{display:none}
+.scene .rays{opacity:.25}
+/* surfaces: white frosted glass, hairline edge, soft shadow */
+.card,.feature,.quick a,.stat,.ring-card,.search,.top,.tabs,.drawer{-webkit-backdrop-filter:blur(28px) saturate(1.8);backdrop-filter:blur(28px) saturate(1.8)}
+.card,.stat,.ring-card,.feature,.hello .dtile{background:var(--glass);border:.5px solid rgba(255,255,255,.8)!important;box-shadow:var(--shadow)!important}
+.feature{border-radius:24px}
+.feature.f-class,.feature.f-exam{background:rgba(255,255,255,.7)!important;--tint-ink:var(--muted)}
+.feature.f-class{--tint-deep:#1d1d1f}
+.feature.f-exam{--tint-deep:#c0392b}
+.feature .ficon{background:rgba(118,118,128,.1)!important;box-shadow:none!important;color:var(--ink)}
+.feature.f-exam .ficon{background:rgba(255,59,48,.09)!important;color:#c0392b}
+.feature .flabel{background:rgba(118,118,128,.12)!important;color:var(--ink)!important;box-shadow:none!important;font-weight:650}
+.feature.f-exam .flabel{background:rgba(255,59,48,.1)!important;color:#c0392b!important}
+.feature .count div{background:rgba(118,118,128,.08)!important;border:0!important;box-shadow:none!important}
+.feature .count b{color:var(--ink)!important;font-weight:600}
+.feature.f-exam .count b{color:#c0392b!important}
+.feature .cdl{color:var(--muted)!important;font-weight:600}
+.stat svg.hill{opacity:.28;filter:saturate(.3)}
+.stat .si{background:rgba(118,118,128,.1)!important;box-shadow:none!important}
+.hello .dtile span{background:#fff!important;color:#ff3b30!important;font-weight:650}
+.hello .dtile b{color:var(--ink)!important;font-weight:400!important;line-height:1.1!important;padding-bottom:6px}
+/* controls: iOS-like */
+.seg button,.btn,.days,.type,.iconbtn,.wnav button{background-image:none!important;box-shadow:0 0 0 .5px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.05)!important}
+.seg button{background:rgba(255,255,255,.6)!important;color:var(--ink)}
+.seg button[aria-pressed="true"],.btn.primary{background:#1d1d1f!important;color:#fff!important;border-color:transparent!important}
+.btn.soft{background:rgba(118,118,128,.12)!important;color:var(--ink)!important}
+.type.hw,.type.work,.type.quiz{background-color:rgba(118,118,128,.1)!important;border:0!important;color:var(--muted)!important}
+.days{background:rgba(118,118,128,.1)!important;border:0!important;color:var(--ink)!important}
+.tick{background:#fff!important;box-shadow:none!important}
+.tick[aria-pressed="true"]{background:color-mix(in srgb,var(--tint-dot,#8e8e93) 85%,#1d1d1f)!important}
+/* tasks: the course stays clear, just calmer */
+.task.hasc{background:none!important;padding-inline-start:20px}
+.task.hasc::before{width:4px;background:var(--tint-dot)!important}
+.task .tcourse{background:color-mix(in srgb,var(--tint-dot) 22%,#fff)!important;border:0!important;box-shadow:none!important;color:color-mix(in srgb,var(--tint-dot) 35%,#1d1d1f)!important;font-weight:650}
+.task .tcourse::before{background:var(--tint-dot)!important;box-shadow:none!important}
+/* tab bar & side rail */
+.tabs{background:rgba(250,250,250,.72)!important;border-top:.5px solid rgba(0,0,0,.08)!important}
+.tabs a{color:var(--faint)}
+.tabs a.on{color:var(--ink)!important}
+.tabs a.on .pill{background:rgba(118,118,128,.12)!important;box-shadow:none!important}
+.logo{background:linear-gradient(160deg,#3a3a3c,#1d1d1f)!important}
+.logo svg{stroke:#fff}
+@media (min-width:1024px){
+  .tabs{background:rgba(255,255,255,.62)!important;border:.5px solid rgba(255,255,255,.85)!important;box-shadow:var(--shadow)!important}
+  .tabs .wrap::before{color:var(--ink)!important;font-weight:700;border-bottom-color:rgba(0,0,0,.06)!important}
+  .tabs .wrap::after{color:var(--muted)!important;background:rgba(118,118,128,.08)!important;border:0!important}
+  .tabs a{color:var(--muted)!important}
+  .tabs a.on{background:rgba(118,118,128,.12)!important;color:var(--ink)!important}
+}
+html.t-night .hello h1,html.t-night .hello p,html.t-night main > h1,html.t-night main > .lead,html.t-night main > h2,html.t-night .sync,html.t-night .foot,html.t-night .wnav div,html.t-night .wnav b{color:#f5f5f7}
+/* the stale notice: Apple-style orange, calm */
+.stale{background:rgba(255,255,255,.75)!important;border:.5px solid rgba(255,149,0,.35)!important;color:var(--ink)!important;box-shadow:var(--shadow)!important}
+.stale .si{background:#ff9500!important;box-shadow:none!important}
+.stale span:not(.si){color:var(--muted)!important}
+.feature::after{display:none}
+.brand b{color:var(--ink)!important}
+.feature .ftitle .cdot,.feature .cdot{box-shadow:0 0 0 3px rgba(255,255,255,.9)}
+.scene svg{filter:saturate(.68) brightness(1.03) contrast(.96)}
+.scene::after{background:linear-gradient(180deg,rgba(248,248,246,.08),rgba(248,248,246,.22) 55%,rgba(248,248,246,.38))}
+.scene .rays{opacity:.45}
+.hello h1{color:#1d1d1f}
+.hello p{color:#4a4a4f}
+.feature.f-class{background:linear-gradient(135deg,rgba(226,238,230,.82),rgba(255,255,255,.7) 65%)!important}
+.feature.f-exam{background:linear-gradient(135deg,rgba(252,228,224,.82),rgba(255,255,255,.7) 65%)!important}
+.scene svg{filter:saturate(.85) brightness(1.01)}
+.scene::after{background:linear-gradient(180deg,rgba(248,248,246,0),rgba(248,248,246,.15) 55%,rgba(248,248,246,.3))}
+.feature.f-class{background:linear-gradient(135deg,rgba(208,228,216,.9),rgba(240,246,242,.78) 70%)!important}
+.feature.f-exam{background:linear-gradient(135deg,rgba(250,214,208,.9),rgba(253,242,240,.78) 70%)!important}
+.hello .dtile{box-shadow:0 0 0 .5px rgba(0,0,0,.05),0 12px 26px -12px rgba(0,0,0,.22)!important}
+.htasks{margin-top:18px}
+.htasks .hth{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 10px}
+.htasks .hth h2{margin:0;display:flex;align-items:center;gap:8px;font-size:21px}
+.htasks .hth > a{font-size:14px;font-weight:600;color:var(--muted);text-decoration:none;background:rgba(255,255,255,.6);padding:5px 12px;border-radius:99px;box-shadow:0 0 0 .5px rgba(0,0,0,.06)}
+.hcount{min-width:24px;height:24px;padding:0 7px;border-radius:99px;background:#1d1d1f;color:#fff;font-size:13px;font-weight:700;display:inline-grid;place-items:center}
+.htasks .card.list{background:rgba(255,255,255,.82)!important;box-shadow:0 0 0 .5px rgba(0,0,0,.05),0 18px 40px -18px rgba(0,0,0,.25)!important}
+.htasks .hdone{text-align:center;color:var(--muted);padding:18px}
+html.t-night .htasks .hth h2{color:#f5f5f7}
+html.t-dusk .scene svg{filter:saturate(.6) brightness(1.03)}
 </style>
 </head>
 <body>
@@ -722,7 +823,7 @@ async function loadLive(){
   if (!sheetReady() || DEMO) return;
   LIVE.state = 'loading'; paintSync();
   try{
-    const [rt, rs, rk, rx, rm, rd] = await Promise.allSettled([gviz('משימות'), gviz('מערכת שעות'), gviz('מערכת מהמכללה'), gviz('מבחנים מהמכללה'), gviz('סיכומים'), gviz('הגשות מהמכללה')]);
+    const [rt, rs, rk, rx, rm, rd, rst] = await Promise.allSettled([gviz('משימות'), gviz('מערכת שעות'), gviz('מערכת מהמכללה'), gviz('מבחנים מהמכללה'), gviz('סיכומים'), gviz('הגשות מהמכללה'), gviz('סטטוס')]);
     if (![rt, rs, rk, rx, rm, rd].some(r => r.status === 'fulfilled')) throw new Error('sheet');
     const ok = (r, ...n) => r.status === 'fulfilled' && hasCols(r.value, ...n) ? r.value : null;
     const t = ok(rt, 'קורס', 'כותרת'), s = ok(rs, 'יום', 'התחלה');
@@ -762,8 +863,9 @@ async function loadLive(){
       return { c: c ? c.id : null, moed: (r['מועד'] || 'א').replace(/['׳]/g,''), kind: r['סוג'] || 'מסכם', date: normDate(r['תאריך']),
         time: normTime(r['התחלה']) || '09:00', end: normTime(r['סיום']), room: r['מיקום'] || 'טרם נקבע' };
     }).filter(x => x.c && x.date); if (ex.length) LIVE.exams = ex; }
+    if (ok(rst, 'עדכון אחרון')){ const v = Date.parse((sheetRows(rst.value)[0] || {})['עדכון אחרון'] || ''); if (v) LIVE.college = v; }
     LIVE.at = Date.now(); LIVE.state = 'ok';
-    store.set('live', { tasks: LIVE.tasks, schedule: LIVE.schedule, classes: LIVE.classes, exams: LIVE.exams, summaries: LIVE.summaries, at: LIVE.at });
+    store.set('live', { tasks: LIVE.tasks, schedule: LIVE.schedule, classes: LIVE.classes, exams: LIVE.exams, summaries: LIVE.summaries, at: LIVE.at, college: LIVE.college });
   }catch(e){ LIVE.state = 'error'; }
   const r = (location.hash||'').slice(1);
   if (r !== 'search' && r !== 'pick'){ const y = scrollY; render(); scrollTo(0, y); } else paintSync();
@@ -774,7 +876,19 @@ function syncLine(){
   const ago = LIVE.at ? Math.round((Date.now() - LIVE.at)/6e4) : null;
   const txt = LIVE.state === 'loading' ? 'מתעדכן…' : LIVE.state === 'error' ? 'לא הצלחתי להתעדכן עכשיו' + (LIVE.at ? ', מוצג המידע האחרון' : '')
     : ago == null ? '' : ago < 1 ? 'מעודכן עכשיו' : 'עודכן לפני ' + (ago < 60 ? ago + ' דק׳' : Math.round(ago/60) + ' שע׳');
-  return `<div class="sync" id="sync"><span>${txt}</span>${LIVE.state !== 'loading' ? '<button type="button" data-refresh="1">רענון</button>' : ''}</div>`;
+  const ch = collegeAge(), cm = ch == null ? null : Math.round(ch * 60);
+  const col = cm == null || LIVE.state === 'loading' ? '' : ' · המערכת מהמכללה: ' + (cm < 2 ? 'עכשיו' : cm < 60 ? 'לפני ' + cm + ' דק׳' : cm < 48*60 ? 'לפני ' + Math.round(cm/60) + ' שע׳' : 'לפני ' + Math.round(cm/1440) + ' ימים');
+  return `<div class="sync" id="sync"><span>${txt}${col}</span>${LIVE.state !== 'loading' ? '<button type="button" data-refresh="1">רענון</button>' : ''}</div>`;
+}
+// the college timetable is copied into the sheet every hour by the Apps Script; if that stops, say so plainly
+const STALE_H = 6;
+function collegeAge(){ return LIVE.college ? (Date.now() - LIVE.college) / 36e5 : null; }
+function staleNote(){
+  const h = collegeAge(); if (h == null || h < STALE_H) return '';
+  const d = new Date(LIVE.college);
+  const when = `יום ${DAYS[d.getDay()]} ${d.getDate()}.${d.getMonth()+1} בשעה ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+  return `<div class="stale" role="status"><span class="si">!</span><div><b>המערכת מהמכללה לא התעדכנה מאז ${when}</b>
+    <span>שינויים מהזמן האחרון (שיעור שזז, חדר אחר, תרגול נוסף) אולי לא מופיעים כאן. כדאי לבדוק בידיעון.</span></div></div>`;
 }
 function paintSync(){ const el = $('#sync'); if (el) el.outerHTML = syncLine(); }
 
@@ -915,7 +1029,7 @@ function scheduleView(){
   if (!LIVE.classes.length) return `<main class="wrap"><h1>מערכת שעות</h1><div class="card empty">המערכת מהמכללה עוד לא נטענה. היא מתעדכנת אוטומטית כל שעה.</div>${syncLine()}</main>`;
   const mode = store.get('schedMode', 'week');
   const seg = `<div class="seg"><button type="button" data-mode="week" aria-pressed="${mode==='week'}">טבלה שבועית</button><button type="button" data-mode="list" aria-pressed="${mode==='list'}">רשימה</button></div>`;
-  const head = `<h1>מערכת שעות</h1><p class="lead">מתעדכנת אוטומטית מהידיעון של המכללה, בערך פעם בשעה.</p>`;
+  const head = `<h1>מערכת שעות</h1><p class="lead">מתעדכנת אוטומטית מהידיעון של המכללה, בערך פעם בשעה.</p>${staleNote()}`;
   if (mode === 'week'){
     const ws = new Date(weekStart().getTime() + weekOff*7*864e5);
     const days = dayBlocks(ws, 6);
@@ -1081,8 +1195,9 @@ function homeView(){
       ${pr.n ? `<div><div class="bar"><i style="width:${pr.p}%"></i></div><div class="f" style="margin-top:4px"><span>עברת על ${pr.k} מתוך ${pr.n}</span><span>${pr.p}%</span></div></div>` : ''}
     </a>`; }).join('');
   return `<main class="wrap">
-    <section class="hello"><div class="dtile"><span>${MONTHS[new Date().getMonth()]}</span><b>${new Date().getDate()}</b></div><h1>${greeting()}</h1><p>${todayLine()}</p></section>
+    <section class="hello"><div class="dtile"><span>${MONTHS[new Date().getMonth()]}</span><b>${new Date().getDate()}</b></div><h1>${greeting()}</h1><p>${todayLine()}</p></section>${staleNote()}
     <div class="features">${classBanner()}${hero}</div>
+    ${homeTasks()}
     ${statsRow(up)}
     ${ringCard()}
     <nav class="quick">
@@ -1091,7 +1206,6 @@ function homeView(){
       <a href="#tasks" style="--q:#EFC49B">${ICON.list}<span>משימות</span></a>
       <a href="#plan" style="--q:#BE9584">${ICON.check}<span>תכנון חזרה</span></a>
     </nav>
-    ${homeTasks()}
     ${up.length > 1 ? `<h2>המבחנים הבאים <a href="#exams">לוח מבחנים</a></h2><div class="card list">${up.slice(1,5).map(e => examRow(e)).join('')}</div>` : ''}
     ${weekView()}
     <h2>הקורסים שלי <a href="#pick">בחירת קורסים</a></h2>
@@ -1105,9 +1219,14 @@ function homeTasks(){
   const dn = doneTasks();
   const open = sortTasks(dueTasks().filter(t => (!t.c || isMine(t.c)) && !dn.has(t.id) && t.date && daysTo(t.date) >= 0 && daysTo(t.date) <= 14)).slice(0, 4);
   const m = msgs().filter(t => (!t.c || isMine(t.c)) && (!t.date || daysTo(t.date) >= -7)).slice(-2).reverse();
-  if (!open.length && !m.length) return '';
+  const all = dueTasks().filter(t => (!t.c || isMine(t.c)) && !dn.has(t.id) && t.date && daysTo(t.date) >= 0).length;
+  // tasks sit right under the next class / next exam, in their own raised card, so they're the first thing after the countdowns
   return `${m.length ? `<h2>הודעות</h2><div class="card list">${m.map(t => taskRow(t)).join('')}</div>` : ''}
-    ${open.length ? `<h2>משימות קרובות <a href="#tasks">כל המשימות</a></h2><div class="card list">${open.map(t => taskRow(t)).join('')}</div>` : ''}`;
+    <section class="htasks">
+      <div class="hth"><h2>משימות קרובות${all ? `<span class="hcount">${all}</span>` : ''}</h2><a href="#tasks">כל המשימות</a></div>
+      ${open.length ? `<div class="card list">${open.map(t => taskRow(t)).join('')}</div>`
+        : `<div class="card empty hdone">אין משימות פתוחות לשבועיים הקרובים 🎉</div>`}
+    </section>`;
 }
 
 function examsView(){
