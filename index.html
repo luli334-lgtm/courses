@@ -228,7 +228,7 @@ main > .feature{margin-top:16px}
 .wnav div{font-size:15px;color:var(--muted)}
 .wnav b{color:var(--ink)}
 .gwrap{overflow-x:auto;padding:8px 6px 10px}
-.grid7{display:grid;grid-template-columns:42px repeat(6,minmax(118px,1fr));min-width:760px}
+.grid7{display:grid;grid-template-columns:42px repeat(var(--n,6),minmax(118px,1fr));min-width:760px}
 .gcol{border-inline-start:1px solid var(--line2)}
 .gcol.today .ghead b{color:#fff;background:var(--accent);padding:1px 9px;border-radius:99px}
 .gcol.today .gbody{background:rgba(169,221,182,.12)}
@@ -581,6 +581,20 @@ html.t-night .hello h1,html.t-night .hello p,html.t-night main > h1,html.t-night
 .htasks .hdone{text-align:center;color:var(--muted);padding:18px}
 html.t-night .htasks .hth h2{color:#f5f5f7}
 html.t-dusk .scene svg{filter:saturate(.6) brightness(1.03)}
+/* phone: the whole week fits on screen, no sideways scrolling */
+@media (max-width:699px){
+  .gwrap{overflow-x:visible;padding:6px 2px 8px}
+  .grid7{min-width:0;grid-template-columns:30px repeat(var(--n,6),minmax(0,1fr))}
+  .ghead{height:40px;font-size:12.5px}
+  .ghead span{font-size:10px}
+  .gcol.today .ghead b{padding:1px 6px}
+  .gtimes .gbody span{font-size:9.5px;inset-inline-end:3px}
+  .gsp{font-size:9.5px;margin:0 1px 3px;padding:2px 3px}
+  .gev{padding:3px 3px 2px;border-radius:7px;gap:0}
+  .gev b{font-size:10px;line-height:1.2;font-weight:700;overflow-wrap:normal;word-break:normal}
+  .gev span:not(.xtag){display:none}
+  .gev .xtag{display:block;font-size:9px;line-height:1.15;color:#c0392b;font-weight:700;white-space:normal;background:none!important;padding:0!important}
+}
 </style>
 </head>
 <body>
@@ -1037,12 +1051,17 @@ function scheduleView(){
     const mins = t => { const [h,m] = t.split(':').map(Number); return h*60+m; };
     let lo = 8*60, hi = 17*60;
     all.forEach(k => { lo = Math.min(lo, Math.floor(mins(k.start)/60)*60); hi = Math.max(hi, Math.ceil(mins(k.end || k.start)/60)*60 + (k.end ? 0 : 90)); });
-    const PH = 54, H = (hi - lo) / 60 * PH; const td = iso(today0());
+    const narrow = innerWidth < 700;
+    // Friday is drawn only when something happens on it, so on a phone the five main days get more room
+    const vis = days.filter((d, i) => i < 5 || d.ls.length || d.sp.length);
+    const PH = narrow ? 60 : 54, H = (hi - lo) / 60 * PH; const td = iso(today0());
     const hours = []; for (let t = lo; t <= hi; t += 60) hours.push(t);
     const col = d => {
       // the same class listed twice in the college feed (same course, same hours) is drawn once
       const seen = new Set();
-      const ls = d.ls.filter(k => { const key = [k.c || k.title, k.start, k.end].join('|'); if (seen.has(key)) return false; seen.add(key); return true; })
+      // on a phone the two English groups (same hours) share one block, otherwise each would be too narrow to read
+      const grp = k => narrow ? ((byId(k.c) || {}).src || k.c || k.title) : (k.c || k.title);
+      const ls = d.ls.filter(k => { const key = [grp(k), k.start, k.end].join('|'); if (seen.has(key)) return false; seen.add(key); if (narrow && (byId(k.c) || {}).src) k._merged = (byId(k.c) || {}).src; return true; })
         .sort((a,b) => a.start.localeCompare(b.start) || (b.end || '').localeCompare(a.end || ''));
       // side by side only where classes really overlap: each group of overlapping classes gets its own columns
       let group = [], groupEnd = -1, lanes = [];
@@ -1059,7 +1078,7 @@ function scheduleView(){
         ${d.sp.length ? `<div class="gsp">${d.sp.map(k => esc(k.title)).join(' · ')}</div>` : '<div class="gsp empty"></div>'}
         <div class="gbody" style="height:${H}px">${hours.slice(0,-1).map((t,i) => `<i class="gl" style="top:${i*PH}px"></i>`).join('')}
           ${ls.map(k => { const c = shown(k.c) || {}; const top = (k._s - lo)/60*PH, h = Math.max(26, (k._e - k._s)/60*PH - 3);
-            return `<a class="gev${k.exam ? ' exam' : ''}" href="#c-${c.id || ''}" title="${esc(k.title)}" style="top:${top}px;height:${h}px;right:calc(${k._lane*100/k._L}% + 2px);width:calc(${100/k._L}% - 4px);${tintVars(c.id ? c : GENERAL)}">${k.exam ? examTag(k) : ''}<b>${esc(c.name || k.title)}</b><span dir="ltr">${k.start}${k.end ? '–' + k.end : ''}</span>${k.place && h > 60 ? `<span>${esc(k.place)}</span>` : ''}</a>`; }).join('')}
+            return `<a class="gev${k.exam ? ' exam' : ''}" href="#c-${c.id || ''}" title="${esc(k.title)}" style="top:${top}px;height:${h}px;right:calc(${k._lane*100/k._L}% + 2px);width:calc(${100/k._L}% - 4px);${tintVars(c.id ? c : GENERAL)}">${k.exam ? examTag(k) : ''}<b>${esc(k._merged ? byId(k._merged).name : (c.name || k.title))}</b><span dir="ltr">${k.start}${k.end ? '–' + k.end : ''}</span>${k.place && h > 60 ? `<span>${esc(k.place)}</span>` : ''}</a>`; }).join('')}
         </div></div>`;
     };
     const lbl = weekOff === 0 ? (ws > today0() ? 'השבוע הבא' : 'השבוע') : weekOff === 1 ? 'שבוע הבא' : weekOff === -1 ? 'שבוע שעבר' : '';
@@ -1068,9 +1087,9 @@ function scheduleView(){
       <div class="wnav"><button type="button" data-wk="-1" aria-label="שבוע קודם">→</button>
         <div><b>${lbl}</b> ${ws.getDate()}.${ws.getMonth()+1} – ${end.getDate()}.${end.getMonth()+1}</div>
         <button type="button" data-wk="1" aria-label="שבוע הבא">←</button></div>
-      <div class="gwrap card"><div class="grid7">
+      <div class="gwrap card"><div class="grid7" style="--n:${vis.length}">
         <div class="gtimes"><div class="ghead"></div><div class="gsp empty"></div><div class="gbody" style="height:${H}px">${hours.map((t,i) => `<span style="top:${i*PH}px">${pad(t/60)}:00</span>`).join('')}</div></div>
-        ${days.map(col).join('')}
+        ${vis.map(col).join('')}
       </div></div>
       ${all.length ? '' : '<div class="card empty" style="margin-top:12px">אין שיעורים בשבוע הזה</div>'}
       ${syncLine()}
