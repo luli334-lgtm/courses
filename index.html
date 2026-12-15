@@ -605,6 +605,27 @@ html.t-dusk .scene svg{filter:saturate(.6) brightness(1.03)}
 .semb span{display:block;font-size:13.5px;color:#6e6e73;margin-top:2px}
 .semb .btn{white-space:nowrap}
 .semx{position:absolute;top:8px;left:10px;border:0;background:none;font-size:20px;line-height:1;color:#8e8e93;cursor:pointer;padding:4px}
+.mnav{display:flex;align-items:center;gap:10px;margin:6px 0 10px}
+.mnav b{font-size:20px;font-weight:700;color:var(--ink,#1d1d1f)}
+.mnav .mcount{flex:1;font-size:13.5px;color:#6e6e73}
+.mnav button{width:44px;height:40px;border-radius:14px;border:0;background:rgba(255,255,255,.75);box-shadow:0 0 0 .5px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.05);font-size:18px;cursor:pointer;color:#1d1d1f}
+.mcal{padding:10px 8px 8px!important}
+.mhead,.mgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.mhead span{text-align:center;font-size:12px;font-weight:600;color:#8e8e93;padding-bottom:6px}
+.mday{min-height:86px;display:flex;flex-direction:column;align-items:stretch;gap:3px;padding:5px 4px;border-radius:12px;border:0;background:rgba(255,255,255,.45);font:inherit;text-align:right;cursor:default;color:#1d1d1f}
+.mday.has{cursor:pointer;background:rgba(255,255,255,.9);box-shadow:0 0 0 .5px rgba(0,0,0,.05)}
+.mday.out{background:none;opacity:.35}
+.mday.past:not(.out){opacity:.55}
+.mday.sel{box-shadow:0 0 0 2px #c0392b!important}
+.mday .dn{font-size:13px;font-weight:600;line-height:1;align-self:flex-start;padding:3px 5px;border-radius:99px}
+.mday.today .dn{background:#ff3b30;color:#fff}
+.mx{display:block;border-radius:7px;padding:3px 4px 3px;background:color-mix(in srgb,var(--tint-dot) 30%,#fff);border-inline-start:3px solid #c0392b;overflow:hidden}
+.mx.q{border-inline-start-color:#ff9500}
+.mx b{font-size:10.5px;line-height:1.2;font-weight:700;color:color-mix(in srgb,var(--tint-dot) 30%,#1d1d1f);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:normal;word-break:normal}
+.mx i{display:block;font-style:normal;font-size:10px;font-weight:700;color:#c0392b;margin-top:1px}
+.mx.q i{color:#b86e00}
+@media (min-width:700px){.mday{min-height:110px;padding:7px}.mx b{font-size:12.5px}.mx i{font-size:11.5px}.mday .dn{font-size:14px}}
+html.t-night .mnav b,html.t-night .mnav .mcount{color:#f5f5f7}
 </style>
 </head>
 <body>
@@ -1291,9 +1312,37 @@ function homeTasks(){
     </section>`;
 }
 
+// exams page as a month calendar: only exams and quizzes, no classes
+let monOff = 0, pickDay = '';
+function examMonth(all){
+  const t = today0(); const m0 = new Date(t.getFullYear(), t.getMonth() + monOff, 1);
+  const first = sundayOf(m0); const last = new Date(m0.getFullYear(), m0.getMonth() + 1, 0);
+  const weeks = Math.ceil(((last - first) / 864e5 + 1) / 7);
+  const byDay = {}; all.forEach(e => (byDay[e.date] = byDay[e.date] || []).push(e));
+  const inMonth = all.filter(e => { const x = toDate(e.date); return x.getMonth() === m0.getMonth() && x.getFullYear() === m0.getFullYear(); });
+  let sel = pickDay && byDay[pickDay] && toDate(pickDay).getMonth() === m0.getMonth() ? pickDay : ((inMonth.find(e => daysTo(e.date) >= 0) || inMonth[0] || {}).date || '');
+  const td = iso(t); let cells = '';
+  const narrow = innerWidth < 700;
+  for (let i = 0; i < weeks * 7; i++){
+    if (i % 7 === 6) continue;   // no exams on Saturday – the column only took room
+    const d = new Date(first.getFullYear(), first.getMonth(), first.getDate() + i); const ds = iso(d);
+    const out = d.getMonth() !== m0.getMonth();
+    // on a phone the two English groups (same exam, same hour) share one chip
+    const ex = out ? [] : (byDay[ds] || []).filter((e, j, a) => !narrow || !(byId(e.c) || {}).src || a.findIndex(x => (byId(x.c) || {}).src === byId(e.c).src && x.time === e.time && x.kind === e.kind) === j)
+      .map(e => narrow && (byId(e.c) || {}).src && (byDay[ds] || []).some(x => x !== e && (byId(x.c) || {}).src === byId(e.c).src) ? Object.assign({}, e, { c: byId(e.c).src }) : e);
+    cells += `<button type="button" class="mday${out ? ' out' : ''}${ds === td ? ' today' : ''}${ex.length ? ' has' : ''}${ds === sel ? ' sel' : ''}${d < t ? ' past' : ''}"${ex.length ? ` data-day="${ds}"` : ' tabindex="-1"'}>
+      <span class="dn">${d.getDate()}</span>${ex.map(e => { const c = byId(e.c).hidden && !byId(e.c).src ? byId(e.c) : shown(e.c); return `<span class="mx${e.quiz ? ' q' : ''}" style="${tintVars(c)}"><b>${esc(c.name)}</b><i>${e.quiz ? 'בוחן' : (e.kind && e.kind !== 'מסכם' ? e.kind : 'מבחן') + (e.moed ? " · " + e.moed + "'" : '')}</i></span>`; }).join('')}</button>`;
+  }
+  const head = ['א','ב','ג','ד','ה','ו'].map(x => `<span>${x}'</span>`).join('');
+  const det = sel ? `<h2>${longDate(sel)}</h2><div class="card list">${byDay[sel].map(e => examRow(e, { full: true })).join('')}</div>` : '';
+  return `<div class="mnav"><button type="button" data-mon="-1" aria-label="חודש קודם">→</button><b>${MONTHS[m0.getMonth()]} ${m0.getFullYear()}</b><span class="mcount">${inMonth.length ? inMonth.length + (inMonth.length === 1 ? ' מבחן' : ' מבחנים') : 'אין מבחנים'}</span><button type="button" data-mon="1" aria-label="חודש הבא">←</button></div>
+    <div class="card mcal"><div class="mhead">${head}</div><div class="mgrid">${cells}</div></div>${det}`;
+}
 function examsView(){
   const filt = store.get('examFilter', 'all'); const onlyMine = store.get('examMine', true);
+  const emode = store.get('examMode', 'cal');
   let list = examsSorted().filter(e => (!onlyMine || isMine(e.c)) && (filt === 'all' || (filt === 'q' ? e.quiz : e.moed === filt)));
+  const calAll = list.slice();
   const showPast = store.get('showPast', false);
   const past = list.filter(e => daysTo(e.date) < 0).length;
   if (!showPast) list = list.filter(e => daysTo(e.date) >= 0);
@@ -1312,8 +1361,9 @@ function examsView(){
     <p class="lead">${LIVE.exams && LIVE.exams.length ? 'מתעדכן אוטומטית מהידיעון של המכללה, בערך פעם בשעה.' : 'מקור: ' + esc(DATA.sources.exams) + '.'} כל מבחן בצבע של הקורס. על מועד חשוב תמיד כדאי לבדוק גם בידיעון.</p>
     <div class="seg" id="ef">${b('all','הכל','f',filt)}${b('א',"מועד א'",'f',filt)}${b('ב',"מועד ב'",'f',filt)}${examsSorted().some(e => e.moed === 'ג') ? b('ג',"מועד ג'",'f',filt) : ''}${examsSorted().some(e => e.quiz) ? b('q','בחנים','f',filt) : ''}
       <button type="button" data-mine="1" aria-pressed="${onlyMine}">רק הקורסים שלי</button>
-      ${past ? `<button type="button" data-past="1" aria-pressed="${showPast}">להציג מבחנים שעברו (${past})</button>` : ''}</div>
-    ${Object.keys(groups).length ? Object.entries(groups).map(([k,v]) => `<h2>${k}</h2><div class="card list">${v.join('')}</div>`).join('') : '<div class="card empty">אין מבחנים להצגה</div>'}
+      ${past && emode === 'list' ? `<button type="button" data-past="1" aria-pressed="${showPast}">להציג מבחנים שעברו (${past})</button>` : ''}</div>
+    <div class="seg"><button type="button" data-emode="cal" aria-pressed="${emode === 'cal'}">לוח חודשי</button><button type="button" data-emode="list" aria-pressed="${emode === 'list'}">רשימה</button></div>
+    ${emode === 'cal' ? examMonth(calAll) : Object.keys(groups).length ? Object.entries(groups).map(([k,v]) => `<h2>${k}</h2><div class="card list">${v.join('')}</div>`).join('') : '<div class="card empty">אין מבחנים להצגה</div>'}
     ${(() => { const no = VIS.filter(c => semOf(c) === CUR && !examsSorted().some(e => forCourse(e.c, c))); return no.length ? `<div class="note">בלי מבחן בלוח: ${no.map(c => esc(c.short)).join(', ')}. ייתכן שיש בהם עבודה או הגשה במקום מבחן.</div>` : ''; })()}
     ${syncLine()}
     ${footer()}
@@ -1500,6 +1550,9 @@ document.addEventListener('click', e => {
   if (tt){ const d = doneTasks(); const id = tt.dataset.t; d.has(id) ? d.delete(id) : d.add(id); store.set('doneTasks', [...d]); const y = scrollY; render(); scrollTo(0,y); return; }
   if (e.target.closest('[data-refresh]')){ loadLive(); return; }
   const md = e.target.closest('[data-mode]'); if (md){ store.set('schedMode', md.dataset.mode); render(); return; }
+  const em = e.target.closest('[data-emode]'); if (em){ store.set('examMode', em.dataset.emode); render(); return; }
+  const mo = e.target.closest('[data-mon]'); if (mo){ monOff += +mo.dataset.mon; pickDay = ''; const y = scrollY; render(); scrollTo(0,y); return; }
+  const dy = e.target.closest('[data-day]'); if (dy){ pickDay = dy.dataset.day; const y = scrollY; render(); scrollTo(0,y); return; }
   const sb = e.target.closest('[data-sem]'); if (sb){ VIEW = sb.dataset.sem; weekOff = 0; render(); return; }
   const go = e.target.closest('[data-gosem]'); if (go){ e.preventDefault(); VIEW = go.dataset.gosem; weekOff = 0; location.hash = 'schedule'; return; }
   const dis = e.target.closest('[data-hidesem]'); if (dis){ store.set('semBSeen', 1); render(); return; }
@@ -1516,7 +1569,7 @@ document.addEventListener('change', e => {
   if (e.target.id === 'lead'){ store.set('lead', +e.target.value); render(); return; }
   if (e.target.closest('.pick')){ const v = [...document.querySelectorAll('.pick input:checked')].map(i => i.value); store.set('mine', v); store.set('seen', VIS.map(c => c.id)); drawer('pick'); }
 });
-addEventListener('hashchange', () => { weekOff = 0; if (location.hash !== '#schedule') VIEW = CUR; render(); scrollTo(0,0); });
+addEventListener('hashchange', () => { weekOff = 0; monOff = 0; pickDay = ''; if (location.hash !== '#schedule') VIEW = CUR; render(); scrollTo(0,0); });
 render();
 loadLive();
 // keep "class starts in…" fresh, and pull new homework when the app comes back to the screen
