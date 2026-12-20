@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="אטלס כימיה">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=Assistant:wght@400;600;700&family=Carlito:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700&family=Rubik:wght@400;500;600;700&family=Assistant:wght@400;600;700&family=Carlito:wght@400;700&display=swap">
 <style>
 /* VOICE  everyday study, same family as the physics and anatomy atlases: calm cream paper, deep-blue headings, one warm accent
    IDEA   the course is a chain of presentations; each one is a chapter, each idea a lesson with its own live figure
@@ -407,68 +407,224 @@ button .ico,.pri .ico{width:16px;height:16px;vertical-align:-3px;fill:none;strok
  #bnav a[aria-disabled=true]{opacity:.35;pointer-events:none}
  body:not(.closed) #bnav{opacity:0;pointer-events:none}}
 @media(prefers-reduced-motion:reduce){body::before,.pban::before,.hhero::before{animation:none}.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}aside .catb,aside .cat .chev,aside{transition:none}.mslot.shake{animation:none}}
+/* ==== skin v2: "warm glass" – frosted panels on a sunlit stone studio, peach spheres, gold curves, terrazzo ==== */
+:root{--page:light-dark(#ebe6e0,#151311);--bg:light-dark(#faf8f5,#1d1b18);--ink:light-dark(#2b2723,#ece6de);--mute:light-dark(#857c72,#a59b90);
+--head:light-dark(#2b2723,#f4eee6);--acc:light-dark(#a8714d,#e0a77f);--navy:var(--head);--warm:light-dark(#c07f58,#e3a57d);--warmbg:light-dark(rgba(214,150,110,.14),rgba(227,165,125,.12));
+--panel:light-dark(rgba(255,255,255,.42),rgba(255,245,235,.05));--line:light-dark(rgba(70,52,36,.10),rgba(255,236,215,.10));--tint:light-dark(rgba(214,150,110,.12),rgba(227,165,125,.12));
+--glass:light-dark(rgba(255,255,255,.52),rgba(38,34,30,.58));--gb:light-dark(rgba(255,255,255,.85),rgba(255,236,215,.12));
+--sh:0 1px 1px rgba(70,50,30,.04),0 24px 60px -28px light-dark(rgba(90,60,35,.28),rgba(0,0,0,.7));
+--gold:light-dark(#b8915f,#d4ad78);--peach:#e2a988;
+--met:light-dark(#b0577a,#e290b2);--metbg:light-dark(rgba(176,87,122,.10),rgba(226,144,178,.12));--non:light-dark(#6a58a8,#b3a6ea);--nonbg:light-dark(rgba(106,88,168,.10),rgba(179,166,234,.12));
+--cov:light-dark(#4e8462,#8fcfa5);--covbg:light-dark(rgba(78,132,98,.10),rgba(143,207,165,.12));--pos:light-dark(#c0533f,#f09a86);--neg:light-dark(#3e6ea8,#8ab6ec);
+--hf:"Heebo","Assistant",sans-serif;--bf:"Heebo","Assistant","Segoe UI",Arial,sans-serif}
+body{font:16.5px/1.75 var(--bf);font-weight:400;background:radial-gradient(1200px 700px at 78% -10%,light-dark(#f7efe7,#2a221b),transparent 60%),radial-gradient(900px 600px at 0% 100%,light-dark(#e6ddd3,#1b1714),transparent 60%),var(--page)}
+body::before{animation:none;inset:0;background:linear-gradient(light-dark(rgba(120,95,70,.05),rgba(255,236,215,.035)) 1px,transparent 1px) 0 0/64px 64px,linear-gradient(90deg,light-dark(rgba(120,95,70,.05),rgba(255,236,215,.035)) 1px,transparent 1px) 0 0/64px 64px;mask-image:radial-gradient(ellipse at 60% 30%,#000 20%,transparent 75%)}
+h1,h2,h3,h4,.topbar b,.ucard b,.stat b,.big,.chip,.mchh b,.scn{font-family:var(--hf)}
+h1,h2{font-weight:500;letter-spacing:-.035em;color:var(--head)}
+h3{font-weight:500;letter-spacing:-.015em;color:var(--head)}
+h4{font-weight:500}
+b,strong{font-weight:600}
+.m{font-family:var(--bf);font-weight:500}
+.lead2,.muted{color:var(--mute)}
+/* chrome: floating glass bar */
+.topbar{top:12px;margin:12px clamp(10px,1.6vw,22px) 0;border-radius:22px;border:1px solid var(--gb);background:var(--glass);box-shadow:var(--sh);min-height:58px}
+.topbar b{font-weight:600;letter-spacing:-.01em;color:var(--head)}
+.topbar .brand b::before{background:url(icon.svg) center/cover;box-shadow:0 6px 16px -8px rgba(150,95,60,.6);border-radius:10px}
+.topbar button{background:rgba(255,255,255,.0);border-color:transparent;box-shadow:none}
+.hchip{background:var(--panel);border-color:var(--gb);color:var(--head);font-weight:500}
+.hchip svg{fill:var(--head)}.hchip.warm{color:var(--warm)}.hchip.warm svg{fill:var(--warm)}
+#rprog{top:72px}#rprog i{background:linear-gradient(90deg,var(--gold),var(--peach))}
+aside{top:86px;height:calc(100vh - 102px);background:var(--glass);border:1px solid var(--gb);box-shadow:var(--sh)}
+aside a{font-size:15px;color:var(--ink);font-weight:400}
+aside a:hover{background:var(--panel)}
+aside a.cur{background:light-dark(rgba(255,255,255,.92),rgba(255,240,225,.10));color:var(--head);font-weight:500;box-shadow:0 10px 24px -14px rgba(120,80,50,.5),inset 0 0 0 1px var(--gb)}
+aside a.cur::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--peach);margin-inline-end:9px;vertical-align:2px;box-shadow:0 0 10px var(--peach)}
+aside h4{font-weight:500;color:var(--mute)}
+aside h4::before{background:var(--gc);box-shadow:none}
+aside button.cat{background:transparent;color:var(--head);font-weight:500;border:1px solid var(--line)}
+aside button.cat:hover{background:var(--panel)}
+aside button.cat[aria-expanded=true]{background:light-dark(rgba(255,255,255,.7),rgba(255,240,225,.08));color:var(--head);border-color:var(--gb);box-shadow:0 10px 24px -16px rgba(120,80,50,.45)}
+aside .cat span.tg{opacity:.6;font-weight:400}
+aside a.dn::after,aside a.qlink::before{color:var(--warm)}
+aside a.qlink.cur{color:var(--head)}
+@media(max-width:1000px){aside{top:84px;height:calc(100dvh - 96px);border-radius:24px;margin:0 8px;background:light-dark(rgba(248,244,239,.96),rgba(28,25,22,.96))}.scrim{inset:0!important;background:rgba(40,30,20,.25)!important}body:not(.closed) .scrim{inset:0}}
+/* page banner: frosted card on warm light */
+.pban{background:linear-gradient(135deg,light-dark(rgba(255,255,255,.72),rgba(50,44,38,.7)),light-dark(rgba(255,255,255,.32),rgba(30,27,24,.5)));backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--gb);box-shadow:var(--sh);color:var(--ink);min-height:190px}
+.pban::before{opacity:1;animation:none;inset:0;background:radial-gradient(260px 260px at 8% 120%,color-mix(in srgb,var(--peach) 55%,transparent),transparent 70%),radial-gradient(340px 200px at 100% 0%,color-mix(in srgb,var(--gc) 16%,transparent),transparent 70%)}
+.pban h2{color:var(--head);-webkit-text-fill-color:currentColor;font-weight:400;letter-spacing:-.04em}
+.pban .wave path{stroke:var(--gold)!important;opacity:.35}
+.pban .wave circle{stroke:var(--gold);stroke-opacity:.35}
+.pban::after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;left:8%;top:-40px;z-index:-1;background:radial-gradient(circle at 32% 30%,#fff3ea,#efc3a8 38%,#c98a68 78%,#a86c4e);box-shadow:0 30px 50px -20px rgba(150,90,60,.6);opacity:.9}
+.chip{background:light-dark(rgba(255,255,255,.7),rgba(255,240,225,.08));color:var(--head);border:1px solid var(--gb);font-weight:500;box-shadow:0 6px 16px -12px rgba(120,80,50,.5)}
+.chip::before{background:var(--gc);box-shadow:none}
+.pb-n,.chp{color:var(--mute)}
+.chp i{background:var(--line)}.chp b{background:linear-gradient(90deg,var(--gold),var(--peach))}
+/* surfaces */
+.card,.rule,.fig,details,.stat,.ucard,.player,.warn,.qq,.eqi,.mslot,.lcard,.tile,.tbl,.utscroll{background:var(--glass);border:1px solid var(--gb);box-shadow:var(--sh)}
+.fig{background:linear-gradient(160deg,light-dark(rgba(255,255,255,.78),rgba(44,39,34,.7)),light-dark(rgba(246,240,233,.55),rgba(26,23,20,.6)))}
+.tile{border-top-width:1px!important;position:relative}
+.tile.met,.tile.non,.tile.cov,.tile.wrm{border-top-color:var(--gb)!important}
+.tile h4{color:var(--head)}
+.tile.met h4::before,.tile.non h4::before,.tile.cov h4::before,.tile.wrm h4::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:8px;vertical-align:2px;background:var(--k,var(--warm))}
+.tile.met{--k:var(--met)}.tile.non{--k:var(--non)}.tile.cov{--k:var(--cov)}.tile.wrm{--k:var(--warm)}
+.rule::before{background:linear-gradient(180deg,var(--gold),var(--peach))}
+.warn{background:light-dark(rgba(255,246,236,.75),rgba(70,50,35,.4));border-inline-start:3px solid var(--gold)}
+.warn b:first-child{color:var(--acc)}
+.eq{background:light-dark(rgba(255,255,255,.55),rgba(255,240,225,.05));border:1px solid var(--gb);font-weight:500}
+.eq .ar{color:var(--gold)}
+.tbl thead th{border-bottom:1px solid var(--line);background:transparent;color:var(--mute);font-weight:500}
+.tag{background:var(--panel);border:1px solid var(--gb)}
+ul.clean li::before{background:var(--gold)}
+/* controls */
+button,select{background:light-dark(rgba(255,255,255,.62),rgba(255,240,225,.06));border:1px solid var(--gb);font-weight:500;color:var(--ink);box-shadow:0 1px 2px rgba(70,50,30,.06)}
+button:hover{box-shadow:0 10px 22px -14px rgba(120,80,50,.55)}
+button.on{background:light-dark(#fff,rgba(255,240,225,.14));color:var(--head);border-color:color-mix(in srgb,var(--gold) 55%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--peach) 22%,transparent)}
+button.pri,.cta a.p,.lcard button.pri{background:linear-gradient(180deg,#fff6ef,#f3d6c2);color:#4a3426;border:1px solid #f0c9ad;box-shadow:0 0 0 4px rgba(242,196,165,.25),0 12px 30px -10px rgba(215,140,95,.75)!important}
+button.pri.isdone{background:var(--warmbg);color:var(--warm);border-color:var(--warm)}
+.seg2,.seg,.utabs{background:var(--panel);border:1px solid var(--gb)}
+.seg2 button.on,.seg button.on{background:light-dark(#fff,rgba(255,240,225,.14));color:var(--head);box-shadow:0 4px 14px -6px rgba(120,80,50,.35)}
+input[type=range]{accent-color:#c28a64}
+.ctl output{color:var(--head);font-weight:500}
+.big{color:var(--acc);font-weight:400}
+summary .qno,summary::after{background:var(--warmbg);color:var(--acc)}
+.pager a{background:var(--glass);font-weight:500}
+.pager a:hover{background:#fff;color:var(--acc)}
+/* stats + unit cards */
+.stat b{font-weight:300;font-size:50px;color:var(--head)}
+.stat.warm b{color:var(--warm)}
+.cont{background:light-dark(rgba(43,39,35,.92),rgba(255,240,225,.1));color:light-dark(#faf6f1,var(--ink));border:1px solid var(--gb)}
+.cont b::after{color:var(--peach)}
+.ucard b{font-weight:500}
+.ucard .ubig{border-radius:50%;font-weight:400;color:#5b3d2c;background:radial-gradient(circle at 32% 28%,#fff6ef,#f2cdb4 40%,#d9a07c 78%,#b67c59);box-shadow:0 16px 26px -14px rgba(160,100,65,.8)}
+.ucard:hover{box-shadow:0 0 0 1px color-mix(in srgb,var(--gold) 50%,transparent),0 30px 60px -28px rgba(120,80,50,.5)}
+/* learning bits */
+.qq{border-inline-start:1px solid var(--gb)}
+.qo button{background:light-dark(rgba(255,255,255,.75),rgba(255,240,225,.05))}
+.mchip{border:1px solid var(--gb);color:var(--head);background:light-dark(#fff,rgba(255,240,225,.08));font-weight:500}
+.mchip.sel{background:#2b2723;color:#faf6f1}
+.mnode .dot{border-width:2px}.mnode.done .dot{background:radial-gradient(circle at 32% 28%,#fff1e6,#e4b394 45%,#bf8461);border-color:#d9a07c}
+.mnode.cur .dot{border-color:var(--gold)}
+.mp1{stroke:var(--gold)}
+.mchh span{background:light-dark(#2b2723,#f4eee6);color:light-dark(#faf6f1,#2b2723)}
+.bdg.got .ico{stroke:var(--acc)}
+#toast{background:light-dark(#2b2723,#f4eee6);color:light-dark(#faf6f1,#2b2723);font-weight:500}
+#toast.warm{background:linear-gradient(180deg,#fff6ef,#f3d6c2);color:#4a3426}
+#hlBtn{background:linear-gradient(180deg,#fff6ef,#f3d6c2);color:#4a3426}
+mark.hl{background:light-dark(rgba(242,196,165,.55),rgba(227,165,125,.3));box-shadow:none}
+.due{background:var(--peach);color:#3a2418}
+.el{border-color:var(--gb);font-weight:600}
+svg text{stroke:light-dark(#faf8f5,#1d1b18)}
+#bnav button{background:light-dark(#2b2723,#f4eee6)!important;color:light-dark(#faf6f1,#2b2723)!important}
+footer{color:var(--mute)}
+
+/* ===== HOME: a sunlit studio scene ===== */
+.hhero{display:block;position:relative;min-height:620px;padding:0;margin:4px 0 30px;border-radius:34px;overflow:hidden;color:var(--ink);background:linear-gradient(180deg,light-dark(#efe9e2,#23201c) 0%,light-dark(#e7e0d7,#1d1a17) 62%,light-dark(#f3eee8,#27231f) 62.2%,light-dark(#f7f3ee,#2a2622) 100%);border:1px solid var(--gb);box-shadow:var(--sh)}
+.hhero::before{inset:0;opacity:1;animation:none;z-index:0;background:linear-gradient(light-dark(rgba(120,95,70,.07),rgba(255,236,215,.05)) 1px,transparent 1px) 0 0/72px 72px,linear-gradient(90deg,light-dark(rgba(120,95,70,.07),rgba(255,236,215,.05)) 1px,transparent 1px) 0 0/72px 72px,radial-gradient(700px 420px at 70% 15%,light-dark(rgba(255,252,247,.9),rgba(255,220,190,.08)),transparent 70%);mask-image:linear-gradient(#000 55%,transparent 66%)}
+.hhero>.wave{display:none}
+.deco{position:absolute;inset:0;z-index:1;pointer-events:none}
+.sph{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff4ec,#f0c9ae 36%,#d69a76 72%,#b27756);box-shadow:0 40px 60px -26px rgba(150,95,60,.55)}
+.sph.a{width:62px;height:62px;top:16%;right:12%}
+.sph.b{width:170px;height:170px;bottom:6%;left:9%}
+.sph.c{width:260px;height:260px;bottom:-120px;right:-60px;filter:blur(6px);opacity:.85}
+.sph.d{width:36px;height:36px;top:58%;right:30%;opacity:.9}
+.pane{position:absolute;border-radius:22px;background:linear-gradient(150deg,rgba(255,255,255,.75),rgba(255,255,255,.25));border:1px solid rgba(255,255,255,.9);box-shadow:0 40px 70px -30px rgba(110,75,45,.45),inset 0 1px 0 #fff;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);overflow:hidden}
+.pane svg{position:absolute;inset:0;width:100%;height:100%}
+.pane.p1{width:230px;height:150px;top:9%;right:4%;transform:rotate(-16deg) skewX(-8deg)}
+.pane.p2{width:210px;height:260px;bottom:4%;right:22%;transform:rotate(-24deg) skewY(6deg)}
+.pane.p3{width:200px;height:140px;bottom:14%;left:30%;transform:rotate(22deg) skewX(10deg)}
+.arc{position:absolute;width:210px;height:210px;bottom:-70px;left:-50px;border-radius:50%;border:14px solid transparent;border-top-color:#e9cfae;border-left-color:#d9b88f;filter:drop-shadow(0 10px 16px rgba(150,110,60,.35));transform:rotate(25deg)}
+.hstage{position:relative;z-index:2;min-height:620px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);align-items:center;gap:clamp(16px,3vw,40px);padding:clamp(26px,4vw,60px)}
+.hcard{padding:clamp(26px,3.4vw,46px);border-radius:30px;background:linear-gradient(160deg,light-dark(rgba(255,255,255,.62),rgba(60,52,45,.62)),light-dark(rgba(255,255,255,.28),rgba(35,31,27,.45)));border:1px solid var(--gb);backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);box-shadow:0 50px 90px -40px rgba(110,75,45,.55),inset 0 1px 0 rgba(255,255,255,.9);text-align:center}
+.hcard .chip{margin-bottom:4px}
+.hcard h1{color:var(--head);-webkit-text-fill-color:currentColor;background:none;font-weight:400;font-size:clamp(44px,5.6vw,78px);letter-spacing:-.05em;line-height:1;margin:16px 0 14px}
+.hcard .lead{color:var(--mute);font-size:18px;max-width:34ch;margin:0 auto}
+.hcard .cta{justify-content:center;margin-top:24px}
+.cta a{color:var(--head);border:1px solid var(--gb);background:light-dark(rgba(255,255,255,.6),rgba(255,240,225,.06));font-weight:500}
+.hmol{position:relative;margin:0;border-radius:26px;padding:10px;background:linear-gradient(150deg,light-dark(rgba(255,255,255,.7),rgba(60,52,45,.55)),light-dark(rgba(255,255,255,.25),rgba(35,31,27,.35)));border:1px solid var(--gb);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 50px 80px -36px rgba(110,75,45,.55),inset 0 1px 0 rgba(255,255,255,.9);transform:perspective(900px) rotateY(10deg) rotateX(4deg);cursor:pointer}
+.hmol svg{width:100%;height:auto;display:block}
+.hmol figcaption{color:var(--mute);font-size:13px;text-align:center;padding:2px 6px 4px}
+@media(max-width:900px){.hstage{grid-template-columns:minmax(0,1fr);min-height:0}.hmol{transform:none}.pane.p2,.pane.p3,.sph.c{display:none}.pane.p1{width:150px;height:100px;top:2%;right:-30px}.sph.b{width:90px;height:90px;bottom:2%}.hhero{min-height:0}}
+@media(max-width:760px){.topbar{margin:8px 8px 0;top:8px}#rprog{top:66px}main{padding-top:10px}}
+/* one page per presentation: numbered topic sections */
+.lsec{padding-top:10px;margin-top:10px}
+.lsec+.lsec{margin-top:56px;padding-top:44px;border-top:1px solid var(--line)}
+h2.lh{display:flex;align-items:center;gap:14px;font-size:clamp(26px,3vw,36px);font-weight:400;margin:0 0 18px}
+h2.lh span{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;font-size:19px;font-weight:400;color:#5b3d2c;background:radial-gradient(circle at 32% 28%,#fff6ef,#f2cdb4 40%,#d9a07c 78%,#b67c59);box-shadow:0 12px 22px -12px rgba(160,100,65,.8)}
+aside a.sh{font-size:13.5px;color:var(--mute);padding:5px 16px;min-height:32px;margin-inline-start:16px}
+aside a.sh.cur{font-size:13.5px}
 </style>
 </head>
 <body>
-<div class="topbar"><button id="menuBtn" aria-label="פתיחת תפריט הנושאים" aria-expanded="true">☰</button><a class="brand" href="#home" aria-label="אטלס כימיה: מעבר לדף הבית"><b>אטלס כימיה</b></a><span id="curT"></span></div>
+<div class="topbar"><button id="menuBtn" aria-label="פתיחת תפריט הנושאים" aria-expanded="true"></button><a class="brand" href="#home" aria-label="אטלס כימיה: מעבר לדף הבית"><b>אטלס כימיה</b></a><span id="curT"></span></div>
 <div class="shell">
 <aside id="side" aria-label="נושאים">
  <a href="#home">דף הבית</a>
  <div class="cat"><span class="tg">מצגת</span>כימיה 1</div>
  <div class="unit"><h4>חומרים, יסודות ותגובות</h4>
-  <a href="#c1-matter">מצבי צבירה</a>
-  <a href="#c1-classify">מיון חומרים</a>
-  <a href="#c1-lang">השפה הכימית</a>
-  <a href="#c1-react">ניסוח ואיזון תגובות</a>
+  <a href="#p-c1">חומרים, יסודות ותגובות</a>
+  <a href="#p-c1" class="sh">מצבי צבירה</a>
+  <a href="#c1-classify" class="sh">מיון חומרים</a>
+  <a href="#c1-lang" class="sh">השפה הכימית</a>
+  <a href="#c1-react" class="sh">ניסוח ואיזון תגובות</a>
  </div>
  <div class="cat"><span class="tg">מצגת</span>כימיה 2</div>
  <div class="unit"><h4>האטום וקשר יוני</h4>
-  <a href="#c2-atom">מבנה האטום</a>
-  <a href="#c2-bonds">שלושה סוגי קשר</a>
-  <a href="#c2-ionic">קשר יוני: קטיון ואניון</a>
-  <a href="#c2-formula">בונים נוסחה אמפירית</a>
-  <a href="#c2-dissolve">המסת מלח במים</a>
-  <a href="#c2-complex">יונים מורכבים</a>
+  <a href="#p-c2a">מבנה האטום וקשר יוני</a>
+  <a href="#c2-atom" class="sh">מבנה האטום</a>
+  <a href="#c2-bonds" class="sh">שלושה סוגי קשר</a>
+  <a href="#c2-ionic" class="sh">קשר יוני: קטיון ואניון</a>
+  <a href="#p-c2b">נוסחאות, המסה ויונים מורכבים</a>
+  <a href="#c2-formula" class="sh">בונים נוסחה אמפירית</a>
+  <a href="#c2-dissolve" class="sh">המסת מלח במים</a>
+  <a href="#c2-complex" class="sh">יונים מורכבים</a>
  </div>
  <div class="cat"><span class="tg">מצגת</span>כימיה 3</div>
  <div class="unit"><h4>קשר קוולנטי וסוגי חומרים</h4>
-  <a href="#c3-covalent">קשר קוולנטי: שיתוף</a>
-  <a href="#c3-multi">קשר יחיד, כפול ומשולש</a>
-  <a href="#c3-struct">נוסחאות מבנה</a>
-  <a href="#c3-materials">מולקולרי, אטומרי, מתכתי</a>
+  <a href="#p-c3">קשר קוולנטי וסוגי חומרים</a>
+  <a href="#c3-covalent" class="sh">קשר קוולנטי: שיתוף אלקטרונים</a>
+  <a href="#c3-multi" class="sh">קשר יחיד, כפול ומשולש</a>
+  <a href="#c3-struct" class="sh">נוסחאות מבנה</a>
+  <a href="#c3-materials" class="sh">מולקולרי, אטומרי, מתכתי</a>
  </div>
  <div class="cat"><span class="tg">מצגת</span>כימיה 4</div>
  <div class="unit"><h4>תמיסות וקשרים בין־מולקולריים</h4>
-  <a href="#c4-solutions">תמיסות: דומה מסיס בדומה</a>
-  <a href="#c4-polar">קשר קוטבי ואלקטרושליליות</a>
-  <a href="#c4-vdw">ואן־דר־ואלס ורתיחה</a>
-  <a href="#c4-hbond">קשרי מימן</a>
-  <a href="#c4-water">מי מתמוסס במים?</a>
+  <a href="#p-c4a">תמיסות וקוטביות</a>
+  <a href="#c4-solutions" class="sh">תמיסות: דומה מסיס בדומה</a>
+  <a href="#c4-polar" class="sh">קשר קוטבי ואלקטרושליליות</a>
+  <a href="#p-c4b">קשרים בין־מולקולריים ומסיסות</a>
+  <a href="#c4-vdw" class="sh">ואן־דר־ואלס ורתיחה</a>
+  <a href="#c4-hbond" class="sh">קשרי מימן</a>
+  <a href="#c4-water" class="sh">מי מתמוסס במים?</a>
  </div>
  <div class="cat"><span class="tg">מצגת</span>כימיה 5</div>
  <div class="unit"><h4>חומצות ובסיסים</h4>
-  <a href="#c5-water">פירוק המים</a>
-  <a href="#c5-acids">חומצות</a>
-  <a href="#c5-bases">בסיסים</a>
-  <a href="#c5-ph">סולם pH</a>
-  <a href="#c5-neut">תגובות סתירה</a>
-  <a href="#c5-nature">העשרה: צבעים ומערות</a>
+  <a href="#p-c5a">חומצות ובסיסים</a>
+  <a href="#c5-water" class="sh">פירוק המים</a>
+  <a href="#c5-acids" class="sh">חומצות</a>
+  <a href="#c5-bases" class="sh">בסיסים</a>
+  <a href="#p-c5b">pH, סתירה והעשרה</a>
+  <a href="#c5-ph" class="sh">סולם pH</a>
+  <a href="#c5-neut" class="sh">תגובות סתירה</a>
+  <a href="#c5-nature" class="sh">העשרה: צבעים ומערות</a>
  </div>
  <div class="cat"><span class="tg">מצגת</span>סוכרים</div>
- <div class="unit"><h4>סוכרים ואנרגיה</h4>
-  <a href="#s-struct">חד, דו ורב סוכרים</a>
-  <a href="#s-poly">גליקוגן, עמילן וצלולוז</a>
-  <a href="#s-diet">פחמימות וסיבים בתזונה</a>
-  <a href="#s-digest">עיכול ושימושי הגלוקוז</a>
-  <a href="#s-hormones">הורמונים ורמת הסוכר</a>
-  <a href="#s-energy">אספקת אנרגיה לתאים</a>
+ <div class="unit"><h4>סוכרים, הורמונים ואנרגיה</h4>
+  <a href="#p-s1">מבנה הסוכרים ותזונה</a>
+  <a href="#s-struct" class="sh">חד, דו ורב סוכרים</a>
+  <a href="#s-poly" class="sh">גליקוגן, עמילן וצלולוז</a>
+  <a href="#s-diet" class="sh">פחמימות וסיבים בתזונה</a>
+  <a href="#p-s2">הסוכר בגוף ואספקת אנרגיה</a>
+  <a href="#s-digest" class="sh">עיכול ושימושי הגלוקוז</a>
+  <a href="#s-hormones" class="sh">הורמונים ורמת הסוכר</a>
+  <a href="#s-energy" class="sh">אספקת אנרגיה לתאים</a>
  </div>
  <div class="cat"><span class="tg">מצגת</span>מבנה התא</div>
  <div class="unit"><h4>ביולוגיה של התא</h4>
-  <a href="#cell-life">מאפייני החיים והתא</a>
-  <a href="#cell-macro">מים ומקרומולקולות</a>
-  <a href="#cell-membrane">קרום התא</a>
-  <a href="#cell-organelles">האברונים</a>
+  <a href="#p-cell">מבנה התא</a>
+  <a href="#cell-life" class="sh">מאפייני החיים והתא</a>
+  <a href="#cell-macro" class="sh">מים ומקרומולקולות</a>
+  <a href="#cell-membrane" class="sh">קרום התא</a>
+  <a href="#cell-organelles" class="sh">האברונים</a>
  </div>
  <div class="cat"><span class="tg">כלים</span>חומרי עזר</div>
  <div class="unit"><h4>טבלאות לשינון</h4>
@@ -482,16 +638,19 @@ button .ico,.pri .ico{width:16px;height:16px;vertical-align:-3px;fill:none;strok
 <!-- ================= HOME ================= -->
 <section class="band page home" id="home">
  <div class="hhero">
-  <div class="hh-txt">
-   <span class="chip">מבוא לכימיה וביוכימיה</span>
-   <h1>אטלס כימיה</h1>
-   <p class="lead">כל מצגות הקורס כאיורים חיים: מזיזים, לוחצים, רואים את האטומים זזים, ובודקים את עצמכם.</p>
-   <div class="cta"><a class="p" href="#c1-matter">להתחיל ללמוד</a><a href="#ref-ptable">הטבלה המחזורית</a></div>
+  <div class="deco" aria-hidden="true"><span class="sph a"></span><span class="sph b"></span><span class="sph c"></span><span class="sph d"></span><span class="pane p1"><svg viewBox="0 0 230 150" preserveAspectRatio="none"><path d="M0,110 C70,40 150,140 230,40" fill="none" stroke="#c9a46e" stroke-width="6"/><path d="M0,118 C70,48 150,148 230,48" fill="none" stroke="#fff" stroke-width="2.5"/></svg></span><span class="pane p2"><svg viewBox="0 0 200 260" preserveAspectRatio="none"><rect width="200" height="260" fill="#e9dccd"/><circle cx="0" cy="0" r="1.2" fill="#a8876a"/><circle cx="53" cy="97" r="3.6" fill="#c9ad92"/><circle cx="106" cy="194" r="2.8" fill="#8c6e57"/><circle cx="159" cy="31" r="2.0" fill="#d8c3ad"/><circle cx="12" cy="128" r="1.2" fill="#a8876a"/><circle cx="65" cy="225" r="3.6" fill="#c9ad92"/><circle cx="118" cy="62" r="2.8" fill="#8c6e57"/><circle cx="171" cy="159" r="2.0" fill="#d8c3ad"/><circle cx="24" cy="256" r="1.2" fill="#a8876a"/><circle cx="77" cy="93" r="3.6" fill="#c9ad92"/><circle cx="130" cy="190" r="2.8" fill="#8c6e57"/><circle cx="183" cy="27" r="2.0" fill="#d8c3ad"/><circle cx="36" cy="124" r="1.2" fill="#a8876a"/><circle cx="89" cy="221" r="3.6" fill="#c9ad92"/><circle cx="142" cy="58" r="2.8" fill="#8c6e57"/><circle cx="195" cy="155" r="2.0" fill="#d8c3ad"/><circle cx="48" cy="252" r="1.2" fill="#a8876a"/><circle cx="101" cy="89" r="3.6" fill="#c9ad92"/><circle cx="154" cy="186" r="2.8" fill="#8c6e57"/><circle cx="7" cy="23" r="2.0" fill="#d8c3ad"/><circle cx="60" cy="120" r="1.2" fill="#a8876a"/><circle cx="113" cy="217" r="3.6" fill="#c9ad92"/><circle cx="166" cy="54" r="2.8" fill="#8c6e57"/><circle cx="19" cy="151" r="2.0" fill="#d8c3ad"/><circle cx="72" cy="248" r="1.2" fill="#a8876a"/><circle cx="125" cy="85" r="3.6" fill="#c9ad92"/><circle cx="178" cy="182" r="2.8" fill="#8c6e57"/><circle cx="31" cy="19" r="2.0" fill="#d8c3ad"/><circle cx="84" cy="116" r="1.2" fill="#a8876a"/><circle cx="137" cy="213" r="3.6" fill="#c9ad92"/><circle cx="190" cy="50" r="2.8" fill="#8c6e57"/><circle cx="43" cy="147" r="2.0" fill="#d8c3ad"/><circle cx="96" cy="244" r="1.2" fill="#a8876a"/><circle cx="149" cy="81" r="3.6" fill="#c9ad92"/><circle cx="2" cy="178" r="2.8" fill="#8c6e57"/><circle cx="55" cy="15" r="2.0" fill="#d8c3ad"/><circle cx="108" cy="112" r="1.2" fill="#a8876a"/><circle cx="161" cy="209" r="3.6" fill="#c9ad92"/><circle cx="14" cy="46" r="2.8" fill="#8c6e57"/><circle cx="67" cy="143" r="2.0" fill="#d8c3ad"/><circle cx="120" cy="240" r="1.2" fill="#a8876a"/><circle cx="173" cy="77" r="3.6" fill="#c9ad92"/><circle cx="26" cy="174" r="2.8" fill="#8c6e57"/><circle cx="79" cy="11" r="2.0" fill="#d8c3ad"/><circle cx="132" cy="108" r="1.2" fill="#a8876a"/><circle cx="185" cy="205" r="3.6" fill="#c9ad92"/><circle cx="38" cy="42" r="2.8" fill="#8c6e57"/><circle cx="91" cy="139" r="2.0" fill="#d8c3ad"/><circle cx="144" cy="236" r="1.2" fill="#a8876a"/><circle cx="197" cy="73" r="3.6" fill="#c9ad92"/><circle cx="50" cy="170" r="2.8" fill="#8c6e57"/><circle cx="103" cy="7" r="2.0" fill="#d8c3ad"/><circle cx="156" cy="104" r="1.2" fill="#a8876a"/><circle cx="9" cy="201" r="3.6" fill="#c9ad92"/><circle cx="62" cy="38" r="2.8" fill="#8c6e57"/><circle cx="115" cy="135" r="2.0" fill="#d8c3ad"/><circle cx="168" cy="232" r="1.2" fill="#a8876a"/><circle cx="21" cy="69" r="3.6" fill="#c9ad92"/><circle cx="74" cy="166" r="2.8" fill="#8c6e57"/><circle cx="127" cy="3" r="2.0" fill="#d8c3ad"/><circle cx="180" cy="100" r="1.2" fill="#a8876a"/><circle cx="33" cy="197" r="3.6" fill="#c9ad92"/><circle cx="86" cy="34" r="2.8" fill="#8c6e57"/><circle cx="139" cy="131" r="2.0" fill="#d8c3ad"/><circle cx="192" cy="228" r="1.2" fill="#a8876a"/><circle cx="45" cy="65" r="3.6" fill="#c9ad92"/><circle cx="98" cy="162" r="2.8" fill="#8c6e57"/><circle cx="151" cy="259" r="2.0" fill="#d8c3ad"/><circle cx="4" cy="96" r="1.2" fill="#a8876a"/><circle cx="57" cy="193" r="3.6" fill="#c9ad92"/><circle cx="110" cy="30" r="2.8" fill="#8c6e57"/><circle cx="163" cy="127" r="2.0" fill="#d8c3ad"/><circle cx="16" cy="224" r="1.2" fill="#a8876a"/><circle cx="69" cy="61" r="3.6" fill="#c9ad92"/><circle cx="122" cy="158" r="2.8" fill="#8c6e57"/><circle cx="175" cy="255" r="2.0" fill="#d8c3ad"/><circle cx="28" cy="92" r="1.2" fill="#a8876a"/><circle cx="81" cy="189" r="3.6" fill="#c9ad92"/><circle cx="134" cy="26" r="2.8" fill="#8c6e57"/><circle cx="187" cy="123" r="2.0" fill="#d8c3ad"/><circle cx="40" cy="220" r="1.2" fill="#a8876a"/><circle cx="93" cy="57" r="3.6" fill="#c9ad92"/><circle cx="146" cy="154" r="2.8" fill="#8c6e57"/><circle cx="199" cy="251" r="2.0" fill="#d8c3ad"/><circle cx="52" cy="88" r="1.2" fill="#a8876a"/><circle cx="105" cy="185" r="3.6" fill="#c9ad92"/><circle cx="158" cy="22" r="2.8" fill="#8c6e57"/><circle cx="11" cy="119" r="2.0" fill="#d8c3ad"/><circle cx="64" cy="216" r="1.2" fill="#a8876a"/><circle cx="117" cy="53" r="3.6" fill="#c9ad92"/><circle cx="170" cy="150" r="2.8" fill="#8c6e57"/><circle cx="23" cy="247" r="2.0" fill="#d8c3ad"/><circle cx="76" cy="84" r="1.2" fill="#a8876a"/><circle cx="129" cy="181" r="3.6" fill="#c9ad92"/><circle cx="182" cy="18" r="2.8" fill="#8c6e57"/><circle cx="35" cy="115" r="2.0" fill="#d8c3ad"/><circle cx="88" cy="212" r="1.2" fill="#a8876a"/><circle cx="141" cy="49" r="3.6" fill="#c9ad92"/><circle cx="194" cy="146" r="2.8" fill="#8c6e57"/><circle cx="47" cy="243" r="2.0" fill="#d8c3ad"/><circle cx="100" cy="80" r="1.2" fill="#a8876a"/><circle cx="153" cy="177" r="3.6" fill="#c9ad92"/><circle cx="6" cy="14" r="2.8" fill="#8c6e57"/><circle cx="59" cy="111" r="2.0" fill="#d8c3ad"/><circle cx="112" cy="208" r="1.2" fill="#a8876a"/><circle cx="165" cy="45" r="3.6" fill="#c9ad92"/><circle cx="18" cy="142" r="2.8" fill="#8c6e57"/><circle cx="71" cy="239" r="2.0" fill="#d8c3ad"/><circle cx="124" cy="76" r="1.2" fill="#a8876a"/><circle cx="177" cy="173" r="3.6" fill="#c9ad92"/><circle cx="30" cy="10" r="2.8" fill="#8c6e57"/><circle cx="83" cy="107" r="2.0" fill="#d8c3ad"/><circle cx="136" cy="204" r="1.2" fill="#a8876a"/><circle cx="189" cy="41" r="3.6" fill="#c9ad92"/><circle cx="42" cy="138" r="2.8" fill="#8c6e57"/><circle cx="95" cy="235" r="2.0" fill="#d8c3ad"/><circle cx="148" cy="72" r="1.2" fill="#a8876a"/><circle cx="1" cy="169" r="3.6" fill="#c9ad92"/><circle cx="54" cy="6" r="2.8" fill="#8c6e57"/><circle cx="107" cy="103" r="2.0" fill="#d8c3ad"/><circle cx="160" cy="200" r="1.2" fill="#a8876a"/><circle cx="13" cy="37" r="3.6" fill="#c9ad92"/><circle cx="66" cy="134" r="2.8" fill="#8c6e57"/><circle cx="119" cy="231" r="2.0" fill="#d8c3ad"/><circle cx="172" cy="68" r="1.2" fill="#a8876a"/><circle cx="25" cy="165" r="3.6" fill="#c9ad92"/><circle cx="78" cy="2" r="2.8" fill="#8c6e57"/><circle cx="131" cy="99" r="2.0" fill="#d8c3ad"/><circle cx="184" cy="196" r="1.2" fill="#a8876a"/><circle cx="37" cy="33" r="3.6" fill="#c9ad92"/><circle cx="90" cy="130" r="2.8" fill="#8c6e57"/><circle cx="143" cy="227" r="2.0" fill="#d8c3ad"/><circle cx="196" cy="64" r="1.2" fill="#a8876a"/><circle cx="49" cy="161" r="3.6" fill="#c9ad92"/><circle cx="102" cy="258" r="2.8" fill="#8c6e57"/><circle cx="155" cy="95" r="2.0" fill="#d8c3ad"/><circle cx="8" cy="192" r="1.2" fill="#a8876a"/><circle cx="61" cy="29" r="3.6" fill="#c9ad92"/><circle cx="114" cy="126" r="2.8" fill="#8c6e57"/><circle cx="167" cy="223" r="2.0" fill="#d8c3ad"/><circle cx="20" cy="60" r="1.2" fill="#a8876a"/><circle cx="73" cy="157" r="3.6" fill="#c9ad92"/><circle cx="126" cy="254" r="2.8" fill="#8c6e57"/><circle cx="179" cy="91" r="2.0" fill="#d8c3ad"/><circle cx="32" cy="188" r="1.2" fill="#a8876a"/><circle cx="85" cy="25" r="3.6" fill="#c9ad92"/><circle cx="138" cy="122" r="2.8" fill="#8c6e57"/><circle cx="191" cy="219" r="2.0" fill="#d8c3ad"/><circle cx="44" cy="56" r="1.2" fill="#a8876a"/><circle cx="97" cy="153" r="3.6" fill="#c9ad92"/><circle cx="150" cy="250" r="2.8" fill="#8c6e57"/><circle cx="3" cy="87" r="2.0" fill="#d8c3ad"/><circle cx="56" cy="184" r="1.2" fill="#a8876a"/><circle cx="109" cy="21" r="3.6" fill="#c9ad92"/><circle cx="162" cy="118" r="2.8" fill="#8c6e57"/><circle cx="15" cy="215" r="2.0" fill="#d8c3ad"/><circle cx="68" cy="52" r="1.2" fill="#a8876a"/><circle cx="121" cy="149" r="3.6" fill="#c9ad92"/><circle cx="174" cy="246" r="2.8" fill="#8c6e57"/><circle cx="27" cy="83" r="2.0" fill="#d8c3ad"/><path d="M-10,190 C60,150 120,170 210,90" fill="none" stroke="#c9a46e" stroke-width="7"/><path d="M-10,200 C60,160 120,180 210,100" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/></svg></span><span class="pane p3"><svg viewBox="0 0 200 140" preserveAspectRatio="none"><rect width="200" height="260" fill="#e9dccd"/><circle cx="0" cy="0" r="1.2" fill="#a8876a"/><circle cx="53" cy="97" r="3.6" fill="#c9ad92"/><circle cx="106" cy="194" r="2.8" fill="#8c6e57"/><circle cx="159" cy="31" r="2.0" fill="#d8c3ad"/><circle cx="12" cy="128" r="1.2" fill="#a8876a"/><circle cx="65" cy="225" r="3.6" fill="#c9ad92"/><circle cx="118" cy="62" r="2.8" fill="#8c6e57"/><circle cx="171" cy="159" r="2.0" fill="#d8c3ad"/><circle cx="24" cy="256" r="1.2" fill="#a8876a"/><circle cx="77" cy="93" r="3.6" fill="#c9ad92"/><circle cx="130" cy="190" r="2.8" fill="#8c6e57"/><circle cx="183" cy="27" r="2.0" fill="#d8c3ad"/><circle cx="36" cy="124" r="1.2" fill="#a8876a"/><circle cx="89" cy="221" r="3.6" fill="#c9ad92"/><circle cx="142" cy="58" r="2.8" fill="#8c6e57"/><circle cx="195" cy="155" r="2.0" fill="#d8c3ad"/><circle cx="48" cy="252" r="1.2" fill="#a8876a"/><circle cx="101" cy="89" r="3.6" fill="#c9ad92"/><circle cx="154" cy="186" r="2.8" fill="#8c6e57"/><circle cx="7" cy="23" r="2.0" fill="#d8c3ad"/><circle cx="60" cy="120" r="1.2" fill="#a8876a"/><circle cx="113" cy="217" r="3.6" fill="#c9ad92"/><circle cx="166" cy="54" r="2.8" fill="#8c6e57"/><circle cx="19" cy="151" r="2.0" fill="#d8c3ad"/><circle cx="72" cy="248" r="1.2" fill="#a8876a"/><circle cx="125" cy="85" r="3.6" fill="#c9ad92"/><circle cx="178" cy="182" r="2.8" fill="#8c6e57"/><circle cx="31" cy="19" r="2.0" fill="#d8c3ad"/><circle cx="84" cy="116" r="1.2" fill="#a8876a"/><circle cx="137" cy="213" r="3.6" fill="#c9ad92"/><circle cx="190" cy="50" r="2.8" fill="#8c6e57"/><circle cx="43" cy="147" r="2.0" fill="#d8c3ad"/><circle cx="96" cy="244" r="1.2" fill="#a8876a"/><circle cx="149" cy="81" r="3.6" fill="#c9ad92"/><circle cx="2" cy="178" r="2.8" fill="#8c6e57"/><circle cx="55" cy="15" r="2.0" fill="#d8c3ad"/><circle cx="108" cy="112" r="1.2" fill="#a8876a"/><circle cx="161" cy="209" r="3.6" fill="#c9ad92"/><circle cx="14" cy="46" r="2.8" fill="#8c6e57"/><circle cx="67" cy="143" r="2.0" fill="#d8c3ad"/><circle cx="120" cy="240" r="1.2" fill="#a8876a"/><circle cx="173" cy="77" r="3.6" fill="#c9ad92"/><circle cx="26" cy="174" r="2.8" fill="#8c6e57"/><circle cx="79" cy="11" r="2.0" fill="#d8c3ad"/><circle cx="132" cy="108" r="1.2" fill="#a8876a"/><circle cx="185" cy="205" r="3.6" fill="#c9ad92"/><circle cx="38" cy="42" r="2.8" fill="#8c6e57"/><circle cx="91" cy="139" r="2.0" fill="#d8c3ad"/><circle cx="144" cy="236" r="1.2" fill="#a8876a"/><circle cx="197" cy="73" r="3.6" fill="#c9ad92"/><circle cx="50" cy="170" r="2.8" fill="#8c6e57"/><circle cx="103" cy="7" r="2.0" fill="#d8c3ad"/><circle cx="156" cy="104" r="1.2" fill="#a8876a"/><circle cx="9" cy="201" r="3.6" fill="#c9ad92"/><circle cx="62" cy="38" r="2.8" fill="#8c6e57"/><circle cx="115" cy="135" r="2.0" fill="#d8c3ad"/><circle cx="168" cy="232" r="1.2" fill="#a8876a"/><circle cx="21" cy="69" r="3.6" fill="#c9ad92"/><circle cx="74" cy="166" r="2.8" fill="#8c6e57"/><circle cx="127" cy="3" r="2.0" fill="#d8c3ad"/><circle cx="180" cy="100" r="1.2" fill="#a8876a"/><circle cx="33" cy="197" r="3.6" fill="#c9ad92"/><circle cx="86" cy="34" r="2.8" fill="#8c6e57"/><circle cx="139" cy="131" r="2.0" fill="#d8c3ad"/><circle cx="192" cy="228" r="1.2" fill="#a8876a"/><circle cx="45" cy="65" r="3.6" fill="#c9ad92"/><circle cx="98" cy="162" r="2.8" fill="#8c6e57"/><circle cx="151" cy="259" r="2.0" fill="#d8c3ad"/><circle cx="4" cy="96" r="1.2" fill="#a8876a"/><circle cx="57" cy="193" r="3.6" fill="#c9ad92"/><circle cx="110" cy="30" r="2.8" fill="#8c6e57"/><circle cx="163" cy="127" r="2.0" fill="#d8c3ad"/><circle cx="16" cy="224" r="1.2" fill="#a8876a"/><circle cx="69" cy="61" r="3.6" fill="#c9ad92"/><circle cx="122" cy="158" r="2.8" fill="#8c6e57"/><circle cx="175" cy="255" r="2.0" fill="#d8c3ad"/><circle cx="28" cy="92" r="1.2" fill="#a8876a"/><circle cx="81" cy="189" r="3.6" fill="#c9ad92"/><circle cx="134" cy="26" r="2.8" fill="#8c6e57"/><circle cx="187" cy="123" r="2.0" fill="#d8c3ad"/><circle cx="40" cy="220" r="1.2" fill="#a8876a"/><circle cx="93" cy="57" r="3.6" fill="#c9ad92"/><circle cx="146" cy="154" r="2.8" fill="#8c6e57"/><circle cx="199" cy="251" r="2.0" fill="#d8c3ad"/><circle cx="52" cy="88" r="1.2" fill="#a8876a"/><circle cx="105" cy="185" r="3.6" fill="#c9ad92"/><circle cx="158" cy="22" r="2.8" fill="#8c6e57"/><circle cx="11" cy="119" r="2.0" fill="#d8c3ad"/><circle cx="64" cy="216" r="1.2" fill="#a8876a"/><circle cx="117" cy="53" r="3.6" fill="#c9ad92"/><circle cx="170" cy="150" r="2.8" fill="#8c6e57"/><circle cx="23" cy="247" r="2.0" fill="#d8c3ad"/><circle cx="76" cy="84" r="1.2" fill="#a8876a"/><circle cx="129" cy="181" r="3.6" fill="#c9ad92"/><circle cx="182" cy="18" r="2.8" fill="#8c6e57"/><circle cx="35" cy="115" r="2.0" fill="#d8c3ad"/><circle cx="88" cy="212" r="1.2" fill="#a8876a"/><circle cx="141" cy="49" r="3.6" fill="#c9ad92"/><circle cx="194" cy="146" r="2.8" fill="#8c6e57"/><circle cx="47" cy="243" r="2.0" fill="#d8c3ad"/><circle cx="100" cy="80" r="1.2" fill="#a8876a"/><circle cx="153" cy="177" r="3.6" fill="#c9ad92"/><circle cx="6" cy="14" r="2.8" fill="#8c6e57"/><circle cx="59" cy="111" r="2.0" fill="#d8c3ad"/><circle cx="112" cy="208" r="1.2" fill="#a8876a"/><circle cx="165" cy="45" r="3.6" fill="#c9ad92"/><circle cx="18" cy="142" r="2.8" fill="#8c6e57"/><circle cx="71" cy="239" r="2.0" fill="#d8c3ad"/><circle cx="124" cy="76" r="1.2" fill="#a8876a"/><circle cx="177" cy="173" r="3.6" fill="#c9ad92"/><circle cx="30" cy="10" r="2.8" fill="#8c6e57"/><circle cx="83" cy="107" r="2.0" fill="#d8c3ad"/><circle cx="136" cy="204" r="1.2" fill="#a8876a"/><circle cx="189" cy="41" r="3.6" fill="#c9ad92"/><circle cx="42" cy="138" r="2.8" fill="#8c6e57"/><circle cx="95" cy="235" r="2.0" fill="#d8c3ad"/><circle cx="148" cy="72" r="1.2" fill="#a8876a"/><circle cx="1" cy="169" r="3.6" fill="#c9ad92"/><circle cx="54" cy="6" r="2.8" fill="#8c6e57"/><circle cx="107" cy="103" r="2.0" fill="#d8c3ad"/><circle cx="160" cy="200" r="1.2" fill="#a8876a"/><circle cx="13" cy="37" r="3.6" fill="#c9ad92"/><circle cx="66" cy="134" r="2.8" fill="#8c6e57"/><circle cx="119" cy="231" r="2.0" fill="#d8c3ad"/><circle cx="172" cy="68" r="1.2" fill="#a8876a"/><circle cx="25" cy="165" r="3.6" fill="#c9ad92"/><circle cx="78" cy="2" r="2.8" fill="#8c6e57"/><circle cx="131" cy="99" r="2.0" fill="#d8c3ad"/><circle cx="184" cy="196" r="1.2" fill="#a8876a"/><circle cx="37" cy="33" r="3.6" fill="#c9ad92"/><circle cx="90" cy="130" r="2.8" fill="#8c6e57"/><circle cx="143" cy="227" r="2.0" fill="#d8c3ad"/><circle cx="196" cy="64" r="1.2" fill="#a8876a"/><circle cx="49" cy="161" r="3.6" fill="#c9ad92"/><circle cx="102" cy="258" r="2.8" fill="#8c6e57"/><circle cx="155" cy="95" r="2.0" fill="#d8c3ad"/><circle cx="8" cy="192" r="1.2" fill="#a8876a"/><circle cx="61" cy="29" r="3.6" fill="#c9ad92"/><circle cx="114" cy="126" r="2.8" fill="#8c6e57"/><circle cx="167" cy="223" r="2.0" fill="#d8c3ad"/><circle cx="20" cy="60" r="1.2" fill="#a8876a"/><circle cx="73" cy="157" r="3.6" fill="#c9ad92"/><circle cx="126" cy="254" r="2.8" fill="#8c6e57"/><circle cx="179" cy="91" r="2.0" fill="#d8c3ad"/><circle cx="32" cy="188" r="1.2" fill="#a8876a"/><circle cx="85" cy="25" r="3.6" fill="#c9ad92"/><circle cx="138" cy="122" r="2.8" fill="#8c6e57"/><circle cx="191" cy="219" r="2.0" fill="#d8c3ad"/><circle cx="44" cy="56" r="1.2" fill="#a8876a"/><circle cx="97" cy="153" r="3.6" fill="#c9ad92"/><circle cx="150" cy="250" r="2.8" fill="#8c6e57"/><circle cx="3" cy="87" r="2.0" fill="#d8c3ad"/><circle cx="56" cy="184" r="1.2" fill="#a8876a"/><circle cx="109" cy="21" r="3.6" fill="#c9ad92"/><circle cx="162" cy="118" r="2.8" fill="#8c6e57"/><circle cx="15" cy="215" r="2.0" fill="#d8c3ad"/><circle cx="68" cy="52" r="1.2" fill="#a8876a"/><circle cx="121" cy="149" r="3.6" fill="#c9ad92"/><circle cx="174" cy="246" r="2.8" fill="#8c6e57"/><circle cx="27" cy="83" r="2.0" fill="#d8c3ad"/><path d="M-10,190 C60,150 120,170 210,90" fill="none" stroke="#c9a46e" stroke-width="7"/><path d="M-10,200 C60,160 120,180 210,100" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/></svg></span><span class="arc"></span></div>
+  <div class="hstage">
+   <div class="hcard hh-txt">
+    <span class="chip">מבוא לכימיה וביוכימיה</span>
+    <h1>אטלס כימיה</h1>
+    <p class="lead">כל מצגות הקורס כאיורים חיים – מזיזים, לוחצים ובודקים את עצמכם.</p>
+    <div class="cta"><a class="p" href="#p-c1">להתחיל ללמוד</a><a href="#ref-ptable">הטבלה המחזורית</a></div>
+   </div>
+   <figure class="hmol" aria-label="מולקולות מים וקשרי מימן ביניהן">
+    <svg id="heroSvg" viewBox="0 0 440 340" role="img"></svg>
+    <figcaption>מולקולות מים וקשרי מימן · לחיצה מציגה מטענים חלקיים</figcaption>
+   </figure>
   </div>
-  <figure class="glass" aria-label="מולקולות מים מתחברות בקשרי מימן">
-   <svg id="heroSvg" viewBox="0 0 440 340" role="img"></svg>
-   <figcaption>מולקולות מים וקשרי מימן ביניהן – לחצו על ההדמיה להחליף תצוגה</figcaption>
-  </figure>
  </div>
  <div class="wrap">
   <div class="stats" id="stats"></div>
@@ -501,8 +660,9 @@ button .ico,.pri .ico{width:16px;height:16px;vertical-align:-3px;fill:none;strok
 </section>
 
 <!-- ================= כימיה 1 ================= -->
-<section class="band page" id="c1-matter"><div class="wrap">
- <h2>מצבי צבירה</h2>
+<section class="band page" id="p-c1"><div class="wrap">
+ <h2>חומרים, יסודות ותגובות</h2>
+<div class="lsec" id="c1-matter"><h2 class="lh"><span>1</span>מצבי צבירה</h2>
  <div class="two">
   <div>
    <div class="fig" id="stFig" style="min-height:320px"><canvas id="stC"></canvas></div>
@@ -518,15 +678,13 @@ button .ico,.pri .ico{width:16px;height:16px;vertical-align:-3px;fill:none;strok
  </div>
  <h3>שלוש רמות להסתכל על חומר</h3>
  <div class="grid3">
-  <div class="tile wrm"><h4>👁️ מאקרוסקופית</h4><p>מה שרואים ומודדים: מים חסרי צבע, קופאים ב־0°C, רותחים ב־100°C.</p></div>
-  <div class="tile cov"><h4>👓 מיקרוסקופית</h4><p>צופה דמיוני שרואה את החלקיקים: סידור, תנועה וכוחות.</p></div>
-  <div class="tile non"><h4>⚗️ רמת הסמל</h4><p>השפה הכימית: <span class="m"><span class="m">H<sub>2</sub>O</span></span></p></div>
+  <div class="tile wrm"><h4>מאקרוסקופית</h4><p>מה שרואים ומודדים: מים חסרי צבע, קופאים ב־0°C, רותחים ב־100°C.</p></div>
+  <div class="tile cov"><h4>מיקרוסקופית</h4><p>צופה דמיוני שרואה את החלקיקים: סידור, תנועה וכוחות.</p></div>
+  <div class="tile non"><h4>רמת הסמל</h4><p>השפה הכימית: <span class="m"><span class="m">H<sub>2</sub>O</span></span></p></div>
  </div>
  <div class="warn"><b>שימו לב:</b> 1 גרם מים ≈ <span class="m">30,000,000,000,000,000,000,000</span> מולקולות. תכונות החומר מופיעות רק בצבר – בכמות עצומה של חלקיקים.</div>
-</div><div class="wrap pager"></div></section>
-
-<section class="band page" id="c1-classify"><div class="wrap">
- <h2>מיון חומרים</h2>
+</div>
+<div class="lsec" id="c1-classify"><h2 class="lh"><span>2</span>מיון חומרים</h2>
  <div class="two">
   <div class="fig" id="clTree" style="min-height:360px"><svg id="clTreeSvg"></svg></div>
   <div>
@@ -538,10 +696,8 @@ button .ico,.pri .ico{width:16px;height:16px;vertical-align:-3px;fill:none;strok
  <h3>תרגול: יסוד או תרכובת?</h3>
  <p class="muted">גררו כל נוסחה לסל הנכון (או הקישו עליה ואז על הסל).</p>
  <div class="sortg" id="sortEl" data-set="elcmp"></div>
-</div><div class="wrap pager"></div></section>
-
-<section class="band page" id="c1-lang"><div class="wrap">
- <h2>השפה הכימית</h2>
+</div>
+<div class="lsec" id="c1-lang"><h2 class="lh"><span>3</span>השפה הכימית</h2>
  <div class="two">
   <div>
    <div class="fig" id="fmFig" style="min-height:300px"><svg id="fmSvg"></svg></div>
@@ -565,10 +721,8 @@ button .ico,.pri .ico{width:16px;height:16px;vertical-align:-3px;fill:none;strok
  <details><summary><span class="qno">2</span>רשמו: 5 מולקולות פחמן חד חמצני, 6 מולקולות חנקן דו חמצני, 4 מולקולות אמוניה</summary><div><span class="m">5CO</span> · <span class="m">6<span class="m">NO<sub>2</sub></span></span> · <span class="m">4<span class="m">NH<sub>3</sub></span></span></div></details>
  <details><summary><span class="qno">3</span>שתי מולקולות, כל אחת משלושה אטומי חמצן · שני אטומי כלור · 60 אטומי פחמן · מולקולה של 60 אטומי פחמן</summary><div><span class="m">2<span class="m">O<sub>3</sub></span></span> · <span class="m">2Cl</span> · <span class="m">60C</span> · <span class="m"><span class="m">C<sub>60</sub></span></span></div></details>
  <details><summary><span class="qno">4</span>מולקולה מאטום חנקן ושלושה אטומי כלור</summary><div><span class="m"><span class="m">NCl<sub>3</sub></span></span></div></details>
-</div><div class="wrap pager"></div></section>
-
-<section class="band page" id="c1-react"><div class="wrap">
- <h2>ניסוח ואיזון תגובות</h2>
+</div>
+<div class="lsec" id="c1-react"><h2 class="lh"><span>4</span>ניסוח ואיזון תגובות</h2>
  <div class="eq" style="direction:rtl">מגיבים <span class="ar">←</span> תוצרים</div>
  <div class="card">
   <div class="btns" id="balPick"></div>
@@ -587,11 +741,16 @@ button .ico,.pri .ico{width:16px;height:16px;vertical-align:-3px;fill:none;strok
  <h3>מצב צבירה בניסוח</h3>
  <div class="grid3"><div class="tile"><h4 class="m">(g)</h4><p>גז</p></div><div class="tile"><h4 class="m">(l)</h4><p>נוזל</p></div><div class="tile"><h4 class="m">(s)</h4><p>מוצק</p></div><div class="tile"><h4 class="m">(aq)</h4><p>בתמיסה</p></div></div>
  <div class="eq sm">2<span class="m">H<sub>2</sub>O</span>(l) → <span class="m">O<sub>2</sub></span>(g) + 2<span class="m">H<sub>2</sub></span>(g)</div>
+</div>
 </div><div class="wrap pager"></div></section>
 
+
+
+
 <!-- ================= כימיה 2 ================= -->
-<section class="band page" id="c2-atom"><div class="wrap">
- <h2>מבנה האטום</h2>
+<section class="band page" id="p-c2a"><div class="wrap">
+ <h2>מבנה האטום וקשר יוני</h2>
+<div class="lsec" id="c2-atom"><h2 class="lh"><span>1</span>מבנה האטום</h2>
  <div class="two">
   <div>
    <div class="fig" id="atFig" style="min-height:360px"><svg id="atSvg"></svg></div>
@@ -612,10 +771,8 @@ button .ico,.pri .ico{width:16px;height:16px;vertical-align:-3px;fill:none;strok
   <div class="rule">מספר הפרוטונים = <b>המספר האטומי</b>. הוא קובע איזה יסוד זה.</div>
   <div class="rule">מספר האלקטרונים קובע את <b>התכונות הכימיות</b>. מבנים יציבים: <b>2, 10, 18, 36</b> אלקטרונים (כמו בגזים האצילים).</div>
  </div>
-</div><div class="wrap pager"></div></section>
-
-<section class="band page" id="c2-bonds"><div class="wrap">
- <h2>שלושה סוגי קשר</h2>
+</div>
+<div class="lsec" id="c2-bonds"><h2 class="lh"><span>2</span>שלושה סוגי קשר</h2>
  <p class="lead2">כדי להגיע למבנה אלקטרוני יציב, אטומים יוצרים קשרים.</p>
  <div class="two">
   <div class="card">
@@ -633,10 +790,8 @@ button .ico,.pri .ico{width:16px;height:16px;vertical-align:-3px;fill:none;strok
   <div class="tile non"><h4>מתכת + מתכת</h4><p><b>קשר מתכתי</b> – ים אלקטרונים.</p></div>
  </div>
  <div class="warn"><b>מימן</b> נמצא בטור של המתכות, אבל הוא <b>אל־מתכת</b>.</div>
-</div><div class="wrap pager"></div></section>
-
-<section class="band page" id="c2-ionic"><div class="wrap">
- <h2>קשר יוני: קטיון ואניון</h2>
+</div>
+<div class="lsec" id="c2-ionic"><h2 class="lh"><span>3</span>קשר יוני: קטיון ואניון</h2>
  <div class="seg2" id="ioSeg"><button data-k="0" class="on">נתרן + כלור</button><button data-k="1">מגנזיום + כלור</button></div>
  <div class="player" id="ioPl"><div class="fig"><svg id="ioSvg"></svg></div><div class="cap" id="ioCap"></div><div class="pbar"><button id="ioPrev" aria-label="הצעד הקודם">→</button><button id="ioPlay" class="pri">▶ הפעלה</button><button id="ioNext" aria-label="הצעד הבא">←</button><div class="prog" id="ioProg"></div></div></div>
  <div class="grid2">
@@ -645,14 +800,18 @@ button .ico,.pri .ico{width:16px;height:16px;vertical-align:-3px;fill:none;strok
  </div>
  <h3>תכונות חומרים יוניים</h3>
  <div class="grid3">
-  <div class="tile"><h4>🧱 מוצקים</h4><p>כוחות משיכה חשמליים חזקים – מוצקים בטמפרטורת החדר.</p></div>
-  <div class="tile"><h4>💧 במים מתפרקים</h4><p>כל יון מוקף מולקולות מים ונע בחופשיות.</p></div>
-  <div class="tile"><h4>⚡ מוליכים בתמיסה</h4><p>הבסיס לסיגנל העצבי.</p></div>
+  <div class="tile"><h4>מוצקים</h4><p>כוחות משיכה חשמליים חזקים – מוצקים בטמפרטורת החדר.</p></div>
+  <div class="tile"><h4>במים מתפרקים</h4><p>כל יון מוקף מולקולות מים ונע בחופשיות.</p></div>
+  <div class="tile"><h4>מוליכים בתמיסה</h4><p>הבסיס לסיגנל העצבי.</p></div>
  </div>
+</div>
 </div><div class="wrap pager"></div></section>
 
-<section class="band page" id="c2-formula"><div class="wrap">
- <h2>בונים נוסחה אמפירית</h2>
+
+
+<section class="band page" id="p-c2b"><div class="wrap">
+ <h2>נוסחאות, המסה ויונים מורכבים</h2>
+<div class="lsec" id="c2-formula"><h2 class="lh"><span>1</span>בונים נוסחה אמפירית</h2>
  <div class="ptstrip" id="colStrip"></div>
  <div class="two">
   <div class="card">
@@ -668,10 +827,8 @@ button .ico,.pri .ico{width:16px;height:16px;vertical-align:-3px;fill:none;strok
  <div class="warn"><b>יוצאים מן הכלל:</b> <span class="m">Ag (+1)</span> · <span class="m">Al (+3)</span> · <span class="m">Fe (+2, +3)</span></div>
  <h3>תרגול מהמצגת</h3>
  <div class="eqq" id="fbQ"></div>
-</div><div class="wrap pager"></div></section>
-
-<section class="band page" id="c2-dissolve"><div class="wrap">
- <h2>המסת מלח במים</h2>
+</div>
+<div class="lsec" id="c2-dissolve"><h2 class="lh"><span>2</span>המסת מלח במים</h2>
  <div class="two">
   <div>
    <div class="fig" id="dsFig" style="min-height:330px"><canvas id="dsC"></canvas></div>
@@ -687,10 +844,8 @@ button .ico,.pri .ico{width:16px;height:16px;vertical-align:-3px;fill:none;strok
    <div class="rule">מתחשבים במקדמים: כמה יונים מכל סוג יוצאים מנוסחה אחת.</div>
   </div>
  </div>
-</div><div class="wrap pager"></div></section>
-
-<section class="band page" id="c2-complex"><div class="wrap">
- <h2>יונים מורכבים</h2>
+</div>
+<div class="lsec" id="c2-complex"><h2 class="lh"><span>3</span>יונים מורכבים</h2>
  <p class="lead2">שני אטומים לפחות שנושאים מטען אחד. במים הם <b>לא מתפרקים</b>. לזכור בעל־פה!</p>
  <div class="grid3" id="cxCards"></div>
  <div class="card" style="text-align:center"><p class="muted" style="margin:0">טריק לזכירה</p><div class="big">חפזגה א</div><div class="big" style="font-size:22px">הו נו כו סו פה נה</div></div>
@@ -702,21 +857,23 @@ button .ico,.pri .ico{width:16px;height:16px;vertical-align:-3px;fill:none;strok
  </div>
  <h3>מה הנוסחה?</h3>
  <div class="eqq" id="cxQ"></div>
+</div>
 </div><div class="wrap pager"></div></section>
 
+
+
 <!-- ================= כימיה 3 ================= -->
-<section class="band page" id="c3-covalent"><div class="wrap">
- <h2>קשר קוולנטי: שיתוף אלקטרונים</h2>
+<section class="band page" id="p-c3"><div class="wrap">
+ <h2>קשר קוולנטי וסוגי חומרים</h2>
+<div class="lsec" id="c3-covalent"><h2 class="lh"><span>1</span>קשר קוולנטי: שיתוף אלקטרונים</h2>
  <div class="seg2" id="cvSeg"><button data-k="0" class="on">מימן <span class="m">H<sub>2</sub></span></button><button data-k="1">כלור <span class="m">Cl<sub>2</sub></span></button></div>
  <div class="player"><div class="fig"><svg id="cvSvg"></svg></div><div class="cap" id="cvCap"></div><div class="pbar"><button id="cvPrev" aria-label="הצעד הקודם">→</button><button id="cvPlay" class="pri">▶ הפעלה</button><button id="cvNext" aria-label="הצעד הבא">←</button><div class="prog" id="cvProg"></div></div></div>
  <div class="grid2">
   <div class="rule">קשר בין אטומי <b>אל־מתכות</b> בעלי נטייה דומה לקבל אלקטרונים → שותפות.</div>
   <div class="rule"><b>קשר קוולנטי מובהק:</b> בין שני אטומים של אותו יסוד – כוח משיכה זהה, האלקטרונים נשארים באמצע.</div>
  </div>
-</div><div class="wrap pager"></div></section>
-
-<section class="band page" id="c3-multi"><div class="wrap">
- <h2>קשר יחיד, כפול ומשולש</h2>
+</div>
+<div class="lsec" id="c3-multi"><h2 class="lh"><span>2</span>קשר יחיד, כפול ומשולש</h2>
  <div class="seg2" id="mbSeg"><button data-k="0" class="on">יחיד · Cl–Cl</button><button data-k="1">כפול · O=O</button><button data-k="2">משולש · N≡N</button></div>
  <div class="fig" id="mbFig" style="min-height:300px"><svg id="mbSvg"></svg></div>
  <div class="tbl"><table><thead><tr><th>אלקטרונים משותפים</th><th>שם הקשר</th><th>קווים</th><th>נקודות</th></tr></thead><tbody>
@@ -726,10 +883,8 @@ button .ico,.pri .ico{width:16px;height:16px;vertical-align:-3px;fill:none;strok
  <h3>האפשרויות של פחמן (4 קשרים)</h3>
  <div class="fig auto"><svg id="cOpts" viewBox="0 0 800 170"></svg></div>
  <div class="warn"><b>קשר מרובע</b> – בלתי אפשרי!</div>
-</div><div class="wrap pager"></div></section>
-
-<section class="band page" id="c3-struct"><div class="wrap">
- <h2>נוסחאות מבנה</h2>
+</div>
+<div class="lsec" id="c3-struct"><h2 class="lh"><span>3</span>נוסחאות מבנה</h2>
  <div class="tbl"><table><thead><tr><th>טור</th><th>חסרים למצב יציב</th><th>מספר הקשרים</th><th>דוגמה</th></tr></thead><tbody>
   <tr><td>רביעי</td><td>4</td><td><b>4</b></td><td>C</td></tr><tr><td>חמישי</td><td>3</td><td><b>3</b></td><td>N</td></tr><tr><td>שישי</td><td>2</td><td><b>2</b></td><td>O</td></tr><tr><td>שביעי</td><td>1</td><td><b>1</b></td><td>F, Cl · (וגם H)</td></tr></tbody></table></div>
  <div class="two">
@@ -743,10 +898,8 @@ button .ico,.pri .ico{width:16px;height:16px;vertical-align:-3px;fill:none;strok
   <div class="eq sm"><span class="m">CH<sub>3</sub>NH<sub>2</sub></span> · <span class="m">C<sub>2</sub>H<sub>5</sub>OH</span> · <span class="m">CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>COOH</span> · <span class="m">CH<sub>3</sub>CH(CH<sub>3</sub>)CH<sub>2</sub>CH<sub>3</sub></span></div>
  </div>
  <p class="muted">בחומרים אורגניים וביולוגיים הכל מבוסס על פחמן, ולכן משמיטים את ה־C וה־H ומשאירים את השלד.</p>
-</div><div class="wrap pager"></div></section>
-
-<section class="band page" id="c3-materials"><div class="wrap">
- <h2>מולקולרי, אטומרי, מתכתי</h2>
+</div>
+<div class="lsec" id="c3-materials"><h2 class="lh"><span>4</span>מולקולרי, אטומרי, מתכתי</h2>
  <div class="seg2" id="mtSeg"><button data-k="0" class="on">יוני</button><button data-k="1">מולקולרי</button><button data-k="2">אטומרי (סריג)</button><button data-k="3">מתכתי</button></div>
  <div class="two">
   <div class="fig" id="mtFig" style="min-height:320px"><canvas id="mtC"></canvas></div>
@@ -755,11 +908,16 @@ button .ico,.pri .ico{width:16px;height:16px;vertical-align:-3px;fill:none;strok
  <h3>זהו את החומר <span class="src">כימיה 3 · שקופית 34</span></h3>
  <p class="muted">נתונים <span class="m">KOH</span>, <span class="m"><span class="m">CH<sub>3</sub>OH</span></span>, <span class="m">Mg</span>. לכל שורה – איזה חומר?</p>
  <div class="eqq" id="mtQ"></div>
+</div>
 </div><div class="wrap pager"></div></section>
 
+
+
+
 <!-- ================= כימיה 4 ================= -->
-<section class="band page" id="c4-solutions"><div class="wrap">
- <h2>תמיסות: דומה מסיס בדומה</h2>
+<section class="band page" id="p-c4a"><div class="wrap">
+ <h2>תמיסות וקוטביות</h2>
+<div class="lsec" id="c4-solutions"><h2 class="lh"><span>1</span>תמיסות: דומה מסיס בדומה</h2>
  <div class="seg2" id="slSeg"><button data-k="0" class="on">כהל + מים</button><button data-k="1">אוקטאן + מים</button></div>
  <div class="two">
   <div><div class="fig" id="slFig" style="min-height:330px"><canvas id="slC"></canvas></div><div class="btns"><button class="pri" id="slGo">▶ לערבב</button></div></div>
@@ -777,10 +935,8 @@ button .ico,.pri .ico{width:16px;height:16px;vertical-align:-3px;fill:none;strok
   <div class="tile cov"><h4>מסיסים במים</h4><p>פולריים · קוטביים · <b>הידרופיליים</b></p></div>
   <div class="tile wrm"><h4>לא מסיסים במים</h4><p>אפולריים · לא קוטביים · <b>הידרופוביים</b></p></div>
  </div>
-</div><div class="wrap pager"></div></section>
-
-<section class="band page" id="c4-polar"><div class="wrap">
- <h2>קשר קוטבי ואלקטרושליליות</h2>
+</div>
+<div class="lsec" id="c4-polar"><h2 class="lh"><span>2</span>קשר קוטבי ואלקטרושליליות</h2>
  <div class="two">
   <div><div class="fig" id="plFig" style="min-height:300px"><svg id="plSvg"></svg></div>
    <div class="ctl"><label>הפרש אלקטרושליליות <input type="range" id="plD" min="0" max="100" value="45"><output id="plDo"></output></label></div></div>
@@ -796,10 +952,13 @@ button .ico,.pri .ico{width:16px;height:16px;vertical-align:-3px;fill:none;strok
  <div class="fig" id="pmFig" style="min-height:280px"><svg id="pmSvg"></svg></div>
  <div class="cap" id="pmCap"></div>
  <div class="rule"><b>מולקולה קוטבית:</b> צד אחד שונה מהצד השני בצפיפות האלקטרונים.</div>
+</div>
 </div><div class="wrap pager"></div></section>
 
-<section class="band page" id="c4-vdw"><div class="wrap">
- <h2>ואן־דר־ואלס ורתיחה</h2>
+
+<section class="band page" id="p-c4b"><div class="wrap">
+ <h2>קשרים בין־מולקולריים ומסיסות</h2>
+<div class="lsec" id="c4-vdw"><h2 class="lh"><span>1</span>ואן־דר־ואלס ורתיחה</h2>
  <div class="grid2">
   <div class="rule"><b>קשרים בין־מולקולריים</b> – בין המולקולות של החומר. חלשים בהרבה מקשר יוני וקוולנטי. קיימים <b>רק בחומרים מולקולריים</b>.</div>
   <div class="rule">ניתקים בהתכה וברתיחה. חזקים יותר ← <b>טמפרטורת רתיחה גבוהה</b> יותר.</div>
@@ -808,16 +967,14 @@ button .ico,.pri .ico{width:16px;height:16px;vertical-align:-3px;fill:none;strok
  <div class="fig" id="hgFig" style="min-height:330px"><svg id="hgSvg"></svg></div>
  <h3>מה מחזק ואן־דר־ואלס?</h3>
  <div class="grid3">
-  <div class="tile cov"><h4>📏 גודל המולקולה</h4><p>מספר אטומים ואלקטרונים</p></div>
+  <div class="tile cov"><h4>גודל המולקולה</h4><p>מספר אטומים ואלקטרונים</p></div>
   <div class="tile non"><h4>± קוטביות</h4><p>מולקולה קוטבית יותר</p></div>
-  <div class="tile wrm"><h4>⬛ שטח פנים</h4><p>שטח מגע גדול יותר</p></div>
+  <div class="tile wrm"><h4>שטח פנים</h4><p>שטח מגע גדול יותר</p></div>
  </div>
  <div class="fig" id="vdFig" style="min-height:240px"><canvas id="vdC"></canvas></div>
  <p class="muted">משיכה ודחייה חשמלית בין קטבים של מולקולות שכנות – "דמויי מגנט".</p>
-</div><div class="wrap pager"></div></section>
-
-<section class="band page" id="c4-hbond"><div class="wrap">
- <h2>קשרי מימן</h2>
+</div>
+<div class="lsec" id="c4-hbond"><h2 class="lh"><span>2</span>קשרי מימן</h2>
  <div class="two">
   <div><div class="fig" id="hbFig" style="min-height:330px"><canvas id="hbC"></canvas></div>
    <div class="seg2" id="hbSeg"><button data-k="0" class="on">HF</button><button data-k="1"><span class="m">H<sub>2</sub>O</span></button></div></div>
@@ -836,10 +993,8 @@ button .ico,.pri .ico{width:16px;height:16px;vertical-align:-3px;fill:none;strok
  <div class="card" id="hcOut"></div>
  <h3>איזומרים: אותה נוסחה, תכונות שונות</h3>
  <div class="fig auto"><svg id="isoSvg" viewBox="0 0 800 230"></svg></div>
-</div><div class="wrap pager"></div></section>
-
-<section class="band page" id="c4-water"><div class="wrap">
- <h2>מי מתמוסס במים?</h2>
+</div>
+<div class="lsec" id="c4-water"><h2 class="lh"><span>3</span>מי מתמוסס במים?</h2>
  <div class="grid3">
   <div class="tile cov"><h4>א · מולקולרי עם קשרי מימן</h4><p>יש בו <span class="m">-OH</span>, <span class="m">-NH</span>, <span class="m">-<span class="m">NH<sub>2</sub></span></span>, או אטום O / N.</p></div>
   <div class="tile met"><h4>ב · חומרים יוניים</h4><p>מתפרקים ליונים.</p></div>
@@ -850,11 +1005,15 @@ button .ico,.pri .ico{width:16px;height:16px;vertical-align:-3px;fill:none;strok
  <h3>ניסוח המסה במים</h3>
  <div class="seg2" id="wfSeg"><button data-k="0" class="on">מולקולרי</button><button data-k="1">יוני</button></div>
  <div class="eqlist" id="wfList"></div>
+</div>
 </div><div class="wrap pager"></div></section>
 
+
+
 <!-- ================= כימיה 5 ================= -->
-<section class="band page" id="c5-water"><div class="wrap">
- <h2>פירוק המים</h2>
+<section class="band page" id="p-c5a"><div class="wrap">
+ <h2>חומצות ובסיסים</h2>
+<div class="lsec" id="c5-water"><h2 class="lh"><span>1</span>פירוק המים</h2>
  <div class="eq"><span class="m">H<sub>2</sub>O</span>(l) <span class="ar">⇌</span> H<sup>+</sup>(aq) + OH<sup>−</sup>(aq)</div>
  <div class="two">
   <div class="fig" id="wdFig" style="min-height:320px"><canvas id="wdC"></canvas></div>
@@ -868,18 +1027,16 @@ button .ico,.pri .ico{width:16px;height:16px;vertical-align:-3px;fill:none;strok
    </div>
   </div>
  </div>
-</div><div class="wrap pager"></div></section>
-
-<section class="band page" id="c5-acids"><div class="wrap">
- <h2>חומצות</h2>
+</div>
+<div class="lsec" id="c5-acids"><h2 class="lh"><span>2</span>חומצות</h2>
  <div class="rule"><b>חומצה</b> – חומר שמתפרק במים ונותן <b>יוני מימן</b> <span class="m">H<sup>+</sup></span>.</div>
  <div class="two">
   <div><div class="fig" id="acFig" style="min-height:300px"><canvas id="acC"></canvas></div><div class="btns"><button class="pri" id="acGo">▶ להכניס HCl למים</button></div></div>
   <div>
    <div class="eq sm">HA(l) <span class="ar">→</span> H<sup>+</sup>(aq) + A<sup>−</sup>(aq)</div>
    <div class="grid2">
-    <div class="tile"><h4>💧 מסיסות</h4></div><div class="tile"><h4>🔗 מולקולריות</h4><p>קשר קוולנטי קוטבי עם H</p></div>
-    <div class="tile"><h4>🍋 טעם חמוץ</h4></div><div class="tile"><h4>⚡ מוליכות</h4><p>בתמיסה מימית</p></div>
+    <div class="tile"><h4>מסיסות</h4></div><div class="tile"><h4>מולקולריות</h4><p>קשר קוולנטי קוטבי עם H</p></div>
+    <div class="tile"><h4>טעם חמוץ</h4></div><div class="tile"><h4>מוליכות</h4><p>בתמיסה מימית</p></div>
    </div>
    <p class="muted">חומצות חזקות: <span class="m">HCl</span>, <span class="m"><span class="m">H<sub>2</sub>SO<sub>4</sub></span></span></p>
   </div>
@@ -889,10 +1046,8 @@ button .ico,.pri .ico{width:16px;height:16px;vertical-align:-3px;fill:none;strok
  <div class="fig auto"><svg id="rcSvg" viewBox="0 0 800 200"></svg></div>
  <h3>רשמו תגובת יינון</h3>
  <div class="eqq" id="acQ"></div>
-</div><div class="wrap pager"></div></section>
-
-<section class="band page" id="c5-bases"><div class="wrap">
- <h2>בסיסים</h2>
+</div>
+<div class="lsec" id="c5-bases"><h2 class="lh"><span>3</span>בסיסים</h2>
  <div class="rule"><b>בסיס</b> – חומר שמתפרק במים ונותן <b>יוני הידרוקסיל</b> <span class="m">OH<sup>−</sup></span>.</div>
  <div class="seg2" id="bsSeg"><button data-k="0" class="on">מלח עם OH</button><button data-k="1">קבוצה אמינית</button></div>
  <div class="fig" id="bsFig" style="min-height:280px"><svg id="bsSvg"></svg></div>
@@ -904,10 +1059,14 @@ button .ico,.pri .ico{width:16px;height:16px;vertical-align:-3px;fill:none;strok
  </div>
  <h3>יינון בסיסים</h3>
  <div class="eqq" id="bsQ"></div>
+</div>
 </div><div class="wrap pager"></div></section>
 
-<section class="band page" id="c5-ph"><div class="wrap">
- <h2>סולם pH</h2>
+
+
+<section class="band page" id="p-c5b"><div class="wrap">
+ <h2>pH, סתירה והעשרה</h2>
+<div class="lsec" id="c5-ph"><h2 class="lh"><span>1</span>סולם pH</h2>
  <div class="two">
   <div><div class="fig" id="phFig" style="min-height:340px"><svg id="phSvg"></svg></div></div>
   <div>
@@ -919,10 +1078,8 @@ button .ico,.pri .ico{width:16px;height:16px;vertical-align:-3px;fill:none;strok
  <div class="fig auto"><svg id="phBar" viewBox="0 0 800 110"></svg></div>
  <h3>מה ה־pH ומי מוליך? <span class="src">כימיה 5 · שקופית 19</span></h3>
  <div class="eqq" id="phQ"></div>
-</div><div class="wrap pager"></div></section>
-
-<section class="band page" id="c5-neut"><div class="wrap">
- <h2>תגובות סתירה</h2>
+</div>
+<div class="lsec" id="c5-neut"><h2 class="lh"><span>2</span>תגובות סתירה</h2>
  <div class="eq">H<sup>+</sup>(aq) + OH<sup>−</sup>(aq) <span class="ar">→</span> <span class="m">H<sub>2</sub>O</span>(l)</div>
  <div class="two">
   <div><div class="fig" id="ntFig" style="min-height:320px"><canvas id="ntC"></canvas></div></div>
@@ -933,29 +1090,31 @@ button .ico,.pri .ico{width:16px;height:16px;vertical-align:-3px;fill:none;strok
   </div>
  </div>
  <div class="grid3">
-  <div class="tile wrm"><h4>🔥 אקסותרמית</h4><p>סתירה בין חומצה ובסיס חזקים.</p></div>
-  <div class="tile cov"><h4>🩸 בדם</h4><p>עולה ריכוז החומצה ← מופרש בסיס.</p></div>
-  <div class="tile"><h4>🧂 נשארים יונים</h4><p><span class="m">B⁺</span> ו־<span class="m">A⁻</span> נשארים בתמיסה.</p></div>
+  <div class="tile wrm"><h4>אקסותרמית</h4><p>סתירה בין חומצה ובסיס חזקים.</p></div>
+  <div class="tile cov"><h4>בדם</h4><p>עולה ריכוז החומצה ← מופרש בסיס.</p></div>
+  <div class="tile"><h4>נשארים יונים</h4><p><span class="m">B⁺</span> ו־<span class="m">A⁻</span> נשארים בתמיסה.</p></div>
  </div>
-</div><div class="wrap pager"></div></section>
-
-<section class="band page" id="c5-nature"><div class="wrap">
- <h2>העשרה: צבעים ומערות</h2>
+</div>
+<div class="lsec" id="c5-nature"><h2 class="lh"><span>3</span>העשרה: צבעים ומערות</h2>
  <h3>אינדיקטורים טבעיים – אנתוציאנינים</h3>
  <div class="fig" id="anFig" style="min-height:240px"><svg id="anSvg"></svg></div>
  <div class="ctl"><label>חומציות התא <input type="range" id="anR" min="0" max="100" value="20"><output id="anRo"></output></label></div>
  <div class="grid3">
-  <div class="tile met"><h4>🌹 הצבע האדום</h4><p>של צמחים רבים: ורד, כלנית, תות, ענבים...</p></div>
-  <div class="tile cov"><h4>🛡️ הגנה</h4><p>מסנן קרינת UV, אנטיאוקסידנט.</p></div>
-  <div class="tile wrm"><h4>🐝 תורמוס ועכנאי</h4><p>הפרח משנה צבע עם הגיל – מכוון חרקים לפרחים צעירים.</p></div>
+  <div class="tile met"><h4>הצבע האדום</h4><p>של צמחים רבים: ורד, כלנית, תות, ענבים...</p></div>
+  <div class="tile cov"><h4>הגנה</h4><p>מסנן קרינת UV, אנטיאוקסידנט.</p></div>
+  <div class="tile wrm"><h4>תורמוס ועכנאי</h4><p>הפרח משנה צבע עם הגיל – מכוון חרקים לפרחים צעירים.</p></div>
  </div>
  <h3>איך נוצרות מערות ונטיפים</h3>
  <div class="player"><div class="fig"><svg id="cvvSvg"></svg></div><div class="cap" id="cvvCap"></div><div class="pbar"><button id="cvvPrev" aria-label="הצעד הקודם">→</button><button id="cvvPlay" class="pri">▶ הפעלה</button><button id="cvvNext" aria-label="הצעד הבא">←</button><div class="prog" id="cvvProg"></div></div></div>
+</div>
 </div><div class="wrap pager"></div></section>
 
+
+
 <!-- ================= סוכרים ================= -->
-<section class="band page" id="s-struct"><div class="wrap">
- <h2>חד, דו ורב סוכרים</h2>
+<section class="band page" id="p-s1"><div class="wrap">
+ <h2>מבנה הסוכרים ותזונה</h2>
+<div class="lsec" id="s-struct"><h2 class="lh"><span>1</span>חד, דו ורב סוכרים</h2>
  <div class="rule"><b>סוכר</b> – שלד פחמני רב־כהלי, עם קבוצה אלדהידית או קטונית.</div>
  <div class="two">
   <div><div class="fig" id="rgFig" style="min-height:320px"><svg id="rgSvg"></svg></div>
@@ -972,10 +1131,8 @@ button .ico,.pri .ico{width:16px;height:16px;vertical-align:-3px;fill:none;strok
   <div class="tile"><h4>⬡⬡ דו־סוכר</h4><p>שני חד־סוכרים + יציאת מים = <b>קשר גליקוזידי</b>.</p></div>
   <div class="tile"><h4>⬡⬡⬡… רב־סוכר</h4><p>שרשראות ארוכות. בעולם החי – מגלוקוז ונגזרותיו.</p></div>
  </div>
-</div><div class="wrap pager"></div></section>
-
-<section class="band page" id="s-poly"><div class="wrap">
- <h2>גליקוגן, עמילן וצלולוז</h2>
+</div>
+<div class="lsec" id="s-poly"><h2 class="lh"><span>2</span>גליקוגן, עמילן וצלולוז</h2>
  <div class="seg2" id="poSeg"><button data-k="0" class="on">גליקוגן</button><button data-k="1">עמילן</button><button data-k="2">צלולוז</button></div>
  <div class="two">
   <div class="fig" id="poFig" style="min-height:340px"><svg id="poSvg"></svg></div>
@@ -986,10 +1143,8 @@ button .ico,.pri .ico{width:16px;height:16px;vertical-align:-3px;fill:none;strok
   <div class="tile"><h4>α1-4 · מלטוז</h4><p>שתי מולקולות גלוקוז בזווית ביניהן</p></div>
   <div class="tile"><h4>β1-4 · צלוביוז</h4><p>קשר β בין C1 ל־C4 בטבעת הבאה</p></div>
  </div>
-</div><div class="wrap pager"></div></section>
-
-<section class="band page" id="s-diet"><div class="wrap">
- <h2>פחמימות וסיבים בתזונה</h2>
+</div>
+<div class="lsec" id="s-diet"><h2 class="lh"><span>3</span>פחמימות וסיבים בתזונה</h2>
  <div class="grid3">
   <div class="tile"><h4>פחמימות</h4><p>שם כולל לכל הסוכרים</p></div>
   <div class="tile"><h4>פחמימות פשוטות</h4><p>בעבר: חד ודו סוכרים</p></div>
@@ -1001,17 +1156,21 @@ button .ico,.pri .ico{width:16px;height:16px;vertical-align:-3px;fill:none;strok
  <h3>סיבים תזונתיים</h3>
  <div class="rule">פחמימות צמחיות שאינן מתפרקות באנזימי מערכת העיכול העליונה (קיבה, תריסריון, מעי דק). למשל: <b>צלולוז</b>.</div>
  <div class="fig auto"><svg id="fbrSvg" viewBox="0 0 800 260"></svg></div>
+</div>
 </div><div class="wrap pager"></div></section>
 
-<section class="band page" id="s-digest"><div class="wrap">
- <h2>עיכול ושימושי הגלוקוז</h2>
+
+
+<section class="band page" id="p-s2"><div class="wrap">
+ <h2>הסוכר בגוף ואספקת אנרגיה</h2>
+<div class="lsec" id="s-digest"><h2 class="lh"><span>1</span>עיכול ושימושי הגלוקוז</h2>
  <div class="player"><div class="fig"><svg id="dgSvg"></svg></div><div class="cap" id="dgCap"></div><div class="pbar"><button id="dgPrev" aria-label="הצעד הקודם">→</button><button id="dgPlay" class="pri">▶ הפעלה</button><button id="dgNext" aria-label="הצעד הבא">←</button><div class="prog" id="dgProg"></div></div></div>
  <h3>4 שימושי הגלוקוז</h3>
  <div class="grid2">
-  <div class="tile wrm"><h4>⚡ 1 · אנרגיה</h4><p>לרקמות השונות</p></div>
-  <div class="tile cov"><h4>🫀 2 · גליקוגן בכבד</h4><p>לוויסות רמת הסוכר בדם</p></div>
-  <div class="tile non"><h4>💪 3 · גליקוגן בשריר</h4><p>אנרגיה זמינה לשריר עצמו</p></div>
-  <div class="tile met"><h4>🧈 4 · שומן</h4><p>אגירה לטווח ארוך</p></div>
+  <div class="tile wrm"><h4>1 · אנרגיה</h4><p>לרקמות השונות</p></div>
+  <div class="tile cov"><h4>2 · גליקוגן בכבד</h4><p>לוויסות רמת הסוכר בדם</p></div>
+  <div class="tile non"><h4>3 · גליקוגן בשריר</h4><p>אנרגיה זמינה לשריר עצמו</p></div>
+  <div class="tile met"><h4>4 · שומן</h4><p>אגירה לטווח ארוך</p></div>
  </div>
  <h3>מקורות הגלוקוז בדם</h3>
  <div class="grid3">
@@ -1020,11 +1179,9 @@ button .ico,.pri .ico{width:16px;height:16px;vertical-align:-3px;fill:none;strok
   <div class="tile"><h4>3 · גלוקוניאוגנזה</h4><p>ייצור גלוקוז מחומרים לא סוכריים (גליצרול, ח. אמינו, חומצות). בכבד, ברעב ובמאמץ.</p></div>
  </div>
  <div class="warn"><b>המוח</b> מנצל כמעט רק סוכר, אבל אין לו מאגרי גליקוגן. מאגרי הכבד מתכלים אחרי 12–24 שעות צום.</div>
-</div><div class="wrap pager"></div></section>
-
-<section class="band page" id="s-hormones"><div class="wrap">
- <h2>הורמונים ורמת הסוכר</h2>
- <div class="seg2" id="hmSeg"><button data-k="0" class="on">🍽️ שובע</button><button data-k="1">⏳ רעב</button><button data-k="2">🏃 מאמץ</button></div>
+</div>
+<div class="lsec" id="s-hormones"><h2 class="lh"><span>2</span>הורמונים ורמת הסוכר</h2>
+ <div class="seg2" id="hmSeg"><button data-k="0" class="on">שובע</button><button data-k="1">רעב</button><button data-k="2">מאמץ</button></div>
  <div class="fig" id="hmFig" style="min-height:400px"><svg id="hmSvg"></svg></div>
  <div class="cap" id="hmCap"></div>
  <h3>סיכום מושגים <span class="src">מתוך הסיכום</span></h3>
@@ -1037,10 +1194,8 @@ button .ico,.pri .ico{width:16px;height:16px;vertical-align:-3px;fill:none;strok
  <div class="seg2" id="inSeg"><button data-k="0" class="on">תקין</button><button data-k="1">סוכרת 1</button><button data-k="2">סוכרת 2</button></div>
  <div class="fig" id="inFig" style="min-height:280px"><svg id="inSvg"></svg></div>
  <div class="cap" id="inCap"></div>
-</div><div class="wrap pager"></div></section>
-
-<section class="band page" id="s-energy"><div class="wrap">
- <h2>אספקת אנרגיה לתאים</h2>
+</div>
+<div class="lsec" id="s-energy"><h2 class="lh"><span>3</span>אספקת אנרגיה לתאים</h2>
  <p class="muted">לפי הסיכום משנים קודמות ("סיכום סוכרים").</p>
  <div class="seg2" id="enO2"><button data-k="1" class="on">יש חמצן</button><button data-k="0">אין חמצן</button></div>
  <div class="player"><div class="fig" style="min-height:420px"><svg id="enSvg"></svg></div><div class="cap" id="enCap"></div><div class="pbar"><button id="enPrev" aria-label="הצעד הקודם">→</button><button id="enPlay" class="pri">▶ הפעלה</button><button id="enNext" aria-label="הצעד הבא">←</button><div class="prog" id="enProg"></div></div></div>
@@ -1058,14 +1213,18 @@ button .ico,.pri .ico{width:16px;height:16px;vertical-align:-3px;fill:none;strok
  </div>
  <h3>ניצול סוכרים, שומנים וחלבונים</h3>
  <div class="fig auto"><svg id="mixSvg" viewBox="0 0 800 330"></svg></div>
+</div>
 </div><div class="wrap pager"></div></section>
 
+
+
 <!-- ================= מבנה התא ================= -->
-<section class="band page" id="cell-life"><div class="wrap">
- <h2>מאפייני החיים והתא</h2>
+<section class="band page" id="p-cell"><div class="wrap">
+ <h2>מבנה התא</h2>
+<div class="lsec" id="cell-life"><h2 class="lh"><span>1</span>מאפייני החיים והתא</h2>
  <div class="grid3" id="lifeTiles">
-  <div class="tile"><h4>🧩 תאים</h4><p>עשויים יחידות פעולה</p></div><div class="tile"><h4>⚡ אנרגיה</h4><p>צורכים ומייצרים</p></div><div class="tile"><h4>🌱 גדילה</h4><p>גדלים ומתפתחים</p></div>
-  <div class="tile"><h4>👶 רבייה</h4><p>מתרבים</p></div><div class="tile"><h4>👀 תגובה</h4><p>מגיבים לסביבה</p></div><div class="tile"><h4>⚖️ הומיאוסטזיס</h4><p>שמירה על איזון</p></div>
+  <div class="tile"><h4>תאים</h4><p>עשויים יחידות פעולה</p></div><div class="tile"><h4>אנרגיה</h4><p>צורכים ומייצרים</p></div><div class="tile"><h4>גדילה</h4><p>גדלים ומתפתחים</p></div>
+  <div class="tile"><h4>רבייה</h4><p>מתרבים</p></div><div class="tile"><h4>תגובה</h4><p>מגיבים לסביבה</p></div><div class="tile"><h4>הומיאוסטזיס</h4><p>שמירה על איזון</p></div>
  </div>
  <p class="muted">אין תכונה אחת שמגדירה חיים – רק השילוב.</p>
  <h3>מאטום לאורגניזם</h3>
@@ -1077,13 +1236,11 @@ button .ico,.pri .ico{width:16px;height:16px;vertical-align:-3px;fill:none;strok
  <div class="grid2">
   <div class="tile"><h4>פרוקריוטי (חיידק)</h4><p>בלי גרעין, בלי אברונים</p></div>
   <div class="tile"><h4>אאוקריוטי (צמח, בעל חיים)</h4><p>גרעין ואברונים מוקפי ממברנה</p></div>
-  <div class="tile cov"><h4>🌿 אוטוטרופים</h4><p>פוטוסינתזה: <span class="m">6<span class="m">CO<sub>2</sub></span> + 6<span class="m">H<sub>2</sub>O</span> → <span class="m">C<sub>6</sub>H<sub>12</sub>O<sub>6</sub></span> + 6<span class="m">O<sub>2</sub></span></span></p></div>
-  <div class="tile wrm"><h4>🦊 הטרוטרופים</h4><p>נשימה: <span class="m"><span class="m">C<sub>6</sub>H<sub>12</sub>O<sub>6</sub></span> + 6<span class="m">O<sub>2</sub></span> → 6<span class="m">CO<sub>2</sub></span> + 6<span class="m">H<sub>2</sub>O</span></span> + אנרגיה. גם אוטוטרופים נושמים.</p></div>
+  <div class="tile cov"><h4>אוטוטרופים</h4><p>פוטוסינתזה: <span class="m">6<span class="m">CO<sub>2</sub></span> + 6<span class="m">H<sub>2</sub>O</span> → <span class="m">C<sub>6</sub>H<sub>12</sub>O<sub>6</sub></span> + 6<span class="m">O<sub>2</sub></span></span></p></div>
+  <div class="tile wrm"><h4>הטרוטרופים</h4><p>נשימה: <span class="m"><span class="m">C<sub>6</sub>H<sub>12</sub>O<sub>6</sub></span> + 6<span class="m">O<sub>2</sub></span> → 6<span class="m">CO<sub>2</sub></span> + 6<span class="m">H<sub>2</sub>O</span></span> + אנרגיה. גם אוטוטרופים נושמים.</p></div>
  </div>
-</div><div class="wrap pager"></div></section>
-
-<section class="band page" id="cell-macro"><div class="wrap">
- <h2>מים ומקרומולקולות</h2>
+</div>
+<div class="lsec" id="cell-macro"><h2 class="lh"><span>2</span>מים ומקרומולקולות</h2>
  <div class="rule"><b>מקרומולקולה (פולימר)</b> – שרשרת של יחידות קטנות (מונומרים) מבוססות פחמן, מחוברות בקשר קוולנטי.</div>
  <div class="seg2" id="mmSeg"><button data-k="0" class="on">רב־סוכרים</button><button data-k="1">חלבונים</button><button data-k="2">DNA/RNA</button><button data-k="3">שומנים</button></div>
  <div class="two">
@@ -1096,29 +1253,29 @@ button .ico,.pri .ico{width:16px;height:16px;vertical-align:-3px;fill:none;strok
   <div><div class="rule">החמצן מושך את האלקטרונים המשותפים חזק יותר מהמימן ← <b>מולקולת המים קוטבית</b>.</div>
   <div class="grid2"><div class="tile cov"><h4>הידרופילי</h4><p>מסיס במים – יוצר קשרי מימן</p></div><div class="tile wrm"><h4>הידרופובי</h4><p>לא מסיס במים</p></div></div></div>
  </div>
-</div><div class="wrap pager"></div></section>
-
-<section class="band page" id="cell-membrane"><div class="wrap">
- <h2>קרום התא</h2>
+</div>
+<div class="lsec" id="cell-membrane"><h2 class="lh"><span>3</span>קרום התא</h2>
  <div class="btns" id="mbT"><button data-t="chol" class="on">כולסטרול</button><button data-t="prot" class="on">חלבונים</button><button data-t="sug" class="on">שיירים סוכריים</button><button data-t="lab" class="on">תוויות</button></div>
  <div class="fig" id="mbrFig" style="min-height:360px"><svg id="mbrSvg"></svg></div>
  <div class="grid3">
-  <div class="tile"><h4>🚪 חדיר למחצה</h4><p>נכנס מה שנחוץ, יוצאת פסולת, נשאר מה שחיוני.</p></div>
+  <div class="tile"><h4>חדיר למחצה</h4><p>נכנס מה שנחוץ, יוצאת פסולת, נשאר מה שחיוני.</p></div>
   <div class="tile cov"><h4>פוספוליפידים</h4><p>מולקולה אמפיפתית: ראש הידרופילי, זנב הידרופובי.</p></div>
   <div class="tile wrm"><h4>נוזלי למחצה</h4><p>תלוי באורך השרשרת, בשיירים בלתי־רוויים, בכולסטרול ובגודל הראשים.</p></div>
  </div>
  <h3>תפקידי חלבוני הממברנה</h3>
  <div class="grid3"><div class="tile"><h4>העברה</h4></div><div class="tile"><h4>אנזימים</h4></div><div class="tile"><h4>העברת אותות</h4></div><div class="tile"><h4>חיבור בין תאים</h4></div><div class="tile"><h4>הכרה בין תאית</h4></div><div class="tile"><h4>חיבור לשלד התאי והחוץ־תאי</h4></div></div>
-</div><div class="wrap pager"></div></section>
-
-<section class="band page" id="cell-organelles"><div class="wrap">
- <h2>האברונים</h2>
+</div>
+<div class="lsec" id="cell-organelles"><h2 class="lh"><span>4</span>האברונים</h2>
  <p class="muted">לחצו על אברון בתא.</p>
  <div class="two">
   <div class="fig" id="ogFig" style="min-height:400px"><svg id="ogSvg"></svg></div>
   <div class="card" id="ogOut"></div>
  </div>
+</div>
 </div><div class="wrap pager"></div></section>
+
+
+
 
 <!-- ================= עזר ================= -->
 <section class="band page" id="ref-ptable"><div class="wrap">
@@ -1188,18 +1345,18 @@ const fml=f=>{const m=f.match(/^(\d*)(.*)$/);return (m[1]||'')+fH(m[2])};
 /* ===================== HERO: water + hydrogen bonds ===================== */
 {const s=$('#heroSvg');let mode=0;
  const W=[[120,110,.3],[250,80,-.6],[330,190,2.6],[190,220,1.4],[90,260,-.2],[360,290,.9]];
- const mol=(x,y,a)=>{const hx=(d)=>x+Math.cos(a+d)*30,hy=(d)=>y+Math.sin(a+d)*30;return ln(x,y,hx(-.9),hy(-.9),'#ffffffdd',6)+ln(x,y,hx(.9),hy(.9),'#ffffffdd',6)+atomS(hx(-.9),hy(-.9),'H',11,false)+atomS(hx(.9),hy(.9),'H',11,false)+atomS(x,y,'O',19)+(mode?`<text x="${x}" y="${y-24}" class="ns" text-anchor="middle" style="fill:#ffb4b4;font-size:13px">δ−</text><text x="${hx(.9)+10}" y="${hy(.9)+14}" class="ns" style="fill:#b9d4ff;font-size:12px">δ+</text>`:'')};
+ const mol=(x,y,a)=>{const hx=(d)=>x+Math.cos(a+d)*30,hy=(d)=>y+Math.sin(a+d)*30;return ln(x,y,hx(-.9),hy(-.9),'#b9a089',6)+ln(x,y,hx(.9),hy(.9),'#b9a089',6)+atomS(hx(-.9),hy(-.9),'H',11,false)+atomS(hx(.9),hy(.9),'H',11,false)+atomS(x,y,'O',19)+(mode?`<text x="${x}" y="${y-24}" class="ns" text-anchor="middle" style="fill:#c0533f;font-size:14px">δ−</text><text x="${hx(.9)+10}" y="${hy(.9)+14}" class="ns" style="fill:#3e6ea8;font-size:13px">δ+</text>`:'')};
  const draw=t=>{let o='';const P=W.map(([x,y,a],i)=>[x+Math.sin(t/900+i)*6,y+Math.cos(t/1100+i*2)*6,a+Math.sin(t/1500+i)*.15]);
-  for(let i=0;i<P.length;i++)for(let j=0;j<P.length;j++){if(i===j)continue;const[x,y,a]=P[i];const hx=x+Math.cos(a+.9)*30,hy=y+Math.sin(a+.9)*30;const d=Math.hypot(P[j][0]-hx,P[j][1]-hy);if(d<120)o+=ln(hx,hy,P[j][0],P[j][1],'#ffd27a',2.2,'4 6')}
+  for(let i=0;i<P.length;i++)for(let j=0;j<P.length;j++){if(i===j)continue;const[x,y,a]=P[i];const hx=x+Math.cos(a+.9)*30,hy=y+Math.sin(a+.9)*30;const d=Math.hypot(P[j][0]-hx,P[j][1]-hy);if(d<120)o+=ln(hx,hy,P[j][0],P[j][1],'#c8875f',2.2,'4 6')}
   o+=P.map(p=>mol(...p)).join('');s.innerHTML=o;if(!reduce&&pageAct('home'))requestAnimationFrame(draw)};
- s.parentElement.addEventListener('click',()=>{mode^=1});draw(0);addEventListener('hashchange',()=>setTimeout(()=>{if(pageAct('home'))draw(performance.now())},60))}
+ s.closest('figure').addEventListener('click',()=>{mode^=1});draw(0);addEventListener('hashchange',()=>setTimeout(()=>{if(pageAct('home'))draw(performance.now())},60))}
 
 /* ===================== C1: states of matter ===================== */
 {const cv=$('#stC'),el=$('#stFig');let P=[],Wd=0,Hd=0,mode=-1;
  const init=()=>{Wd=el.clientWidth;Hd=el.clientHeight;const dpr=devicePixelRatio||1;cv.width=Wd*dpr;cv.height=Hd*dpr;cv.getContext('2d').setTransform(dpr,0,0,dpr,0,0);
   const ks=mode<0?[0,1,2]:[mode],pw=Wd/ks.length;P=[];ks.forEach((k,j)=>{const x0=j*pw,cols=mode<0?6:10,n=mode<0?30:70,sp=Math.min(22,(pw-40)/cols);
    for(let i=0;i<n;i++){const hx=x0+pw/2-(cols-1)*sp/2+(i%cols)*sp,hy=Hd-44-Math.floor(i/cols)*sp;P.push({k,j,pw,hx,hy,x:k===2?x0+20+Math.random()*(pw-40):hx,y:k===2?30+Math.random()*(Hd-90):(k===1?Hd-44-Math.floor(i/(cols+2))*sp*.9:hy),vx:(Math.random()-.5)*(k===2?3.2:k===1?1.1:0),vy:(Math.random()-.5)*(k===2?3.2:k===1?1.1:0)})}})};
- const frame=still=>{const c=cv.getContext('2d');c.clearRect(0,0,Wd,Hd);const ks=mode<0?[0,1,2]:[mode],pw=Wd/ks.length;const L=['מוצק','נוזל','גז'],C=['#c2378a','#1f6fd1','#e8890c'];
+ const frame=still=>{const c=cv.getContext('2d');c.clearRect(0,0,Wd,Hd);const ks=mode<0?[0,1,2]:[mode],pw=Wd/ks.length;const L=['מוצק','נוזל','גז'],C=['#b0697a','#5f7f9f','#c8875f'];
   ks.forEach((k,j)=>{c.strokeStyle=col('--line');c.lineWidth=2;c.beginPath();c.roundRect(j*pw+10,14,pw-20,Hd-44,14);c.stroke();c.fillStyle=col('--ink');c.font='600 16px Rubik,Assistant,sans-serif';c.textAlign='center';c.fillText(L[k],j*pw+pw/2,Hd-10)});
   for(const p of P){if(!still&&!reduce){if(p.k===0){p.x=p.hx+(Math.random()-.5)*2.6;p.y=p.hy+(Math.random()-.5)*2.6}else{p.x+=p.vx;p.y+=p.vy;const x0=p.j*p.pw+18,x1=(p.j+1)*p.pw-18,y0=p.k===1?Hd*.42:22,y1=Hd-38;if(p.x<x0||p.x>x1)p.vx*=-1;if(p.y<y0||p.y>y1)p.vy*=-1;p.x=Math.max(x0,Math.min(x1,p.x));p.y=Math.max(y0,Math.min(y1,p.y))}}
    c.fillStyle=C[p.k];c.beginPath();c.arc(p.x,p.y,mode<0?6.5:7.5,0,7);c.fill();c.fillStyle='rgba(255,255,255,.45)';c.beginPath();c.arc(p.x-2,p.y-2,2.2,0,7);c.fill()}};
@@ -1276,7 +1433,7 @@ const player=(pfx,getSteps,el)=>{const svg=$('#'+pfx+'Svg'),fig=el||svg.parentEl
  const stop=()=>{clearInterval(tm);tm=null;$('#'+pfx+'Play').textContent='▶ הפעלה'};
  const go=i=>{k=Math.max(0,Math.min(steps.length-1,i));draw()};
  $('#'+pfx+'Next').onclick=()=>{stop();go(k+1)};$('#'+pfx+'Prev').onclick=()=>{stop();go(k-1)};prog.onclick=e=>{const i=e.target.closest('i');if(i){stop();go(+i.dataset.i)}};
- $('#'+pfx+'Play').onclick=()=>{if(tm){stop();return}if(k>=steps.length-1)k=-1;go(k+1);$('#'+pfx+'Play').textContent='❚❚ עצירה';tm=setInterval(()=>{if(k>=steps.length-1||!actOf(fig)){stop();return}go(k+1)},3200)};
+ $('#'+pfx+'Play').onclick=()=>{if(tm){stop();return}if(k>=steps.length-1)k=-1;go(k+1);$('#'+pfx+'Play').textContent='עצירה';tm=setInterval(()=>{if(k>=steps.length-1||!actOf(fig)){stop();return}go(k+1)},3200)};
  watch(fig,draw);return {reset:()=>{stop();go(0)},draw}};
 /* electron cloud for an atom (nucleus + e dots) */
 const nucl=(x,y,p,r,fill)=>ci(x,y,r,fill,'rgba(0,0,0,.2)',1)+tx(x,y+5,p+'p⁺',{c:'#fff',s:13,ns:1});
@@ -1648,8 +1805,8 @@ const beaker=(c,W,H)=>{c.fillStyle=isDark()?'rgba(60,120,220,.12)':'rgba(70,140,
  $('#poSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;k=+b.dataset.k;$$('#poSeg button').forEach(x=>x.classList.toggle('on',x===b));draw()};watch(el,draw)}
 
 /* ===================== Sugars: diet + fibers ===================== */
-{let o=rr(20,20,360,160,22,'var(--covbg)','var(--cov)',2)+tx(200,70,'🌾 🫘 🥦 🍎',{s:30,ns:1})+tx(200,120,'דגנים מלאים, קטניות,',{s:16,c:'var(--cov)'})+tx(200,145,'ירקות ופירות שלמים',{s:16,c:'var(--cov)'});
- o+=rr(420,20,360,160,22,'var(--warmbg)','var(--warm)',2)+tx(600,70,'🍬 🍞',{s:30,ns:1})+tx(600,120,'סוכרים מוספים',{s:16,c:'var(--warm)'})+tx(600,145,'וקמח לבן',{s:16,c:'var(--warm)'});
+{let o=rr(20,20,360,160,22,'var(--covbg)','var(--cov)',2)+tx(200,120,'דגנים מלאים, קטניות,',{s:16,c:'var(--cov)'})+tx(200,145,'ירקות ופירות שלמים',{s:16,c:'var(--cov)'});
+ o+=rr(420,20,360,160,22,'var(--warmbg)','var(--warm)',2)+tx(600,120,'סוכרים מוספים',{s:16,c:'var(--warm)'})+tx(600,145,'וקמח לבן',{s:16,c:'var(--warm)'});
  $('#srcSvg').innerHTML=o+tx(400,198,'מבחינה בריאותית – מקור הפחמימה חשוב יותר מ"פשוטות מול מורכבות"',{s:14,c:'var(--head)'});
  let f=rr(300,10,200,46,23,'var(--head)')+tx(400,40,'סיבים תזונתיים',{s:17,c:'light-dark(#fff,#0b1220)',ns:1})+arrow(360,58,200,100,'var(--ink)',2.5)+arrow(440,58,600,100,'var(--ink)',2.5);
  f+=rr(40,106,320,140,20,'var(--covbg)','var(--cov)',1.5)+tx(200,136,'מתעכלים במעי הגס',{s:16,c:'var(--cov)'})+tx(200,160,'מותססים · מסיסים',{s:13,c:'var(--mute)',w:500})+tx(200,196,'פלורה טבעית',{s:14})+tx(200,222,'אספקת חומצות שומן מסוימות',{s:14});
@@ -1657,10 +1814,10 @@ const beaker=(c,W,H)=>{c.fillStyle=isDark()?'rgba(60,120,220,.12)':'rgba(70,140,
  $('#fbrSvg').innerHTML=f}
 
 /* ===================== Sugars: digestion player ===================== */
-{const NODES=['👄','🫃','🫀','🩸'],NM=['פה','קיבה ומעי','כבד','דם ורקמות'];
+{const NODES=['1','2','3','4'],NM=['פה','קיבה ומעי','כבד','דם ורקמות'];
  const body=(W,H,hl)=>{const pts=NM.map((n,i)=>[W*(.86-i*.24),H*.42]);let o='';pts.forEach((p,i)=>{if(i<3)o+=arrow(p[0]-38,p[1],pts[i+1][0]+40,p[1],i<hl?'var(--warm)':'var(--line)',4)});
-  pts.forEach(([x,y],i)=>o+=ci(x,y,i===hl?38:32,i===hl?'var(--warmbg)':'var(--panel)',i===hl?'var(--warm)':'var(--line)',3)+tx(x,y+11,NODES[i],{s:28,ns:1})+tx(x,y+64,NM[i],{s:15,c:i===hl?'var(--warm)':'var(--head)'}));return {o,pts}};
- const st=[[0,'הפירוק מתחיל ב<b>פה</b> – אנזימים ברוק.',(W,H,b)=>b.o+tx(W*.86,H*.82,'⬡⬡⬡⬡ ← ⬡⬡ ⬡⬡',{s:18,ns:1,c:'var(--warm)'})],[1,'ממשיך לאורך מערכת העיכול עד <b>פירוק מלא לחד־סוכרים</b>.',(W,H,b)=>b.o+tx(W*.62,H*.82,'⬡ ⬡ ⬡ ⬡',{s:18,ns:1,c:'var(--warm)'})],[2,'החד־סוכר העיקרי – <b>גלוקוז</b> – עובר <b>לכבד</b>.',(W,H,b)=>b.o+tx(W*.38,H*.82,'גלוקוז',{s:17,c:'var(--warm)'})],[3,'מהכבד – לדם ולרקמות: אנרגיה, גליקוגן (בכבד ובשריר) ושומן. סוכר הולך רק מהדם אל התאים, ולא להפך.',(W,H,b)=>b.o+tx(W*.14,H*.82,'⚡ 💪 🧈',{s:20,ns:1})]];
+  pts.forEach(([x,y],i)=>o+=ci(x,y,i===hl?38:32,i===hl?'var(--warmbg)':'var(--panel)',i===hl?'var(--warm)':'var(--line)',3)+tx(x,y+9,NODES[i],{s:24,w:400,ns:1})+tx(x,y+64,NM[i],{s:15,c:i===hl?'var(--warm)':'var(--head)'}));return {o,pts}};
+ const st=[[0,'הפירוק מתחיל ב<b>פה</b> – אנזימים ברוק.',(W,H,b)=>b.o+tx(W*.86,H*.82,'⬡⬡⬡⬡ ← ⬡⬡ ⬡⬡',{s:18,ns:1,c:'var(--warm)'})],[1,'ממשיך לאורך מערכת העיכול עד <b>פירוק מלא לחד־סוכרים</b>.',(W,H,b)=>b.o+tx(W*.62,H*.82,'⬡ ⬡ ⬡ ⬡',{s:18,ns:1,c:'var(--warm)'})],[2,'החד־סוכר העיקרי – <b>גלוקוז</b> – עובר <b>לכבד</b>.',(W,H,b)=>b.o+tx(W*.38,H*.82,'גלוקוז',{s:17,c:'var(--warm)'})],[3,'מהכבד – לדם ולרקמות: אנרגיה, גליקוגן (בכבד ובשריר) ושומן. סוכר הולך רק מהדם אל התאים, ולא להפך.',(W,H,b)=>b.o+tx(W*.14,H*.82,'אנרגיה · גליקוגן · שומן',{s:14,c:'var(--warm)'})]];
  player('dg',()=>st.map(([h,c,d])=>({c,d:(W,H)=>d(W,H,body(W,H,h))})))}
 
 /* ===================== Sugars: hormones ===================== */
@@ -1675,7 +1832,7 @@ const beaker=(c,W,H)=>{c.fillStyle=isDark()?'rgba(60,120,220,.12)':'rgba(70,140,
    o+=tx(x1===x2?x1+off+(off>0?12:-12):(x1+x2)/2,x1===x2?(y1+y2)/2:y1-14,lab,{a:x1===x2?(off>0?'start':'end'):'middle',s:13,c:on?'var(--warm)':'var(--mute)'})}
   o+=node(gx,H*.16,'גליקוגן')+node(gx,gy,'גלוקוז','var(--warmbg)')+node(W*.85,gy,'חומרים לא סוכריים')+node(gx,H*.84,'CO₂ + H₂O');
   const bx=W*.1,bh=H*.6,by=H*.2;o+=rr(bx-16,by,32,bh,16,'var(--panel)','var(--line)',1.5)+rr(bx-12,by+bh*(1-S.lvl),24,bh*S.lvl-4,12,'var(--warm)')+tx(bx,by-12,'סוכר בדם',{s:13})+tx(bx,by+bh*(1-S.lvl)-8,S.dir<0?'↓':'↑',{s:24,c:S.dir<0?'var(--neg)':'var(--pos)'});
-  o+=rr(W*.68,H*.06,W*.28,40,20,S.hc)+tx(W*.82,H*.06+26,'💉 '+S.h,{s:16,c:'#fff',ns:1});s.innerHTML=o;$('#hmCap').innerHTML=S.cap};
+  o+=rr(W*.68,H*.06,W*.28,40,20,S.hc)+tx(W*.82,H*.06+26,S.h,{s:16,c:'#fff',ns:1});s.innerHTML=o;$('#hmCap').innerHTML=S.cap};
  $('#hmSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;k=+b.dataset.k;$$('#hmSeg button').forEach(x=>x.classList.toggle('on',x===b));draw()};watch(el,draw);
  /* insulin & transporters */
  const ie=$('#inFig'),is=$('#inSvg');let m=0;const CAP=['קישור אינסולין לממברנה מביא טרנספורטרים מתוך התא אל הממברנה ← <b>שטף גלוקוז גדול</b> אל תוך התא.','<b>סוכרת 1:</b> אין אינסולין ← השטף נשאר קטן, בלי קשר לריכוז הגלוקוז בחוץ.','<b>סוכרת 2:</b> תת־רגישות לאינסולין – הוא קיים אבל לא מפעיל את המנגנון. הגלוקוז נשאר בחוץ.'];
@@ -1696,7 +1853,7 @@ const beaker=(c,W,H)=>{c.fillStyle=isDark()?'rgba(60,120,220,.12)':'rgba(70,140,
   if(!ox)return [...A,{c:'<b>אין חמצן בתא</b> ← לקטט + שחזור של <span class="m">NAD⁺</span> (נשימה אנאירובית). השחזור כאן במידה מועטה ביחס לזרחון חמצוני.',d:(W,H)=>base(W,H)+arrow(W/2-60,H*.27+24,W*.25,H*.4-22,'var(--pos)',3)+box(W*.25,H*.4,240,'לקטט + שחזור NAD⁺','var(--nobg)')+tx(W*.25,H*.62,'במאמץ עצים: אנאירובי – חזק ומהיר,',{s:14})+tx(W*.25,H*.62+22,'אך רק בתחילת פעילות',{s:14})}];
   return [...A,{c:'<b>יש חמצן בתא</b> ← 2 אצטיל + <span class="m">2CO<sub>2</sub></span>. האנזים CoA מכניס את האצטיל למיטוכונדריה.',d:(W,H)=>base(W,H)+arrow(W/2+60,H*.27+24,W*.7,H*.4-22,'var(--cov)',3)+box(W*.7,H*.4,220,'2 אצטיל + 2CO₂','var(--covbg)')+arrow(W*.7,H*.4+24,W*.7,H*.6-22,'var(--non)',3)+tx(W*.7+10,H*.5,'CoA',{a:'start',s:13,c:'var(--non)'})},
    {c:'<b>מעגל קרבס</b> (×2 – פעם לכל אצטיל): כל אצטיל הופך ל־GTP ולהרבה NADH.',d:(W,H)=>base(W,H)+box(W*.7,H*.4,220,'2 אצטיל + 2CO₂')+arrow(W*.7,H*.4+24,W*.7,H*.62-30,'var(--non)',3)+`<circle cx="${W*.7}" cy="${H*.68}" r="40" style="fill:none;stroke:var(--non)" stroke-width="4" stroke-dasharray="14 6">${reduce?'':`<animateTransform attributeName="transform" type="rotate" from="0 ${W*.7} ${H*.68}" to="360 ${W*.7} ${H*.68}" dur="6s" repeatCount="indefinite"/>`}</circle>`+tx(W*.7,H*.68+6,'קרבס ×2',{s:15,c:'var(--non)'})+tx(W*.7-56,H*.68,'GTP + NADH',{a:'end',s:14,c:'var(--head)'})},
-   {c:'<b>זרחון חמצוני</b>: לוקח NADH ומחזיר אותו ל־<span class="m">NAD⁺</span>, ובמקביל מייצר ATP. הוא <b>העיקר</b> – רק הוא "הגואל" שמשחזר NAD⁺. כל הפחמנים של הגלוקוז יוצאים בסוף כ־CO₂.',d:(W,H)=>base(W,H)+box(W*.7,H*.4,220,'2 אצטיל + 2CO₂')+`<circle cx="${W*.7}" cy="${H*.66}" r="32" style="fill:none;stroke:var(--non)" stroke-width="4"/>`+tx(W*.7,H*.66+6,'קרבס',{s:14,c:'var(--non)'})+arrow(W*.7-34,H*.7,W*.36,H*.86-20,'var(--non)',3)+box(W*.33,H*.88,300,'NADH → NAD⁺  +  ATP ⚡','var(--okbg)','var(--ok)')}]};
+   {c:'<b>זרחון חמצוני</b>: לוקח NADH ומחזיר אותו ל־<span class="m">NAD⁺</span>, ובמקביל מייצר ATP. הוא <b>העיקר</b> – רק הוא "הגואל" שמשחזר NAD⁺. כל הפחמנים של הגלוקוז יוצאים בסוף כ־CO₂.',d:(W,H)=>base(W,H)+box(W*.7,H*.4,220,'2 אצטיל + 2CO₂')+`<circle cx="${W*.7}" cy="${H*.66}" r="32" style="fill:none;stroke:var(--non)" stroke-width="4"/>`+tx(W*.7,H*.66+6,'קרבס',{s:14,c:'var(--non)'})+arrow(W*.7-34,H*.7,W*.36,H*.86-20,'var(--non)',3)+box(W*.33,H*.88,300,'NADH → NAD⁺  +  ATP ','var(--okbg)','var(--ok)')}]};
  const pl=player('en',steps);$('#enO2').onclick=e=>{const b=e.target.closest('button');if(!b)return;ox=+b.dataset.k;$$('#enO2 button').forEach(x=>x.classList.toggle('on',x===b));pl.reset()};
  let o='';const n=(x,y,t,c)=>rr(x-80,y-20,160,40,20,c,'var(--line)',1.2)+tx(x,y+6,t,{s:15,c:'var(--head)'});
  o+=n(150,30,'שומנים','var(--warmbg)')+n(400,30,'סוכרים','var(--warmbg)')+n(650,30,'חלבונים','var(--warmbg)')+arrow(150,52,150,100,'var(--ink)',2.5)+arrow(400,52,400,100,'var(--ink)',2.5)+arrow(650,52,650,100,'var(--ink)',2.5);
@@ -1797,8 +1954,8 @@ const beaker=(c,W,H)=>{c.fillStyle=isDark()?'rgba(60,120,220,.12)':'rgba(70,140,
 <script>
 "use strict";
 /* ---------- LEARN (A): chapters, quiz pages, meta pages ---------- */
-const CH=[{id:1,t:'כימיה 1',s:'חומרים, יסודות ותגובות',p:['c1-matter','c1-classify','c1-lang','c1-react']},{id:2,t:'כימיה 2',s:'האטום וקשר יוני',p:['c2-atom','c2-bonds','c2-ionic','c2-formula','c2-dissolve','c2-complex']},{id:3,t:'כימיה 3',s:'קשר קוולנטי וסוגי חומרים',p:['c3-covalent','c3-multi','c3-struct','c3-materials']},{id:4,t:'כימיה 4',s:'תמיסות וקשרים בין־מולקולריים',p:['c4-solutions','c4-polar','c4-vdw','c4-hbond','c4-water']},{id:5,t:'כימיה 5',s:'חומצות ובסיסים',p:['c5-water','c5-acids','c5-bases','c5-ph','c5-neut','c5-nature']},{id:6,t:'סוכרים',s:'סוכרים, הורמונים ואנרגיה',p:['s-struct','s-poly','s-diet','s-digest','s-hormones','s-energy']},{id:7,t:'מבנה התא',s:'ביולוגיה של התא',p:['cell-life','cell-macro','cell-membrane','cell-organelles']}];
-const GCOL={1:'#4054d6',2:'#c2378a',3:'#1f8a4c',4:'#2d7fdb',5:'#d8433b',6:'#e07a10',7:'#7b4bd6',8:'#0e7490'};
+const CH=[{id:1,t:'כימיה 1',s:'חומרים, יסודות ותגובות',p:['p-c1']},{id:2,t:'כימיה 2',s:'האטום וקשר יוני',p:['p-c2a','p-c2b']},{id:3,t:'כימיה 3',s:'קשר קוולנטי וסוגי חומרים',p:['p-c3']},{id:4,t:'כימיה 4',s:'תמיסות וקשרים בין־מולקולריים',p:['p-c4a','p-c4b']},{id:5,t:'כימיה 5',s:'חומצות ובסיסים',p:['p-c5a','p-c5b']},{id:6,t:'סוכרים',s:'סוכרים, הורמונים ואנרגיה',p:['p-s1','p-s2']},{id:7,t:'מבנה התא',s:'ביולוגיה של התא',p:['p-cell']}];
+const GCOL={1:'#9a7458',2:'#b0697a',3:'#6f8a6a',4:'#6a8197',5:'#b5735c',6:'#c0925e',7:'#86789f',8:'#7a8f88'};
 {const units=[...document.querySelectorAll('aside .unit')];
  CH.forEach(c=>{const last=document.getElementById(c.p[c.p.length-1]);const sec=document.createElement('section');sec.className='band page quizpg';sec.id='quiz-'+c.id;sec.dataset.ch=c.id;
   sec.innerHTML=`<div class="wrap"><h2>מבחן פרק: ${c.t}</h2><p class="lead2">משוב מיידי אחרי כל תשובה. טעות? השאלה תחזור אלייך ב"חזרה מרווחת".</p><div class="qz" id="qz-${c.id}"></div><h3 class="sec-h">התאמת מושג להגדרה</h3><p class="muted">גררו מושג אל ההגדרה, או הקישו על מושג ואז על ההגדרה.</p><div class="mt" id="mt-${c.id}"></div></div><div class="wrap pager"></div>`;
@@ -1821,16 +1978,16 @@ const GCOL={1:'#4054d6',2:'#c2378a',3:'#1f8a4c',4:'#2d7fdb',5:'#d8433b',6:'#e07a
  const pages=[...document.querySelectorAll('.page')].filter(p=>p.id!=='home');
  pages.forEach((pg,i)=>{const m=map[pg.id];const qc=pg.classList.contains('quizpg')?CH[+pg.dataset.ch-1]:null;const c=m?m.ch:qc;const gc=c?GCOL[c.id]:pg.id.startsWith('ref')?GCOL[8]:'#0d2b5e';pg.style.setProperty('--gc',gc);
   const h=pg.querySelector('h2');const title=h?h.innerHTML:'';if(h)h.remove();const chip=c?`${c.t} · ${c.s}`:pg.id.startsWith('ref')?'חומרי עזר':(pg.dataset.chip||'');
-  const sub=qc?'מבחן קצר עם משוב מיידי':m?`שיעור ${m.i+1} מתוך ${c.p.length}`:'';
+  const nsec=pg.querySelectorAll('.lsec').length;const sub=qc?'מבחן קצר עם משוב מיידי':m?(c.p.length>1?`חלק ${m.i+1} מתוך ${c.p.length} · `:'')+`${nsec} נושאים`:'';
   const b=document.createElement('div');b.className='pban';b.innerHTML=wave(i+11)+`<div class="pb-t"><span class="chip">${chip}</span><h2>${title}</h2><span class="pb-n">${sub}</span><div class="chp" hidden><i><b></b></i><span></span></div></div>`;pg.prepend(b)});
- $('.hhero').insertAdjacentHTML('afterbegin',wave(3));
- $('#units').innerHTML=CH.map(c=>`<a class="ucard" href="#${c.p[0]}" style="--gc:${GCOL[c.id]}"><span class="ubig">${c.id<=5?c.id:c.id===6?'⬡':'🧫'}</span><b>${c.t}</b><span>${c.s} · ${c.p.length} שיעורים</span></a>`).join('')+`<a class="ucard" href="#ref-ptable" style="--gc:${GCOL[8]}"><span class="ubig">⚛</span><b>חומרי עזר</b><span>טבלה מחזורית אינטראקטיבית וטבלת סיכום קשרים</span></a>`}
+ 
+ $('#units').innerHTML=CH.map(c=>`<a class="ucard" href="#${c.p[0]}" style="--gc:${GCOL[c.id]}"><span class="ubig">${c.id}</span><b>${c.t}</b><span>${c.s}${c.p.length>1?` · ${c.p.length} עמודים`:''}</span></a>`).join('')+`<a class="ucard" href="#ref-ptable" style="--gc:${GCOL[8]}"><span class="ubig">⌬</span><b>חומרי עזר</b><span>טבלה מחזורית אינטראקטיבית וטבלת סיכום קשרים</span></a>`}
 
 /* ---------- FX: reveal, bottom bar ---------- */
 {const SEL='.card,.fig,.rule,details,.tile,.ucard,.warn,.player,.tbl,.eq,.eqi';
  if(!reduce&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{threshold:.06});
   document.querySelectorAll('.page').forEach(pg=>{[...pg.querySelectorAll(SEL)].filter(el=>!el.parentElement.closest('.rv,.glass,.pban,.hhero,.card')).forEach(el=>{const sib=[...el.parentElement.children].indexOf(el);el.style.setProperty('--d',Math.min(sib,6)*.05+'s');el.classList.add('rv');io.observe(el)})})}
- const bn=document.createElement('nav');bn.id='bnav';bn.setAttribute('aria-label','ניווט בין שיעורים');bn.innerHTML='<a id="bnPrev" href="#">הקודם</a><button id="bnMenu" aria-label="כל הנושאים">☰</button><a id="bnNext" href="#">הבא</a>';document.body.append(bn)}
+ const bn=document.createElement('nav');bn.id='bnav';bn.setAttribute('aria-label','ניווט בין שיעורים');bn.innerHTML='<a id="bnPrev" href="#">הקודם</a><button id="bnMenu" aria-label="כל הנושאים"></button><a id="bnNext" href="#">הבא</a>';document.body.append(bn)}
 </script>
 <script>
 "use strict";
@@ -1856,12 +2013,12 @@ const GCOL={1:'#4054d6',2:'#c2378a',3:'#1f8a4c',4:'#2d7fdb',5:'#d8433b',6:'#e07a
  const chPct=c=>Math.round(c.p.filter(p=>S.done[p]).length/c.p.length*100);
  const markDone=pid=>{if(S.done[pid])return;S.done[pid]=today();if(Object.keys(S.done).length===1)badge('first');const c=chOf(pid);if(c&&c.p.every(p=>S.done[p]))badge('ch'+c.id);award(10,'שיעור הושלם');refreshLesson(pid)};
  lessons.forEach(pid=>{const pg=document.getElementById(pid);if(!pg)return;const pager=pg.querySelector(':scope>.wrap.pager');const box=document.createElement('div');box.className='wrap lend';
-  box.innerHTML=`<div class="lcard"><div class="lrow"><div><h3>סוף השיעור</h3><p class="muted" data-st style="margin:0"></p></div><button class="pri" data-done="${pid}">סימון השיעור כהושלם</button></div><label class="nlab" for="nt-${pid}">ההערות שלי</label><textarea id="nt-${pid}" placeholder="מה חשוב לזכור מהשיעור הזה?">${esc(S.notes[pid]||'')}</textarea><span class="saved">נשמר ✓</span></div>`;
+  box.innerHTML=`<div class="lcard"><div class="lrow"><div><h3>סוף העמוד</h3><p class="muted" data-st style="margin:0"></p></div><button class="pri" data-done="${pid}">סימון העמוד כהושלם</button></div><label class="nlab" for="nt-${pid}">ההערות שלי</label><textarea id="nt-${pid}" placeholder="מה חשוב לזכור מהשיעור הזה?">${esc(S.notes[pid]||'')}</textarea><span class="saved">נשמר ✓</span></div>`;
   if(pager)pager.before(box);else pg.append(box);
   box.querySelector('[data-done]').onclick=()=>{if(S.done[pid]){delete S.done[pid];save();refreshLesson(pid);hud();toast('הסימון הוסר')}else markDone(pid)};
   const ta=box.querySelector('textarea'),sv=box.querySelector('.saved');let tm;ta.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{S.notes[pid]=ta.value;save();sv.classList.add('on');setTimeout(()=>sv.classList.remove('on'),1200)},500)}});
  const refreshLesson=pid=>{const pg=document.getElementById(pid);if(!pg)return;const b=pg.querySelector('[data-done]'),st=pg.querySelector('[data-st]');const d=S.done[pid];
-  if(b){b.innerHTML=d?svgI('check')+' הושלם':'סימון השיעור כהושלם';b.classList.toggle('isdone',!!d)}if(st)st.textContent=d?`הושלם ב־${fmtD(d)}.`:'בסיום – סמנו כהושלם (+10 נקודות).';
+  if(b){b.innerHTML=d?svgI('check')+' הושלם':'סימון העמוד כהושלם';b.classList.toggle('isdone',!!d)}if(st)st.textContent=d?`הושלם ב־${fmtD(d)}.`:'בסיום – סמנו את העמוד כהושלם (+10 נקודות).';
   const c=chOf(pid);if(c)c.p.concat('quiz-'+c.id).forEach(id=>{const chp=document.getElementById(id)?.querySelector('.chp');if(chp){const v=chPct(c);chp.hidden=false;chp.querySelector('b').style.width=v+'%';chp.querySelector('span').textContent=`${c.t}: ${v}% הושלם`}});
   document.querySelectorAll('aside a').forEach(a=>{const id=a.getAttribute('href').slice(1);a.classList.toggle('dn',!!S.done[id])})};
  /* question bank – every item comes from the course presentations / summaries */
@@ -1997,18 +2154,18 @@ const GCOL={1:'#4054d6',2:'#c2378a',3:'#1f8a4c',4:'#2d7fdb',5:'#d8433b',6:'#e07a
   const dn=[...mapBox.querySelectorAll('.mnode')].findIndex(n=>!n.classList.contains('done'));const lim=dn<0?pts.length:Math.max(1,dn+1);svg.innerHTML=`<path d="${seg(pts)}" class="mp0"/><path d="${seg(pts.slice(0,lim))}" class="mp1"/>`};
  new ResizeObserver(()=>drawPath()).observe(mapBox);
  /* me */
- const renderMe=()=>{const n=Object.keys(S.done).filter(p=>lessons.includes(p)).length;$('#meBox').innerHTML=`<div class="mestats"><div class="stat"><b>${S.pts}</b><span>נקודות</span></div><div class="stat warm">${svgI('flame','sm')}<b>${curStreak()}</b><span>ימי רצף</span></div><div class="stat"><b>${n}/${lessons.length}</b><span>שיעורים הושלמו</span></div><div class="stat"><b>${Object.keys(S.badges).length}/${BD.length}</b><span>תגים</span></div></div>
+ const renderMe=()=>{const n=Object.keys(S.done).filter(p=>lessons.includes(p)).length;$('#meBox').innerHTML=`<div class="mestats"><div class="stat"><b>${S.pts}</b><span>נקודות</span></div><div class="stat warm">${svgI('flame','sm')}<b>${curStreak()}</b><span>ימי רצף</span></div><div class="stat"><b>${n}/${lessons.length}</b><span>עמודים הושלמו</span></div><div class="stat"><b>${Object.keys(S.badges).length}/${BD.length}</b><span>תגים</span></div></div>
   <h3 class="sec-h">התקדמות לפי מצגת</h3><div class="chbars">${CH.map(c=>`<a href="#${c.p.find(p=>!S.done[p])||'quiz-'+c.id}" style="--gc:${GCOL[c.id]}"><span>${c.t} · ${c.s}</span><i><b style="width:${chPct(c)}%"></b></i><em>${chPct(c)}%</em></a>`).join('')}</div>
   <h3 class="sec-h">תגים</h3><div class="badges">${BD.map(([id,t,d,ic])=>`<div class="bdg${S.badges[id]?' got':''}">${svgI(ic)}<b>${t}</b><span>${d}</span></div>`).join('')}</div>
   <p class="muted" style="margin-top:22px">ההתקדמות, ההערות וההדגשות נשמרות בדפדפן במכשיר הזה.</p><div class="btns"><button id="resetAsk">איפוס ההתקדמות</button><span id="resetConf" hidden>בטוח? <button id="resetYes" class="warnb">כן, לאפס הכל</button> <button id="resetNo">ביטול</button></span></div>`;
   $('#resetAsk').onclick=()=>{$('#resetConf').hidden=false};$('#resetNo').onclick=()=>{$('#resetConf').hidden=true};$('#resetYes').onclick=()=>{S={done:{},pts:0,badges:{},srs:{},notes:{},hl:{},set:S.set,st:{streak:0,last:''},cnt:{rev:0},qok:{}};save();location.reload()}};
  const renderHome=()=>{const n=Object.keys(S.done).filter(p=>lessons.includes(p)).length,next=lessons.find(p=>!S.done[p]),due=dueList().length;
-  $('#stats').innerHTML=`<a class="stat" href="#me"><b>${S.pts}</b><span>נקודות</span></a><a class="stat warm" href="#me">${svgI('flame','sm')}<b>${curStreak()}</b><span>ימי רצף</span></a><a class="stat" href="#map"><b>${n}/${lessons.length}</b><span>שיעורים הושלמו</span></a><a class="stat${due?' warm':''}" href="#review"><b>${due}</b><span>לחזרה היום</span></a>`+(next?`<a class="cont" href="#${next}"><span>להמשיך מאיפה שעצרת</span><b>${esc(pname(next))}</b></a>`:'')};
+  $('#stats').innerHTML=`<a class="stat" href="#me"><b>${S.pts}</b><span>נקודות</span></a><a class="stat warm" href="#me">${svgI('flame','sm')}<b>${curStreak()}</b><span>ימי רצף</span></a><a class="stat" href="#map"><b>${n}/${lessons.length}</b><span>עמודים הושלמו</span></a><a class="stat${due?' warm':''}" href="#review"><b>${due}</b><span>לחזרה היום</span></a>`+(next?`<a class="cont" href="#${next}"><span>להמשיך מאיפה שעצרת</span><b>${esc(pname(next))}</b></a>`:'')};
  /* TOC + reading progress */
  const toc=$('#toc'),rp=$('#rprog i');let heads=[];
  const buildToc=()=>{const pg=document.querySelector('.page.act');heads=[];if(!pg||pg.id==='home'||pg.classList.contains('meta')){toc.hidden=true;document.body.classList.remove('hastoc');return}
-  heads=[...pg.querySelectorAll('h3')].filter(h=>!h.closest('.pban,.lcard,.qq,details,.card,.tile')&&h.offsetParent);heads.forEach((h,i)=>{if(!h.id)h.id=pg.id+'-h'+i});
-  if(heads.length<2){toc.hidden=true;document.body.classList.remove('hastoc');return}toc.hidden=false;document.body.classList.add('hastoc');toc.innerHTML=`<b>בעמוד הזה</b>`+heads.map(h=>`<a href="#${pg.id}" data-h="${h.id}">${esc(h.textContent)}</a>`).join('');spy()};
+  heads=[...pg.querySelectorAll('h2.lh')];if(heads.length<2)heads=[...pg.querySelectorAll('h3')].filter(h=>!h.closest('.pban,.lcard,.qq,details,.card,.tile')&&h.offsetParent);heads.forEach((h,i)=>{if(!h.id)h.id=pg.id+'-h'+i});
+  if(heads.length<2){toc.hidden=true;document.body.classList.remove('hastoc');return}toc.hidden=false;document.body.classList.add('hastoc');toc.innerHTML=`<b>בעמוד הזה</b>`+heads.map(h=>`<a href="#${pg.id}" data-h="${h.id}">${esc(h.classList.contains('lh')?h.textContent.replace(/^\d+/,''):h.textContent)}</a>`).join('');spy()};
  toc.addEventListener('click',e=>{const a=e.target.closest('a[data-h]');if(!a)return;e.preventDefault();document.getElementById(a.dataset.h).scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})});
  const spy=()=>{const pg=document.querySelector('.page.act');const H=document.documentElement.scrollHeight-innerHeight;const lesson=pg&&(lessons.includes(pg.id)||pg.classList.contains('quizpg'));$('#rprog').classList.toggle('on',!!lesson);rp.style.width=(H>0?Math.min(100,scrollY/H*100):100)+'%';
   if(!heads.length)return;let cur=heads[0];for(const h of heads)if(h.getBoundingClientRect().top<150)cur=h;toc.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.h===cur.id))};
@@ -2043,7 +2200,7 @@ const GCOL={1:'#4054d6',2:'#c2378a',3:'#1f8a4c',4:'#2d7fdb',5:'#d8433b',6:'#e07a
   let n=c.nextElementSibling;const mv=[];while(n&&!n.classList.contains('cat')){mv.push(n);n=n.nextElementSibling}
   c.replaceWith(g);g.append(btn,body);const inner=document.createElement('div');body.append(inner);mv.forEach(x=>inner.append(x));
   btn.onclick=()=>{const o=btn.getAttribute('aria-expanded')!=='true';side.querySelectorAll('.catg>.cat').forEach(b=>b.setAttribute('aria-expanded','false'));btn.setAttribute('aria-expanded',o)}});
- const openCur=()=>{const id=location.hash.slice(1)||'home';const a=side.querySelector(`.catb a[href="#${id}"]`);side.querySelectorAll('.catg>.cat').forEach(x=>x.classList.remove('hascur'));if(!a)return;const b=a.closest('.catg').querySelector('.cat');b.classList.add('hascur');if(b.getAttribute('aria-expanded')!=='true'){side.querySelectorAll('.catg>.cat').forEach(x=>x.setAttribute('aria-expanded','false'));b.setAttribute('aria-expanded','true')}};
+ const openCur=()=>{const id=location.hash.slice(1)||'home';const a=side.querySelector(`.catb a[href="#${CSS.escape(id)}"]`);side.querySelectorAll('.catg>.cat').forEach(x=>x.classList.remove('hascur'));if(!a)return;const b=a.closest('.catg').querySelector('.cat');b.classList.add('hascur');if(b.getAttribute('aria-expanded')!=='true'){side.querySelectorAll('.catg>.cat').forEach(x=>x.setAttribute('aria-expanded','false'));b.setAttribute('aria-expanded','true')}};
  addEventListener('hashchange',openCur);openCur()}
 
 /* ---------- ROUTER + SIDEBAR ---------- */
@@ -2051,12 +2208,12 @@ const GCOL={1:'#4054d6',2:'#c2378a',3:'#1f8a4c',4:'#2d7fdb',5:'#d8433b',6:'#e07a
  const setOpen=o=>{document.body.classList.toggle('closed',!o);$('#menuBtn').setAttribute('aria-expanded',o)};if(mob())setOpen(false);
  $('#menuBtn').onclick=()=>setOpen(document.body.classList.contains('closed'));$('#scrim').onclick=()=>setOpen(false);$('#bnMenu').onclick=()=>setOpen(true);
  const name=id=>(links.find(a=>a.getAttribute('href')==='#'+id)?.textContent||'').replace(/\d+$/,'').trim();
- const show=()=>{let id=location.hash.slice(1);if(!pages.some(p=>p.id===id))id=pages[0].id;const i=pages.findIndex(p=>p.id===id);
-  pages.forEach(p=>p.classList.toggle('act',p.id===id));links.forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+id));$('#curT').textContent=name(id);
+ const show=()=>{let id=location.hash.slice(1),sec=null;if(!pages.some(p=>p.id===id)){const t=id&&document.getElementById(id);const pp=t&&t.closest('.page');if(pp){sec=t;id=pp.id}else id=pages[0].id}const i=pages.findIndex(p=>p.id===id);
+  pages.forEach(p=>p.classList.toggle('act',p.id===id));links.forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+(sec?sec.id:id)));$('#curT').textContent=name(id);
   const pg=pages[i].querySelector('.pager');const pv=pages[i-1],nx=pages[i+1];if(pg)pg.innerHTML=(pv?`<a href="#${pv.id}">→ ${name(pv.id)}</a>`:'<span></span>')+(nx?`<a href="#${nx.id}">${name(nx.id)} ←</a>`:'');
   const set=(el,p,prev)=>{if(p){el.href='#'+p.id;el.textContent=prev?'→ '+name(p.id):name(p.id)+' ←';el.removeAttribute('aria-disabled')}else{el.href='#';el.textContent=prev?'→':'←';el.setAttribute('aria-disabled','true')}};set($('#bnPrev'),pv,1);set($('#bnNext'),nx,0);
   const c=links.find(a=>a.classList.contains('cur'));const sd=$('#side');if(c&&sd.scrollHeight>sd.clientHeight){setTimeout(()=>{const r=c.getBoundingClientRect(),R=sd.getBoundingClientRect();if(r.top<R.top+40||r.bottom>R.bottom-40)sd.scrollTop+=r.top-R.top-R.height/2},380)}
-  if(mob())setOpen(false);window.scrollTo(0,0)};
+  if(mob())setOpen(false);if(sec)setTimeout(()=>sec.scrollIntoView({block:'start'}),60);else window.scrollTo(0,0)};
  addEventListener('hashchange',show);show()}
 </script>
 </body>
