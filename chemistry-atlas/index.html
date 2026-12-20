@@ -552,10 +552,18 @@ h2.lh{display:flex;align-items:center;gap:14px;font-size:clamp(26px,3vw,36px);fo
 h2.lh span{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;font-size:19px;font-weight:400;color:#5b3d2c;background:radial-gradient(circle at 32% 28%,#fff6ef,#f2cdb4 40%,#d9a07c 78%,#b67c59);box-shadow:0 12px 22px -12px rgba(160,100,65,.8)}
 aside a.sh{font-size:13.5px;color:var(--mute);padding:5px 16px;min-height:32px;margin-inline-start:16px}
 aside a.sh.cur{font-size:13.5px}
+/* menu button: three clear bars; solid sidebar */
+.hb{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;display:block}
+#menuBtn{width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:14px!important;background:light-dark(#2b2723,#f4eee6)!important;color:light-dark(#faf6f1,#2b2723)!important;box-shadow:0 8px 18px -10px rgba(60,40,25,.6)!important;flex:none}
+#bnav #bnMenu{display:grid;place-items:center}
+aside{background:light-dark(rgba(250,247,243,.94),rgba(29,27,24,.94))}
+.topbar a.brand{flex:none}
+.topbar .brand b{font-size:17px}
+@media(max-width:760px){.topbar{gap:8px}.topbar .brand b{font-size:16px;gap:8px}.topbar .brand b::before{width:30px;height:30px;flex:none}.hud .ib{display:none}.hud #focusBtn{display:none}}
 </style>
 </head>
 <body>
-<div class="topbar"><button id="menuBtn" aria-label="פתיחת תפריט הנושאים" aria-expanded="true"></button><a class="brand" href="#home" aria-label="אטלס כימיה: מעבר לדף הבית"><b>אטלס כימיה</b></a><span id="curT"></span></div>
+<div class="topbar"><button id="menuBtn" aria-label="פתיחת תפריט הנושאים" aria-expanded="true"><svg class="hb" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="brand" href="#home" aria-label="אטלס כימיה: מעבר לדף הבית"><b>אטלס כימיה</b></a><span id="curT"></span></div>
 <div class="shell">
 <aside id="side" aria-label="נושאים">
  <a href="#home">דף הבית</a>
@@ -1987,7 +1995,7 @@ const GCOL={1:'#9a7458',2:'#b0697a',3:'#6f8a6a',4:'#6a8197',5:'#b5735c',6:'#c092
 {const SEL='.card,.fig,.rule,details,.tile,.ucard,.warn,.player,.tbl,.eq,.eqi';
  if(!reduce&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{threshold:.06});
   document.querySelectorAll('.page').forEach(pg=>{[...pg.querySelectorAll(SEL)].filter(el=>!el.parentElement.closest('.rv,.glass,.pban,.hhero,.card')).forEach(el=>{const sib=[...el.parentElement.children].indexOf(el);el.style.setProperty('--d',Math.min(sib,6)*.05+'s');el.classList.add('rv');io.observe(el)})})}
- const bn=document.createElement('nav');bn.id='bnav';bn.setAttribute('aria-label','ניווט בין שיעורים');bn.innerHTML='<a id="bnPrev" href="#">הקודם</a><button id="bnMenu" aria-label="כל הנושאים"></button><a id="bnNext" href="#">הבא</a>';document.body.append(bn)}
+ const bn=document.createElement('nav');bn.id='bnav';bn.setAttribute('aria-label','ניווט בין שיעורים');bn.innerHTML='<a id="bnPrev" href="#">הקודם</a><button id="bnMenu" aria-label="כל הנושאים"><svg class="hb" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a id="bnNext" href="#">הבא</a>';document.body.append(bn)}
 </script>
 <script>
 "use strict";
